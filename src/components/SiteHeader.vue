@@ -1,0 +1,186 @@
+<script setup>
+import { ref } from 'vue'
+
+const open = ref(false)
+const links = [
+  { label: 'Home', href: '#home' },
+  { label: 'What We Do', href: 'https://www.cmntechnologyltd.co.uk/about-us/' },
+  { label: 'Equipment Solutions', href: 'https://www.cmntechnologyltd.co.uk/consultancy/' },
+  { label: 'Project Cases', href: 'https://www.cmntechnologyltd.co.uk/project-management/' },
+  { label: 'Why TrustBridge', href: 'https://www.cmntechnologyltd.co.uk/company-acquisitions-and-disposals/' },
+]
+</script>
+
+<template>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="logo" aria-label="CMN Technology home">
+        <img src="/assets/1123.png" alt="CMN Technology Ltd" width="335" height="189" />
+      </a>
+      <div class="header-right">
+        <nav class="main-nav" aria-label="Main navigation">
+          <ul>
+            <li v-for="link in links" :key="link.label">
+              <a :href="link.href">{{ link.label }}</a>
+            </li>
+          </ul>
+        </nav>
+        <a class="btn header-cta" href="https://www.cmntechnologyltd.co.uk/contact-us/">Contact Us</a>
+        <button
+          class="burger"
+          :class="{ open }"
+          :aria-expanded="open"
+          aria-label="Menu Toggle"
+          @click="open = !open"
+        >
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <transition name="dropdown">
+      <nav v-if="open" class="mobile-nav" aria-label="Mobile navigation">
+        <ul>
+          <li v-for="link in links" :key="link.label">
+            <a :href="link.href" @click="open = false">{{ link.label }}</a>
+          </li>
+          <li>
+            <a href="https://www.cmntechnologyltd.co.uk/contact-us/" @click="open = false">Contact Us</a>
+          </li>
+        </ul>
+      </nav>
+    </transition>
+  </header>
+</template>
+
+<style scoped>
+.site-header {
+  position: relative;
+  background: var(--white);
+  z-index: 50;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-top: 15px;
+  padding-bottom: 15px;
+}
+
+.logo img {
+  width: 140px;
+  height: 140px;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.main-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.main-nav a {
+  display: block;
+  padding: 13px 8px;
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--dark);
+  transition: color 0.3s ease;
+}
+
+.main-nav a:hover {
+  color: var(--blue);
+}
+
+.burger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.burger span {
+  display: block;
+  height: 3px;
+  width: 100%;
+  background: var(--blue);
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.burger.open span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+
+.burger.open span:nth-child(2) {
+  opacity: 0;
+}
+
+.burger.open span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+.mobile-nav {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--white);
+  box-shadow: 0 12px 24px rgba(32, 32, 43, 0.12);
+}
+
+.mobile-nav a {
+  display: block;
+  padding: 14px 30px;
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--dark);
+  border-top: 1px solid var(--line);
+}
+
+.mobile-nav a:hover {
+  color: var(--blue);
+}
+
+.dropdown-enter-active,
+.dropdown-leave-active {
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.dropdown-enter-from,
+.dropdown-leave-to {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+@media (max-width: 1200px) {
+  .main-nav a {
+    padding: 13px 6px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .main-nav,
+  .header-cta {
+    display: none;
+  }
+  .burger {
+    display: flex;
+  }
+  .logo img {
+    width: 90px;
+    height: 90px;
+  }
+}
+</style>
