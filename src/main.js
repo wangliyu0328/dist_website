@@ -1,5 +1,6 @@
 import { createApp } from 'vue'
 import App from './App.vue'
+import router from './router'
 import './style.css'
 
 const reveal = {
@@ -18,4 +19,4 @@ const reveal = {
   },
 }
 
-createApp(App).directive('reveal', reveal).mount('#app')
+createApp(App).directive('reveal', reveal).use(router).mount('#app')

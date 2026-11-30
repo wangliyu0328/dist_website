@@ -1,11 +1,12 @@
 <script setup>
 import { ref } from 'vue'
+import { RouterLink } from 'vue-router'
 
 const open = ref(false)
 const links = [
-  { label: 'Home', href: '#home' },
-  { label: 'What We Do', href: 'https://www.cmntechnologyltd.co.uk/about-us/' },
-  { label: 'Equipment Solutions', href: 'https://www.cmntechnologyltd.co.uk/consultancy/' },
+  { label: 'Home', to: '/' },
+  { label: 'What We Do', to: '/what-we-do' },
+  { label: 'Equipment Solutions', to: '/consultancy' },
   { label: 'Project Cases', href: 'https://www.cmntechnologyltd.co.uk/project-management/' },
   { label: 'Why TrustBridge', href: 'https://www.cmntechnologyltd.co.uk/company-acquisitions-and-disposals/' },
 ]
@@ -14,14 +15,15 @@ const links = [
 <template>
   <header class="site-header">
     <div class="container header-inner">
-      <a href="#home" class="logo" aria-label="CMN Technology home">
+      <RouterLink to="/" class="logo" aria-label="CMN Technology home">
         <img src="/assets/1123.png" alt="CMN Technology Ltd" width="335" height="189" />
-      </a>
+      </RouterLink>
       <div class="header-right">
         <nav class="main-nav" aria-label="Main navigation">
           <ul>
             <li v-for="link in links" :key="link.label">
-              <a :href="link.href">{{ link.label }}</a>
+              <RouterLink v-if="link.to" :to="link.to">{{ link.label }}</RouterLink>
+              <a v-else :href="link.href">{{ link.label }}</a>
             </li>
           </ul>
         </nav>
@@ -41,7 +43,8 @@ const links = [
       <nav v-if="open" class="mobile-nav" aria-label="Mobile navigation">
         <ul>
           <li v-for="link in links" :key="link.label">
-            <a :href="link.href" @click="open = false">{{ link.label }}</a>
+            <RouterLink v-if="link.to" :to="link.to" @click="open = false">{{ link.label }}</RouterLink>
+            <a v-else :href="link.href" @click="open = false">{{ link.label }}</a>
           </li>
           <li>
             <a href="https://www.cmntechnologyltd.co.uk/contact-us/" @click="open = false">Contact Us</a>
@@ -97,6 +100,10 @@ const links = [
   color: var(--blue);
 }
 
+.main-nav a.router-link-exact-active {
+  color: var(--blue);
+}
+
 .burger {
   display: none;
   flex-direction: column;
@@ -149,6 +156,10 @@ const links = [
 }
 
 .mobile-nav a:hover {
+  color: var(--blue);
+}
+
+.mobile-nav a.router-link-exact-active {
   color: var(--blue);
 }
 

@@ -1,11 +1,13 @@
 <script setup>
+import { RouterLink } from 'vue-router'
+
 const explore = [
-  { label: 'Home', href: '#home' },
+  { label: 'Home', to: '/' },
   { label: 'About Us', href: 'https://www.cmntechnologyltd.co.uk/about-us/' },
   { label: 'Contact Us', href: 'https://www.cmntechnologyltd.co.uk/contact-us/' },
 ]
 const services = [
-  { label: 'Equipment Sourcing', href: 'https://www.cmntechnologyltd.co.uk/consultancy/' },
+  { label: 'Equipment Sourcing', to: '/consultancy' },
   { label: 'Supplier Evaluation', href: 'https://www.cmntechnologyltd.co.uk/project-management/' },
   { label: 'Technical Due Diligence', href: 'https://www.cmntechnologyltd.co.uk/company-acquisitions-and-disposals/' },
   { label: 'Project Delivery', href: 'https://www.cmntechnologyltd.co.uk/equipment-supply/' },
@@ -17,9 +19,9 @@ const services = [
     <div class="container">
       <div class="footer-grid">
         <div class="footer-about">
-          <a href="#home" aria-label="CMN Technology home">
+          <RouterLink to="/" aria-label="CMN Technology home">
             <img src="/assets/03_logo.png" alt="CMN Technology Ltd" width="335" height="189" />
-          </a>
+          </RouterLink>
           <p>
             Independent sourcing and project oversight for food and beverage producers worldwide. Consultancy, equipment supply, and delivery assurance — from RFQ to SAT.
           </p>
@@ -36,7 +38,15 @@ const services = [
           <h3>Explore</h3>
           <ul>
             <li v-for="link in explore" :key="link.label">
-              <a :href="link.href">
+              <RouterLink v-if="link.to" :to="link.to">
+                <svg viewBox="0 0 192 512" aria-hidden="true">
+                  <path
+                    d="M0 384.662V127.338c0-17.818 21.543-26.741 34.142-14.142l128.662 128.662c7.81 7.81 7.81 20.474 0 28.284L34.142 398.804C21.543 411.404 0 402.48 0 384.662z"
+                  />
+                </svg>
+                {{ link.label }}
+              </RouterLink>
+              <a v-else :href="link.href">
                 <svg viewBox="0 0 192 512" aria-hidden="true">
                   <path
                     d="M0 384.662V127.338c0-17.818 21.543-26.741 34.142-14.142l128.662 128.662c7.81 7.81 7.81 20.474 0 28.284L34.142 398.804C21.543 411.404 0 402.48 0 384.662z"
@@ -51,7 +61,15 @@ const services = [
           <h3>Services</h3>
           <ul>
             <li v-for="link in services" :key="link.label">
-              <a :href="link.href">
+              <RouterLink v-if="link.to" :to="link.to">
+                <svg viewBox="0 0 192 512" aria-hidden="true">
+                  <path
+                    d="M0 384.662V127.338c0-17.818 21.543-26.741 34.142-14.142l128.662 128.662c7.81 7.81 7.81 20.474 0 28.284L34.142 398.804C21.543 411.404 0 402.48 0 384.662z"
+                  />
+                </svg>
+                {{ link.label }}
+              </RouterLink>
+              <a v-else :href="link.href">
                 <svg viewBox="0 0 192 512" aria-hidden="true">
                   <path
                     d="M0 384.662V127.338c0-17.818 21.543-26.741 34.142-14.142l128.662 128.662c7.81 7.81 7.81 20.474 0 28.284L34.142 398.804C21.543 411.404 0 402.48 0 384.662z"
