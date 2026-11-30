@@ -1,5 +1,10 @@
 <script setup>
 import CtaBand from './components/CtaBand.vue'
+const reasons=[
+  { label: 'Feasibility & Supplier Vetting', text: 'Rigorous evaluation of factory capabilities and engineering standards.' },
+  { label: 'Project Management', text: 'Acting as your single point of contact to eliminate miscommunication and manage risks.' },
+  { label: 'Technical Optimization', text: 'Working alongside our Senior Technical Consultant to ensure the layout perfectly fits your plant' }
+]
 </script>
 
 <template>
@@ -25,10 +30,10 @@ import CtaBand from './components/CtaBand.vue'
       <div class="split-text sky" v-reveal>
         <h2>Independent expertise bridging global buyers and China's top-tier equipment manufacturers</h2>
         <p>
-          We offer confidential, impartial advice and expertise, bringing deep hands-on knowledge gained from high-specification Dairy and Beverage processing facilities worldwide. 
+          We provide confidential and unbiased consulting for the dairy and beverage industry.As an independent agency, TrustBridge is not tied to any single manufacturer.
         </p>
         <p>
-          Proudly working with clients ranging from independent startups to multinational corporations, we operate with complete discretion—often under strict confidentiality and non-disclosure agreements—to provide the finest, most objective service for every project.
+          This guarantees our advice is always 100% focused on your commercial and technical interests.
         </p>
       </div>
       <div class="split-media media-112" role="img" aria-label="Stainless steel process tanks in a dairy processing facility"></div>
@@ -39,16 +44,27 @@ import CtaBand from './components/CtaBand.vue'
       <div class="split-text white" v-reveal>
         <h2>Working globally with clients all over the world</h2>
         <p>
-          Feasibility Studies, Factory Audits, Technical Coordination, Project Management, and Independent Sourcing Advice are all part of our core service.
+          We bridge the gap between global buyers and China's most reliable manufacturers, supporting you across the entire project lifecycle:
+        </p>
+        <ul class="reasons">
+          <li v-for="reason in reasons" :key="reason.label">
+            <svg class="check" viewBox="0 0 512 512" aria-hidden="true">
+              <path
+                d="M504 256c0 136.967-111.033 248-248 248S8 392.967 8 256 119.033 8 256 8s248 111.033 248 248zM227.314 387.314l184-184c6.248-6.248 6.248-16.379 0-22.627l-22.627-22.627c-6.248-6.249-16.379-6.249-22.628 0L216 308.118l-70.059-70.059c-6.248-6.248-16.379-6.248-22.628 0l-22.627 22.627c-6.248 6.248-6.248 16.379 0 22.627l104 104c6.249 6.249 16.379 6.249 22.628.001z"
+              />
+            </svg>
+            <span><strong>{{ reason.label }}:</strong> {{ reason.text }}</span>
+            </li>
+        </ul>
+        
+        <p>
+          Operating under strict NDAs, we work with clients ranging from startups to multinationals.
         </p>
         <p>
-          Our team, backed by senior technical consultants with decades of experience at industry giants like Baladna and Amaral, ensures your interests are fully protected.
+          From <strong>continuous sugar dissolving systems</strong> and <strong>Processing</strong>, to <strong>UHT & Pasteurization, filling, packaging upgrades, and final palletizing,</strong> we provide<strong> complete turnkey dairy & beverage processing lines.</strong>
         </p>
         <p>
-          Projects have seen us working in Aseptic dairy operations, Glass Bottle Hot Filling Lines, Juice Processing, and Extended Shelf-Life Milk. 
-        </p>
-        <p>
-          Our flexible and detailed engineering coordination—from evaluating KRONES OEM factories to managing complex cross-border logistics—illustrates our commitment to delivering real, practical value to your operations.
+          Leveraging our deep local supply chains, we ensure every detail is thoroughly optimized.
         </p>
         <div>
           <a class="btn" href="https://www.cmntechnologyltd.co.uk/contact-us/">Contact us</a>
@@ -122,7 +138,30 @@ h1 {
 }
 
 .split-text.white {
-  background: var(--white);
+  position: relative;
+  background: var(--ink);
+}
+
+.split-text.white::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('/assets/up-image-section-05.jpg') center / cover no-repeat;
+  opacity: 0.18;
+  mix-blend-mode: color-dodge;
+  pointer-events: none;
+}
+
+.split-text.white > * {
+  position: relative;
+}
+
+.split-text.white h2 {
+  color: var(--white);
+}
+
+.split-text.white p {
+  color: var(--white);
 }
 
 h2 {
@@ -156,6 +195,34 @@ h2 {
 .media-11907 {
   background-image: url('/assets/11907.jpg');
 }
+
+.reasons {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.reasons li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--white);
+}
+
+.reasons li strong {
+  font-weight: 700;
+}
+
+.check {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  fill: var(--blue);
+  margin-top: 3px;
+}
+
 
 @media (max-width: 1024px) {
   h1 {
