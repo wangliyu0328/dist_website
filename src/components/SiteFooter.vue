@@ -7,7 +7,7 @@ const explore = [
   { label: 'Contact Us', href: 'https://www.cmntechnologyltd.co.uk/contact-us/' },
 ]
 const services = [
-  { label: 'Equipment Sourcing', to: '/consultancy' },
+  { label: 'Equipment Sourcing', to: '/what-we-do' },
   { label: 'Supplier Evaluation', href: 'https://www.cmntechnologyltd.co.uk/project-management/' },
   { label: 'Technical Due Diligence', href: 'https://www.cmntechnologyltd.co.uk/company-acquisitions-and-disposals/' },
   { label: 'Project Delivery', href: 'https://www.cmntechnologyltd.co.uk/equipment-supply/' },

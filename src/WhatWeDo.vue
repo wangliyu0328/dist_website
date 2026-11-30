@@ -12,23 +12,23 @@ import CtaBand from './components/CtaBand.vue'
         loop
         playsinline
         poster="/assets/hero-poster.jpg"
-        src="/assets/hero-video.mp4"
+        src="/assets/equipment_video.mp4"
         aria-hidden="true"
       ></video>
       <div class="page-hero-overlay" aria-hidden="true"></div>
       <div class="container page-hero-inner">
-        <h1 v-reveal>WhatWeDo</h1>
+        <h1 v-reveal>What We Do</h1>
       </div>
     </section>
 
     <section class="split">
       <div class="split-text sky" v-reveal>
-        <h2>We have over 40 years experience...</h2>
+        <h2>Independent expertise bridging global buyers and China's top-tier equipment manufacturers</h2>
         <p>
-          We offer confidential impartial advice and expertise bring a wealth of knowledge with over forty years&rsquo; experience gained in a wide variety of Dairy and food processing and packaging facilities around the world.
+          We offer confidential, impartial advice and expertise, bringing deep hands-on knowledge gained from high-specification Dairy and Beverage processing facilities worldwide. 
         </p>
         <p>
-          Proudly working with our clients from small startup operations to multi-national food corporations with complete discretion often under strictest confidentiality and nondisclosure agreements to provide the very finest service to each project that we work on.
+          Proudly working with clients ranging from independent startups to multinational corporations, we operate with complete discretion—often under strict confidentiality and non-disclosure agreements—to provide the finest, most objective service for every project.
         </p>
       </div>
       <div class="split-media media-112" role="img" aria-label="Stainless steel process tanks in a dairy processing facility"></div>
@@ -39,16 +39,16 @@ import CtaBand from './components/CtaBand.vue'
       <div class="split-text white" v-reveal>
         <h2>Working globally with clients all over the world</h2>
         <p>
-          Feasibility Studies, Desing and Build Contracts, Project Management, Production Maximisation and independent advice to individual shareholders of boards of company Directors are all part of our service.
+          Feasibility Studies, Factory Audits, Technical Coordination, Project Management, and Independent Sourcing Advice are all part of our core service.
         </p>
         <p>
-          Dairy and Food Processors, Machinery Designers, Packaging Companies and Universities have all worked with us during the years drawing on our wealth of knowledge and contacts around the world.
+          Our team, backed by senior technical consultants with decades of experience at industry giants like Baladna and Amaral, ensures your interests are fully protected.
         </p>
         <p>
-          Projects have seen us working in Aseptic diary operations, Ice Cream, Extended shelf-life milk, cheese, cream and even Virgin Cola.
+          Projects have seen us working in Aseptic dairy operations, Glass Bottle Hot Filling Lines, Juice Processing, and Extended Shelf-Life Milk. 
         </p>
         <p>
-          Innovation in protein separation and processing. Waste recovery and recycling illustrating our flexible and detailed engineering knowledge.
+          Our flexible and detailed engineering coordination—from evaluating KRONES OEM factories to managing complex cross-border logistics—illustrates our commitment to delivering real, practical value to your operations.
         </p>
         <div>
           <a class="btn" href="https://www.cmntechnologyltd.co.uk/contact-us/">Contact us</a>
@@ -96,7 +96,7 @@ h1 {
   font-size: 48.83px;
   line-height: 1.2;
   font-weight: 400;
-  color: var(--blue);
+  color: var(--white);
 }
 
 .split {
