@@ -1,0 +1,12 @@
+{
+    // Worker 名称，小写字母/数字/连字符，部署后就是这个名字
+    "name": "trustbridgeequipment",
+    "compatibility_date": "2026-11-29",
+    "assets": {
+      // 相对于这个配置文件的位置，Vite/Vue CLI 默认输出 dist
+      "directory": "./dist",
+      // 只有 vue-router history 模式才需要；hash 模式（/#/）可删掉这行
+      "not_found_handling": "single-page-application"
+    }
+  }
+  
