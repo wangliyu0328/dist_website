@@ -13,7 +13,6 @@ const router = createRouter({
     { path: '/what-we-do', name: 'what-we-do', component: WhatWeDo, meta: { title: 'What We Do | TrustBridge' } },
     { path: '/EquipmentSolutions', name: 'EquipmentSolutions', component: EquipmentSolutions, meta: { title: 'EquipmentSolutions | TrustBridge' } },
     { path: '/ProjectCases', name: 'ProjectCases', component: ProjectCases, meta: { title: 'ProjectCases | TrustBridge' } },
-    { path: '/about-us', name: 'about-us', component: AboutUs, meta: { title: 'About Us | TrustBridge' } },
     { path: '/our-team', name: 'our-team', component: OurTeam, meta: { title: 'Our Team | TrustBridge' } },
   ],
   scrollBehavior(to) {
