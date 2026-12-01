@@ -6,9 +6,11 @@ const members = [
   {
     name: 'Shasha Pu',
     photo: '/assets/shashapu.png',
+    fit: 'contain',
+    backdrop:
+      'linear-gradient(180deg, #07213a 0%, #08233e 25%, #0a2745 50%, #0e2d4a 75%, #151925 100%) left center / 50.5% 100% no-repeat, linear-gradient(180deg, #0a243f 0%, #0b2643 25%, #0d2a48 50%, #0f2e4d 75%, #131522 100%) right center / 50.5% 100% no-repeat #0a2036',
     role: 'Founder & Principal Consultant',
     location: 'Middle East & China',
-    filled: true,
     summary:
       'A cross-border business leader bridging the Middle East and Chinese markets, who founded TrustBridge to eliminate the risks of overseas equipment sourcing.',
     tags: ['Cross-Border Business', 'Dairy & Beverage Sourcing', 'Supply Chain Risk', 'Turnkey Coordination'],
@@ -30,10 +32,9 @@ const members = [
   },
   {
     name: 'Lee Pringle',
-    photo: '/assets/lee-photo.jpeg',
+    photo: '/assets/lee-photo.png',
     role: 'Senior Technical Consultant',
     location: 'United Kingdom',
-    filled: false,
     summary:
       'Operations & Manufacturing Director with 25+ years of executive experience at Coca-Cola, AG Barr and Baladna, specializing in greenfield plants and large-scale CAPEX delivery.',
     tags: ['Dairy & Beverage Processing', 'Turnkey CAPEX Delivery', 'Digital Manufacturing', 'Lean & TPM'],
@@ -61,12 +62,11 @@ const members = [
     photo: '/assets/yiyang.png',
     role: 'Engineering Project Manager',
     location: 'China · Overseas EPC',
-    filled: false,
     summary:
       'Results-driven project manager with 15+ years in large-scale construction and overseas EPC delivery; certified First-Class Constructor and Cost Engineer in China.',
     tags: ['Overseas EPC Execution', 'Factory Construction', 'Cost & Budget Control', 'HSE & Quality'],
     profile: [
-      "A results-driven Engineering Project Manager with over 15 years of experience in large-scale construction, facility renovation, and overseas EPC project management. Yi holds a Bachelor's degree in Civil Engineering and is a certified First-Class Constructor and Cost Engineer in China. He specializes in end-to-end project execution, from budget control and site safety to multi-party coordination.",
+      "A results-driven Engineering Project Manager with over 15+ years of experience in large-scale construction, facility renovation, and overseas EPC project management. Yi holds a Bachelor's degree in Civil Engineering and is a certified First-Class Constructor and Cost Engineer in China. He specializes in end-to-end project execution, from budget control and site safety to multi-party coordination.",
     ],
     expertise: [
       { title: 'Overseas Project Execution', text: 'Extensive experience managing construction and infrastructure projects across the Middle East, Europe, and Central Asia (including Kazakhstan and Spain).' },
@@ -87,9 +87,11 @@ const members = [
   {
     name: 'Liyu Wang',
     photo: '/assets/liyuwang.png',
+    fit: 'contain',
+    backdrop:
+      'linear-gradient(180deg, #051222 0%, #08172c 25%, #0c1c33 50%, #08182f 75%, #07182c 100%) left center / 50.5% 100% no-repeat, linear-gradient(180deg, #0d1a2d 0%, #0e1d32 25%, #0d1d36 50%, #0f1d38 75%, #081a32 100%) right center / 50.5% 100% no-repeat #081830',
     role: 'Project IT Lead',
     location: 'China',
-    filled: false,
     summary:
       'IT and systems specialist focused on digital infrastructure and data security, keeping TrustBridge’s global sourcing operations connected, secure and reliable.',
     tags: ['Digital Infrastructure', 'MES & Automation Support', 'Data Security', 'Technical Project Support'],
@@ -111,10 +113,10 @@ const members = [
 ]
 
 const stats = [
-  { value: '25+', label: 'Years of FMCG manufacturing leadership' },
-  { value: '$300M', label: 'Dairy project experience in Qatar' },
-  { value: '15+', label: 'Years of overseas EPC delivery' },
-  { value: '10+', label: 'Years bridging Middle East & China' },
+  { value: '25+', label: 'Years of Industry Leadership' },
+  { value: '$300M', label: 'Turnkey Project Delivered' },
+  { value: '100%', label: 'Independent Factory Vetting' },
+  { value: 'Global', label: 'Supply Chain Network (Middle East, Europe & Asia)' },
 ]
 
 const active = ref(null)
@@ -166,7 +168,7 @@ onBeforeUnmount(() => {
       <div class="hero-overlay" aria-hidden="true"></div>
       <div class="hero-inner">
         <h1 v-reveal>Our Team</h1>
-        <p v-reveal>The people who carry your project from first enquiry to final delivery.</p>
+        <p v-reveal>Your dedicated experts from first inquiry to final plant commissioning.</p>
       </div>
     </section>
 
@@ -174,11 +176,15 @@ onBeforeUnmount(() => {
       <div class="container intro-row">
         <div class="intro-text" v-reveal>
           <h2>Meet the TrustBridge Team</h2>
+          <p>One Multinational Force. One Trusted Bridge.</p>
           <p>
-            Four specialists, one bridge. From factory audits in China to plant commissioning in the
-            Middle East, our team combines manufacturing leadership, engineering delivery, cross-border
-            commerce and secure digital infrastructure — so your equipment project is technically
-            optimized, legally protected and delivered on time.
+            From rigorous factory audits in China to complex plant commissioning in the Middle East, 
+            the TrustBridge team combines executive manufacturing leadership, 
+            on-site engineering delivery, cross-border commerce, and secure digital infrastructure.
+          </p>
+          <p>
+            We don't just match you with suppliers. We ensure your entire equipment project is technically optimized, 
+            legally protected, and flawlessly delivered on time.
           </p>
         </div>
         <ul class="stats">
@@ -197,7 +203,6 @@ onBeforeUnmount(() => {
             v-for="(m, i) in members"
             :key="m.name"
             class="member-card"
-            :class="{ filled: m.filled }"
             v-reveal
             role="button"
             tabindex="0"
@@ -206,7 +211,11 @@ onBeforeUnmount(() => {
             @keydown.enter.prevent="openProfile(i)"
             @keydown.space.prevent="openProfile(i)"
           >
-            <div class="member-photo">
+            <div
+              class="member-photo"
+              :class="{ contain: m.fit === 'contain' }"
+              :style="m.backdrop ? { background: m.backdrop } : null"
+            >
               <img :src="m.photo" :alt="m.name" loading="lazy" />
             </div>
             <div class="member-info">
@@ -399,8 +408,10 @@ onBeforeUnmount(() => {
 }
 
 .intro-text p {
-  font-size: 18px;
+  font-size: 20px;
   line-height: 1.8;
+  color: #555555;
+  padding: 5px;
 }
 
 .stats {
@@ -421,9 +432,9 @@ onBeforeUnmount(() => {
 }
 
 .stats strong {
-  font-family: var(--font-display);
+  font-family: 'Roboto';
   font-size: 34px;
-  font-weight: 400;
+  font-weight: 600;
   color: var(--blue-deep);
   line-height: 1.1;
 }
@@ -431,6 +442,8 @@ onBeforeUnmount(() => {
 .stats span {
   font-size: 14px;
   line-height: 1.5;
+  font-weight: 600;
+  color:  #555555;
 }
 
 .team {
@@ -440,12 +453,13 @@ onBeforeUnmount(() => {
 
 .team-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 30px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
 }
 
 .member-card {
   display: flex;
+  flex-direction: column;
   background: var(--paper);
   border: 1px solid var(--line);
   cursor: pointer;
@@ -463,7 +477,8 @@ onBeforeUnmount(() => {
 }
 
 .member-photo {
-  flex: 0 0 42%;
+  flex: 0 0 auto;
+  height: 260px;
   min-width: 0;
   overflow: hidden;
   background: var(--dark);
@@ -478,36 +493,45 @@ onBeforeUnmount(() => {
   transition: transform 0.45s ease;
 }
 
+.member-photo.contain img {
+  object-fit: contain;
+}
+
 .member-card:hover .member-photo img,
 .member-card:focus-visible .member-photo img {
   transform: scale(1.07);
 }
 
 .member-info {
-  flex: 1 1 58%;
+  flex: 1 1 auto;
   min-width: 0;
-  padding: 28px 26px;
+  padding: 28px 24px;
   display: flex;
   flex-direction: column;
 }
 
 .member-top {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
 }
 
 .member-info h3 {
   font-size: 28px;
-  color: var(--dark);
+  font-weight: 700;
+  font-family: Roboto;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  color:  #2C3E50;
 }
 
 .loc {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 500;
   color: var(--blue-deep);
   white-space: nowrap;
@@ -516,7 +540,7 @@ onBeforeUnmount(() => {
 .role {
   margin-top: 4px;
   font-size: 16px;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--blue-deep);
 }
 
@@ -527,9 +551,10 @@ onBeforeUnmount(() => {
 }
 
 .summary {
-  font-size: 15px;
-  line-height: 1.7;
-  color: var(--text);
+  font-size: 16px;
+  line-height: 1.95;
+  font-weight:500;
+  color: #4A4A4A;
 }
 
 .tags {
@@ -545,6 +570,7 @@ onBeforeUnmount(() => {
   color: var(--blue-deep);
   background: var(--sky);
   padding: 4px 10px;
+  border-radius: 6px;
 }
 
 .more {
@@ -564,40 +590,6 @@ onBeforeUnmount(() => {
 
 .member-card:hover .more svg {
   transform: translateX(5px);
-}
-
-.member-card.filled {
-  background: var(--blue);
-  border-color: var(--blue);
-}
-
-.member-card.filled h3,
-.member-card.filled .more {
-  color: var(--white);
-}
-
-.member-card.filled .role,
-.member-card.filled .loc {
-  color: var(--sky);
-}
-
-.member-card.filled .rule {
-  background: rgba(255, 255, 255, 0.35);
-}
-
-.member-card.filled .summary {
-  color: rgba(255, 255, 255, 0.92);
-}
-
-.member-card.filled .tags li {
-  background: rgba(255, 255, 255, 0.16);
-  color: var(--white);
-}
-
-.member-card.filled:hover,
-.member-card.filled:focus-visible {
-  border-color: var(--blue-deep);
-  box-shadow: 0 22px 44px rgba(27, 124, 184, 0.35);
 }
 
 /* Modal */
@@ -645,7 +637,11 @@ onBeforeUnmount(() => {
 }
 
 .modal-title h3 {
-  font-size: 28px;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
   color: var(--white);
 }
 
@@ -835,6 +831,9 @@ blockquote {
   }
   .intro-text h2 {
     font-size: 31.25px;
+    font-family: 'Roboto';
+    font-weight: bold;
+    color: #1A2B4C;
   }
   .intro-row {
     flex-direction: column;
@@ -842,21 +841,16 @@ blockquote {
     gap: 36px;
   }
   .member-info h3 {
-    font-size: 24px;
+    font-size: 28px;
   }
-  .member-top {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 2px;
+  .member-info {
+    padding: 32px 28px;
   }
-}
-
-@media (max-width: 880px) {
   .team-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
   }
   .member-photo {
-    flex-basis: 38%;
+    height: 300px;
   }
 }
 
@@ -873,13 +867,15 @@ blockquote {
   .member-card {
     flex-direction: column;
   }
+  .team-grid {
+    grid-template-columns: 1fr;
+  }
   .member-photo {
     flex: 0 0 auto;
     height: 300px;
   }
-  .member-top {
-    flex-direction: row;
-    align-items: baseline;
+  .member-info {
+    padding: 30px 26px;
   }
   .stats {
     grid-template-columns: 1fr 1fr;
@@ -900,7 +896,7 @@ blockquote {
     height: 56px;
   }
   .modal-title h3 {
-    font-size: 22px;
+    font-size: 20px;
   }
   .modal-body {
     padding: 22px 20px;
