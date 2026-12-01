@@ -9,7 +9,7 @@
       muted
       loop
       playsinline
-      poster="/assets/hero-poster.jpg"
+      poster="/assets/hero-poster.png"
       src="/assets/website_video.mp4"
       aria-hidden="true"
     ></video>
