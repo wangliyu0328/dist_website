@@ -3,7 +3,6 @@ import HomePage from './HomePage.vue'
 import WhatWeDo from './WhatWeDo.vue'
 import ProjectCases from "./ProjectCases.vue"
 import EquipmentSolutions from './EquipmentSolutions.vue'
-import AboutUs from './AboutUs.vue'
 import OurTeam from './OurTeam.vue'
 
 const router = createRouter({
