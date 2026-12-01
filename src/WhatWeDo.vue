@@ -16,7 +16,7 @@ const reasons=[
         muted
         loop
         playsinline
-        poster="/assets/hero-poster.jpg"
+        poster="/assets/hero-poster.png"
         src="/assets/equipment_video.mp4"
         aria-hidden="true"
       ></video>
@@ -25,8 +25,8 @@ const reasons=[
         <h1 v-reveal>What We Do</h1>
       </div>
     </section>
-
-    <section class="split">
+    <div class="split-frist">
+      <section class="split">
       <div class="split-text sky" v-reveal>
         <h2>Independent expertise bridging global buyers and China's top-tier equipment manufacturers</h2>
         <p>
@@ -38,7 +38,8 @@ const reasons=[
       </div>
       <div class="split-media media-112" role="img" aria-label="Stainless steel process tanks in a dairy processing facility"></div>
     </section>
-
+    </div>
+    <div class="split-band">
     <section class="split">
       <div class="split-media media-11907" role="img" aria-label="Bottled products on a packaging line"></div>
       <div class="split-text white" v-reveal>
@@ -56,14 +57,11 @@ const reasons=[
             <span><strong>{{ reason.label }}:</strong> {{ reason.text }}</span>
             </li>
         </ul>
-        
         <p>
           Operating under strict NDAs, we work with clients ranging from startups to multinationals.
         </p>
         <p>
           From <strong>continuous sugar dissolving systems</strong> and <strong>Processing</strong>, to <strong>UHT & Pasteurization, filling, packaging upgrades, and final palletizing,</strong> we provide<strong> complete turnkey dairy & beverage processing lines.</strong>
-        </p>
-        <p>
           Leveraging our deep local supply chains, we ensure every detail is thoroughly optimized.
         </p>
         <div>
@@ -71,6 +69,7 @@ const reasons=[
         </div>
       </div>
     </section>
+    </div>
 
     <CtaBand />
   </main>
@@ -115,6 +114,17 @@ h1 {
   color: var(--white);
 }
 
+.split-frist{
+  background: var(--white);
+  padding-top: 60px;
+  padding-bottom: 60px;
+}
+.split-band {
+  background: var(--paper);
+  padding-top: 60px;
+  padding-bottom: 60px;
+}
+
 .split {
   display: flex;
   align-items: stretch;
@@ -122,7 +132,7 @@ h1 {
   margin: 0 auto;
   padding-left: 30px;
   padding-right: 30px;
-  min-height: 600px;
+  min-height: 500px;
 }
 
 .split-text {
@@ -138,30 +148,7 @@ h1 {
 }
 
 .split-text.white {
-  position: relative;
-  background: var(--ink);
-}
-
-.split-text.white::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: url('/assets/up-image-section-05.jpg') center / cover no-repeat;
-  opacity: 0.18;
-  mix-blend-mode: color-dodge;
-  pointer-events: none;
-}
-
-.split-text.white > * {
-  position: relative;
-}
-
-.split-text.white h2 {
-  color: var(--white);
-}
-
-.split-text.white p {
-  color: var(--white);
+  background: var(--white);
 }
 
 h2 {
@@ -208,7 +195,7 @@ h2 {
   gap: 12px;
   font-size: 18px;
   font-weight: 600;
-  color: var(--white);
+  color: var(--dark);
 }
 
 .reasons li strong {

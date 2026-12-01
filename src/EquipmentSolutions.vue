@@ -1,0 +1,240 @@
+<script setup>
+import CtaBand from './components/CtaBand.vue'
+</script>
+
+<template>
+  <main id="consultancy">
+    <section class="page-hero">
+      <video
+        class="page-hero-video"
+        autoplay
+        muted
+        loop
+        playsinline
+        poster="/assets/hero-poster.png"
+        src="/assets/equipment_video.mp4"
+        aria-hidden="true"
+      ></video>
+      <div class="page-hero-overlay" aria-hidden="true"></div>
+      <div class="container page-hero-inner">
+        <h1 v-reveal>Equipment Solutions</h1>
+      </div>
+    </section>
+    <div class="split-frist">
+      <section class="split">
+      <div class="split-text sky" v-reveal>
+        <h2>We bridge the gap between your project requirements and China's top-tier manufacturing capabilities</h2>
+        <p>
+          TrustBridge provides comprehensive equipment sourcing and integration across the Dairy, Juice, and Beverage industries. 
+          We offer full turnkey solutions, from initial specification drawing and supplier bidding to final equipment selection. 
+          Our team qualifies and audits every bid to ensure complete compliance with your operational requirements and technical standards.
+        </p>
+      </div>
+      <div class="split-media media-112" role="img" aria-label="Stainless steel process tanks in a dairy processing facility"></div>
+    </section>
+    </div>
+    <div class="split-band">
+    <section class="split">
+      <div class="split-media media-11907" role="img" aria-label="Bottled products on a packaging line"></div>
+      <div class="split-text white" v-reveal>
+        <h2>From standalone machinery to complete processing lines</h2>
+        <p>
+          Whether you need specific Dairy Processing Equipment, advanced Juice & Beverage Processing Equipment, or precise Filling & Packaging Equipment, we ensure you get the right machinery for your specific needs.
+        </p>
+        <p>
+          Further, we provide ongoing commercial and technical management to integrate these machines into Complete Production Lines, right through to start-up and product commissioning.
+        </p>
+        <p>
+          Finally, we coordinate performance tests, signing off on the contract, and ensuring all employee training and work instructions are fully delivered. Each of these equipment solutions is available either individually or as a complete turnkey package.
+        </p>
+        <div>
+          <a class="btn" href="https://www.cmntechnologyltd.co.uk/contact-us/">Contact us</a>
+        </div>
+      </div>
+    </section>
+    </div>
+    <div class="split-frist">
+      <section class="split">
+      <div class="split-text sky" v-reveal>
+        <h2>A network of experienced and trusted manufacturers</h2>
+        <p>
+          Over the years, TrustBridge has built a strictly vetted network of professional Chinese manufacturers and OEM partners (including KRONES OEM factories). All are fully compliant with international standards and accustomed to working in high-specification Dairy, Food, and Beverage processing facilities.
+        </p>
+      </div>
+      <div class="split-media media-112" role="img" aria-label="Stainless steel process tanks in a dairy processing facility"></div>
+    </section>
+    </div>
+    <CtaBand />
+  </main>
+</template>
+
+<style scoped>
+.page-hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  background: var(--dark);
+}
+
+.page-hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.page-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(32, 32, 43, 0.7);
+}
+
+.page-hero-inner {
+  position: relative;
+  width: 100%;
+  padding-top: 60px;
+  padding-bottom: 60px;
+  text-align: center;
+}
+
+h1 {
+  font-size: 48.83px;
+  line-height: 1.2;
+  font-weight: 400;
+  color: var(--white);
+}
+
+.split-frist{
+  background: var(--white);
+  padding-top: 60px;
+  padding-bottom: 60px;
+}
+.split-band {
+  background: var(--paper);
+  padding-top: 60px;
+  padding-bottom: 60px;
+}
+
+.split {
+  display: flex;
+  align-items: stretch;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding-left: 30px;
+  padding-right: 30px;
+  min-height: 500px;
+}
+
+.split-text {
+  width: 50%;
+  padding: 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.split-text.sky {
+  background: var(--sky);
+}
+
+.split-text.white {
+  background: var(--white);
+}
+
+h2 {
+  font-size: 35px;
+  color: var(--dark);
+}
+
+.split-text p {
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.split-text .btn {
+  align-self: flex-start;
+  margin-top: 10px;
+}
+
+.split-media {
+  width: 50%;
+  min-height: 300px;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.media-112 {
+  background-image: url('/assets/112.jpg');
+}
+
+.media-11907 {
+  background-image: url('/assets/11907.jpg');
+}
+
+.reasons {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.reasons li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--dark);
+}
+
+.reasons li strong {
+  font-weight: 700;
+}
+
+.check {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  fill: var(--blue);
+  margin-top: 3px;
+}
+
+
+@media (max-width: 1024px) {
+  h1 {
+    font-size: 39.06px;
+  }
+  .split-text {
+    padding: 40px;
+  }
+}
+
+@media (max-width: 767px) {
+  h1 {
+    font-size: 33.18px;
+  }
+  .split {
+    flex-direction: column;
+    min-height: 0;
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .split-text,
+  .split-media {
+    width: 100%;
+  }
+  .split-text {
+    padding: 30px;
+  }
+  .split-media {
+    min-height: 260px;
+  }
+  h2 {
+    font-size: 28px;
+  }
+}
+</style>

@@ -1,0 +1,924 @@
+<script setup>
+import { ref, watch, onMounted, onBeforeUnmount } from 'vue'
+import CtaBand from './components/CtaBand.vue'
+
+const members = [
+  {
+    name: 'Shasha Pu',
+    photo: '/assets/shashapu.png',
+    role: 'Founder & Principal Consultant',
+    location: 'Middle East & China',
+    filled: true,
+    summary:
+      'A cross-border business leader bridging the Middle East and Chinese markets, who founded TrustBridge to eliminate the risks of overseas equipment sourcing.',
+    tags: ['Cross-Border Business', 'Dairy & Beverage Sourcing', 'Supply Chain Risk', 'Turnkey Coordination'],
+    profile: [
+      'A dynamic cross-border business leader with over a decade of experience bridging the Middle East and Chinese markets. Having worked with global giants like Qatar Airways, Shasha possesses a deep understanding of Middle Eastern business culture and international standards.',
+      'Combining this with extensive hands-on experience in the dairy and beverage processing industry, she founded TrustBridge to eliminate the risks of overseas equipment sourcing.',
+    ],
+    expertise: [
+      { title: 'Middle East & Global Business', text: 'Expert in cross-cultural communication and international project coordination.' },
+      { title: 'Dairy & Beverage Sourcing', text: 'Extensive experience in sourcing complete processing lines (UHT, pasteurization, filling, and packaging) from top-tier Chinese factories.' },
+      { title: 'Supply Chain Risk Management', text: 'Specialized in rigorous factory audits, technical alignment, and legal compliance checks.' },
+      { title: 'Turnkey Project Coordination', text: 'Acting as the vital bridge between global buyers and Chinese manufacturers, ensuring seamless execution from inquiry to final delivery.' },
+    ],
+    highlights: [],
+    closingTitle: 'Why Work With Me?',
+    closing:
+      "Instead of just being a middleman, I act as your on-the-ground project manager in China. I don't just give you a factory's price list; I ensure your equipment is technically optimized, legally protected, and delivered on time. Let's build a reliable bridge for your next project.",
+    quote: true,
+  },
+  {
+    name: 'Lee Pringle',
+    photo: '/assets/lee-photo.jpeg',
+    role: 'Senior Technical Consultant',
+    location: 'United Kingdom',
+    filled: false,
+    summary:
+      'Operations & Manufacturing Director with 25+ years of executive experience at Coca-Cola, AG Barr and Baladna, specializing in greenfield plants and large-scale CAPEX delivery.',
+    tags: ['Dairy & Beverage Processing', 'Turnkey CAPEX Delivery', 'Digital Manufacturing', 'Lean & TPM'],
+    profile: [
+      'A seasoned Operations and Manufacturing Director with over 25 years of executive experience in high-volume FMCG (Fast-Moving Consumer Goods) manufacturing. Lee has held senior engineering and operational leadership roles at global industry giants including Coca-Cola, AG Barr (UK), and Baladna Food Industries (Qatar). He specializes in greenfield plant setups, digital manufacturing systems, and large-scale CAPEX project delivery.',
+    ],
+    expertise: [
+      { title: 'Dairy & Beverage Processing', text: 'Deep expertise in multi-plant dairy, beverage, and packaging operations.' },
+      { title: 'Turnkey Project Delivery', text: 'Proven track record in managing multi-million dollar CAPEX projects ($20M - $30M annually) and leading plant commissioning.' },
+      { title: 'Digital Manufacturing & Automation', text: 'Expert in integrating SAP, MES, and AI-driven OEE monitoring systems to optimize line efficiency.' },
+      { title: 'Operational Excellence', text: 'Extensive experience in Lean Manufacturing, TPM (Total Productive Maintenance), and continuous improvement.' },
+    ],
+    highlights: [
+      { title: 'Baladna Food Industries (Qatar)', text: 'Led manufacturing operations for a 530-person team. Core member of the strategic international development team for a $300M dairy project.' },
+      { title: 'AG Barr PLC (UK)', text: 'Set up the entire engineering function for a major greenfield facility, achieving World Class AMIS status.' },
+      { title: 'Coca-Cola Enterprises (UK)', text: 'Principal architect of the European maintenance strategy, ensuring full legislative and SOX financial compliance.' },
+    ],
+    closingTitle: 'Role at TrustBridge',
+    closing:
+      'Lee serves as our Senior Technical Consultant, ensuring that every equipment solution we recommend is not only technically sound but also operationally optimized for maximum ROI. He acts as the vital bridge between your plant requirements and the engineering capabilities of our Chinese manufacturers.',
+    quote: false,
+  },
+  {
+    name: 'Yi Yang',
+    photo: '/assets/yiyang.png',
+    role: 'Engineering Project Manager',
+    location: 'China · Overseas EPC',
+    filled: false,
+    summary:
+      'Results-driven project manager with 15+ years in large-scale construction and overseas EPC delivery; certified First-Class Constructor and Cost Engineer in China.',
+    tags: ['Overseas EPC Execution', 'Factory Construction', 'Cost & Budget Control', 'HSE & Quality'],
+    profile: [
+      "A results-driven Engineering Project Manager with over 15 years of experience in large-scale construction, facility renovation, and overseas EPC project management. Yi holds a Bachelor's degree in Civil Engineering and is a certified First-Class Constructor and Cost Engineer in China. He specializes in end-to-end project execution, from budget control and site safety to multi-party coordination.",
+    ],
+    expertise: [
+      { title: 'Overseas Project Execution', text: 'Extensive experience managing construction and infrastructure projects across the Middle East, Europe, and Central Asia (including Kazakhstan and Spain).' },
+      { title: 'Facility & Factory Construction', text: 'Proven track record in managing industrial facilities, cleanrooms, and laboratory expansions (including LEED Gold certified projects).' },
+      { title: 'Cost & Budget Control', text: 'Expert in quantity surveying, cost estimation, and change order management to ensure projects stay within budget.' },
+      { title: 'HSE & Quality Management', text: 'Strict adherence to international safety standards and quality control (utilizing PDCA and 5Why analysis).' },
+    ],
+    highlights: [
+      { title: 'Overseas Quality & Safety Management', text: 'Led quality and safety inspections for major overseas projects (Kazakhstan wind power, Spain energy storage, Australia solar).' },
+      { title: 'Factory & Laboratory Projects', text: 'Managed the full lifecycle of a 4000m² office and laboratory expansion project for HP (Hewlett-Packard), achieving LEED Gold certification.' },
+      { title: 'Greenfield & Infrastructure', text: 'Served as the Technical Director for landmark projects (e.g., Chengdu Panda Base Tower) and managed large-scale facility maintenance for enterprises like ZTE.' },
+    ],
+    closingTitle: 'Role at TrustBridge',
+    closing:
+      'Yi acts as our on-site Engineering Project Manager. While we handle equipment sourcing and technical optimization, Yi ensures that the physical installation, factory infrastructure, and construction phases are executed flawlessly, safely, and on schedule.',
+    quote: false,
+  },
+  {
+    name: 'Liyu Wang',
+    photo: '/assets/liyuwang.png',
+    role: 'Project IT Lead',
+    location: 'China',
+    filled: false,
+    summary:
+      'IT and systems specialist focused on digital infrastructure and data security, keeping TrustBridge’s global sourcing operations connected, secure and reliable.',
+    tags: ['Digital Infrastructure', 'MES & Automation Support', 'Data Security', 'Technical Project Support'],
+    profile: [
+      "A dedicated IT and systems specialist with a strong focus on digital infrastructure and data security. Liyu Wang supports TrustBridge's global sourcing operations by ensuring seamless digital communication, secure data transmission, and robust system integration for complex industrial projects.",
+    ],
+    expertise: [
+      { title: 'Industrial Digital Infrastructure', text: 'Managing secure networks and digital platforms for the dairy and beverage processing equipment sector.' },
+      { title: 'Technical Project Support', text: 'Assisting the sourcing team with digital documentation, technical data translation, and system integration during equipment evaluation.' },
+      { title: 'MES & Automation Support', text: 'Providing specialized IT support for Manufacturing Execution Systems (MES) and automated control system maintenance.' },
+      { title: 'Data Security & Communications', text: 'Ensuring reliable email systems and secure cross-border data exchanges between global buyers and Chinese manufacturers.' },
+    ],
+    highlights: [],
+    closingTitle: 'Role at TrustBridge',
+    closing:
+      'Liyu Wang manages the digital backbone of our operations. She ensures that all technical documentation, equipment layouts, and communication channels are running securely and efficiently, allowing our clients to collaborate with us with absolute peace of mind.',
+    quote: false,
+  },
+]
+
+const stats = [
+  { value: '25+', label: 'Years of FMCG manufacturing leadership' },
+  { value: '$300M', label: 'Dairy project experience in Qatar' },
+  { value: '15+', label: 'Years of overseas EPC delivery' },
+  { value: '10+', label: 'Years bridging Middle East & China' },
+]
+
+const active = ref(null)
+
+function openProfile(i) {
+  active.value = i
+}
+
+function closeProfile() {
+  active.value = null
+}
+
+function step(dir) {
+  if (active.value === null) return
+  active.value = (active.value + dir + members.length) % members.length
+}
+
+function onKeydown(e) {
+  if (active.value === null) return
+  if (e.key === 'Escape') closeProfile()
+  else if (e.key === 'ArrowRight') step(1)
+  else if (e.key === 'ArrowLeft') step(-1)
+}
+
+watch(active, (val) => {
+  document.body.style.overflow = val === null ? '' : 'hidden'
+})
+
+onMounted(() => window.addEventListener('keydown', onKeydown))
+onBeforeUnmount(() => {
+  window.removeEventListener('keydown', onKeydown)
+  document.body.style.overflow = ''
+})
+</script>
+
+<template>
+  <main id="our-team">
+    <section class="hero">
+      <video
+        class="hero-video"
+        autoplay
+        muted
+        loop
+        playsinline
+        poster="/assets/hero-poster.png"
+        src="/assets/equipment_video.mp4"
+        aria-hidden="true"
+      ></video>
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <h1 v-reveal>Our Team</h1>
+        <p v-reveal>The people who carry your project from first enquiry to final delivery.</p>
+      </div>
+    </section>
+
+    <section class="intro">
+      <div class="container intro-row">
+        <div class="intro-text" v-reveal>
+          <h2>Meet the TrustBridge Team</h2>
+          <p>
+            Four specialists, one bridge. From factory audits in China to plant commissioning in the
+            Middle East, our team combines manufacturing leadership, engineering delivery, cross-border
+            commerce and secure digital infrastructure — so your equipment project is technically
+            optimized, legally protected and delivered on time.
+          </p>
+        </div>
+        <ul class="stats">
+          <li v-for="s in stats" :key="s.label" v-reveal>
+            <strong>{{ s.value }}</strong>
+            <span>{{ s.label }}</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="team">
+      <div class="container">
+        <div class="team-grid">
+          <article
+            v-for="(m, i) in members"
+            :key="m.name"
+            class="member-card"
+            :class="{ filled: m.filled }"
+            v-reveal
+            role="button"
+            tabindex="0"
+            :aria-label="'View full profile of ' + m.name"
+            @click="openProfile(i)"
+            @keydown.enter.prevent="openProfile(i)"
+            @keydown.space.prevent="openProfile(i)"
+          >
+            <div class="member-photo">
+              <img :src="m.photo" :alt="m.name" loading="lazy" />
+            </div>
+            <div class="member-info">
+              <div class="member-top">
+                <h3>{{ m.name }}</h3>
+                <span class="loc">
+                  <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                    <path
+                      fill="currentColor"
+                      d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"
+                    />
+                  </svg>
+                  {{ m.location }}
+                </span>
+              </div>
+              <p class="role">{{ m.role }}</p>
+              <div class="rule" aria-hidden="true"></div>
+              <p class="summary">{{ m.summary }}</p>
+              <ul class="tags">
+                <li v-for="t in m.tags" :key="t">{{ t }}</li>
+              </ul>
+              <span class="more">
+                View full profile
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                  <path fill="currentColor" d="M13 5l7 7-7 7-1.4-1.4L16.2 13H4v-2h12.2l-4.6-4.6L13 5z" />
+                </svg>
+              </span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <CtaBand />
+
+    <Teleport to="body">
+      <Transition name="modal">
+        <div v-if="active !== null" class="modal-backdrop" @click.self="closeProfile">
+          <div
+            class="modal"
+            role="dialog"
+            aria-modal="true"
+            :aria-label="members[active].name + ' — full profile'"
+          >
+            <header class="modal-head">
+              <img class="modal-avatar" :src="members[active].photo" :alt="members[active].name" />
+              <div class="modal-title">
+                <h3>{{ members[active].name }}</h3>
+                <p>{{ members[active].role }}</p>
+                <span class="loc">
+                  <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                    <path
+                      fill="currentColor"
+                      d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"
+                    />
+                  </svg>
+                  {{ members[active].location }}
+                </span>
+              </div>
+              <button class="modal-close" aria-label="Close profile" @click="closeProfile">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                  <path
+                    fill="currentColor"
+                    d="M18.3 5.7 12 12l6.3 6.3-1.4 1.4L10.6 13.4 5.7 18.3 4.3 16.9 10.6 10.6 4.3 4.3l1.4-1.4 6.3 6.3 6.3-6.3 1.4 1.4z"
+                  />
+                </svg>
+              </button>
+            </header>
+
+            <div class="modal-body" :key="active">
+              <section>
+                <h4>Profile</h4>
+                <p v-for="(p, pi) in members[active].profile" :key="pi">{{ p }}</p>
+              </section>
+
+              <section>
+                <h4>Core Areas of Expertise</h4>
+                <ul class="detail-list">
+                  <li v-for="e in members[active].expertise" :key="e.title">
+                    <strong>{{ e.title }}</strong>
+                    <span>{{ e.text }}</span>
+                  </li>
+                </ul>
+              </section>
+
+              <section v-if="members[active].highlights.length">
+                <h4>Key Career Highlights</h4>
+                <ul class="detail-list">
+                  <li v-for="h in members[active].highlights" :key="h.title">
+                    <strong>{{ h.title }}</strong>
+                    <span>{{ h.text }}</span>
+                  </li>
+                </ul>
+              </section>
+
+              <section>
+                <h4>{{ members[active].closingTitle }}</h4>
+                <blockquote v-if="members[active].quote">{{ members[active].closing }}</blockquote>
+                <p v-else>{{ members[active].closing }}</p>
+              </section>
+            </div>
+
+            <footer class="modal-foot">
+              <button class="nav-btn" @click="step(-1)">
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                  <path fill="currentColor" d="M11 19l-7-7 7-7 1.4 1.4L7.8 11H20v2H7.8l4.6 4.6L11 19z" />
+                </svg>
+                Previous
+              </button>
+              <span class="counter">{{ active + 1 }} / {{ members.length }}</span>
+              <button class="nav-btn" @click="step(1)">
+                Next
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                  <path fill="currentColor" d="M13 5l7 7-7 7-1.4-1.4L16.2 13H4v-2h12.2l-4.6-4.6L13 5z" />
+                </svg>
+              </button>
+            </footer>
+          </div>
+        </div>
+      </Transition>
+    </Teleport>
+  </main>
+</template>
+
+<style scoped>
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 340px;
+  display: flex;
+  align-items: center;
+  background: var(--dark);
+  padding: 0 30px;
+}
+
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, rgba(32, 32, 43, 0.85), rgba(27, 124, 184, 0.55));
+}
+
+.hero-inner {
+  position: relative;
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.hero-inner h1 {
+  font-size: 48.83px;
+  line-height: 1.2;
+  font-weight: 400;
+  color: var(--white);
+}
+
+.hero-inner p {
+  margin-top: 14px;
+  font-size: 21px;
+  color: var(--paper);
+}
+
+.intro {
+  background: var(--paper);
+  padding: 60px 0;
+}
+
+.intro-row {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+}
+
+.intro-text {
+  flex: 1 1 55%;
+  min-width: 0;
+}
+
+.intro-text h2 {
+  font-size: 39.06px;
+  margin-bottom: 16px;
+}
+
+.intro-text p {
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+.stats {
+  flex: 1 1 45%;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.stats li {
+  background: var(--white);
+  border-top: 3px solid var(--blue);
+  padding: 22px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stats strong {
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 400;
+  color: var(--blue-deep);
+  line-height: 1.1;
+}
+
+.stats span {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.team {
+  background: var(--white);
+  padding: 70px 0 90px;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+
+.member-card {
+  display: flex;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.member-card:hover,
+.member-card:focus-visible {
+  transform: translateY(-6px);
+  border-color: var(--blue);
+  /* box-shadow: 0 22px 44px rgba(32, 32, 43, 0.16); */
+  box-shadow: 0 22px 44px  #F7F9FC;
+  outline: none;
+}
+
+.member-photo {
+  flex: 0 0 42%;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--dark);
+}
+
+.member-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transform: scale(1.02);
+  transition: transform 0.45s ease;
+}
+
+.member-card:hover .member-photo img,
+.member-card:focus-visible .member-photo img {
+  transform: scale(1.07);
+}
+
+.member-info {
+  flex: 1 1 58%;
+  min-width: 0;
+  padding: 28px 26px;
+  display: flex;
+  flex-direction: column;
+}
+
+.member-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.member-info h3 {
+  font-size: 28px;
+  color: var(--dark);
+}
+
+.loc {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--blue-deep);
+  white-space: nowrap;
+}
+
+.role {
+  margin-top: 4px;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--blue-deep);
+}
+
+.rule {
+  height: 1px;
+  background: var(--line);
+  margin: 16px 0;
+}
+
+.summary {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.tags li {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--blue-deep);
+  background: var(--sky);
+  padding: 4px 10px;
+}
+
+.more {
+  margin-top: auto;
+  padding-top: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--dark);
+}
+
+.more svg {
+  transition: transform 0.3s ease;
+}
+
+.member-card:hover .more svg {
+  transform: translateX(5px);
+}
+
+.member-card.filled {
+  background: var(--blue);
+  border-color: var(--blue);
+}
+
+.member-card.filled h3,
+.member-card.filled .more {
+  color: var(--white);
+}
+
+.member-card.filled .role,
+.member-card.filled .loc {
+  color: var(--sky);
+}
+
+.member-card.filled .rule {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.member-card.filled .summary {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.member-card.filled .tags li {
+  background: rgba(255, 255, 255, 0.16);
+  color: var(--white);
+}
+
+.member-card.filled:hover,
+.member-card.filled:focus-visible {
+  border-color: var(--blue-deep);
+  box-shadow: 0 22px 44px rgba(27, 124, 184, 0.35);
+}
+
+/* Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(8, 8, 8, 0.66);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+}
+
+.modal {
+  width: 100%;
+  max-width: 820px;
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.4);
+}
+
+.modal-head {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 24px 30px;
+  background: var(--dark);
+}
+
+.modal-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center top;
+  border: 2px solid var(--blue);
+  flex: 0 0 auto;
+}
+
+.modal-title {
+  min-width: 0;
+}
+
+.modal-title h3 {
+  font-size: 28px;
+  color: var(--white);
+}
+
+.modal-title p {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--blue);
+}
+
+.modal-title .loc {
+  margin-top: 2px;
+  color: var(--sky);
+}
+
+.modal-close {
+  margin-left: auto;
+  flex: 0 0 auto;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: var(--paper);
+  cursor: pointer;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.modal-close:hover {
+  background: var(--blue);
+  border-color: var(--blue);
+}
+
+.modal-body {
+  overflow-y: auto;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.modal-body::-webkit-scrollbar {
+  width: 8px;
+}
+
+.modal-body::-webkit-scrollbar-track {
+  background: var(--paper);
+}
+
+.modal-body::-webkit-scrollbar-thumb {
+  background: var(--blue);
+}
+
+.modal-body::-webkit-scrollbar-thumb:hover {
+  background: var(--dark);
+}
+
+.modal-body h4 {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--blue-deep);
+  margin-bottom: 10px;
+}
+
+.modal-body p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+
+.modal-body p:last-child {
+  margin-bottom: 0;
+}
+
+.detail-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.detail-list li {
+  position: relative;
+  padding-left: 20px;
+  font-size: 15.5px;
+  line-height: 1.7;
+}
+
+.detail-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 8px;
+  height: 8px;
+  background: var(--blue);
+}
+
+.detail-list strong {
+  color: var(--dark);
+  font-weight: 600;
+  margin-right: 6px;
+}
+
+.detail-list span {
+  color: var(--text);
+}
+
+blockquote {
+  border-left: 3px solid var(--blue);
+  background: var(--sky);
+  padding: 18px 22px;
+  font-size: 16.5px;
+  line-height: 1.8;
+  color: var(--dark);
+  font-style: italic;
+}
+
+.modal-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 30px;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--dark);
+  background: none;
+  border: none;
+  padding: 8px 10px;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.nav-btn:hover {
+  color: var(--blue);
+}
+
+.nav-btn:focus-visible,
+.modal-close:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.counter {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.modal-enter-active,
+.modal-leave-active {
+  transition: opacity 0.3s ease;
+}
+
+.modal-enter-active .modal,
+.modal-leave-active .modal {
+  transition: transform 0.3s ease;
+}
+
+.modal-enter-from,
+.modal-leave-to {
+  opacity: 0;
+}
+
+.modal-enter-from .modal,
+.modal-leave-to .modal {
+  transform: translateY(24px) scale(0.97);
+}
+
+@media (max-width: 1024px) {
+  .hero-inner h1 {
+    font-size: 39.06px;
+  }
+  .intro-text h2 {
+    font-size: 31.25px;
+  }
+  .intro-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 36px;
+  }
+  .member-info h3 {
+    font-size: 24px;
+  }
+  .member-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+}
+
+@media (max-width: 880px) {
+  .team-grid {
+    grid-template-columns: 1fr;
+  }
+  .member-photo {
+    flex-basis: 38%;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    min-height: 280px;
+  }
+  .hero-inner h1 {
+    font-size: 33.18px;
+  }
+  .hero-inner p {
+    font-size: 18px;
+  }
+  .member-card {
+    flex-direction: column;
+  }
+  .member-photo {
+    flex: 0 0 auto;
+    height: 300px;
+  }
+  .member-top {
+    flex-direction: row;
+    align-items: baseline;
+  }
+  .stats {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .stats strong {
+    font-size: 28px;
+  }
+  .modal-backdrop {
+    padding: 14px;
+  }
+  .modal-head {
+    padding: 18px 20px;
+    gap: 14px;
+  }
+  .modal-avatar {
+    width: 56px;
+    height: 56px;
+  }
+  .modal-title h3 {
+    font-size: 22px;
+  }
+  .modal-body {
+    padding: 22px 20px;
+  }
+  .modal-foot {
+    padding: 12px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .member-card,
+  .member-photo img,
+  .more svg {
+    transition: none;
+  }
+  .member-card:hover,
+  .member-card:focus-visible {
+    transform: none;
+  }
+}
+</style>

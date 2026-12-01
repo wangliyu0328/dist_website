@@ -6,8 +6,9 @@ const open = ref(false)
 const links = [
   { label: 'Home', to: '/' },
   { label: 'What We Do', to: '/what-we-do' },
-  { label: 'Equipment Solutions', href: 'https://www.cmntechnologyltd.co.uk/project-management/' },
-  { label: 'Project Cases', href: 'https://www.cmntechnologyltd.co.uk/project-management/' },
+  { label: 'Equipment Solutions', to: '/EquipmentSolutions' },
+  { label: 'Project Cases', to: '/ProjectCases' },
+  { label: 'Our Team', to: '/our-team' },
   { label: 'Why TrustBridge', href: 'https://www.cmntechnologyltd.co.uk/company-acquisitions-and-disposals/' },
 ]
 </script>
