@@ -37,7 +37,7 @@ const services = [
         loop
         playsinline
         poster="/assets/hero-poster.png"
-        src="/assets/hero-video.mp4"
+        src="/assets/equipment_video.mp4"
         aria-hidden="true"
       ></video>
       <div class="hero-overlay" aria-hidden="true"></div>
