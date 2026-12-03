@@ -1,5 +1,12 @@
 <script setup>
 import CtaBand from './components/CtaBand.vue'
+
+const networkCards = [
+  { icon: 'dairy', tone: 'paper', title: 'Dairy Processing', sub: 'Mix plants, UHT' },
+  { icon: 'filling', tone: 'sky', title: 'Filling & Packaging', sub: 'Glass bottle, PET' },
+  { icon: 'automation', tone: 'sky', title: 'Automation', sub: 'KUKA robotic palletizing' },
+  { icon: 'turnkey', tone: 'paper', title: 'Turnkey Delivery', sub: 'FAT, Site commissioning' },
+]
 </script>
 
 <template>
@@ -17,7 +24,7 @@ import CtaBand from './components/CtaBand.vue'
       ></video>
       <div class="page-hero-overlay" aria-hidden="true"></div>
       <div class="container page-hero-inner">
-        <h1 v-reveal>Equipment Solutions</h1>
+        <h2 v-reveal>Equipment Solutions</h2>
       </div>
     </section>
     <div class="split-frist">
@@ -53,17 +60,56 @@ import CtaBand from './components/CtaBand.vue'
       </div>
     </section>
     </div>
-    <div class="split-frist">
+    <div class="split-band">
       <section class="split">
-      <div class="split-text sky" v-reveal>
-        <h2>A network of experienced and trusted manufacturers</h2>
-        <p>
-          Over the years, TrustBridge has built a strictly vetted network of professional Chinese manufacturers and OEM partners (including KRONES OEM factories). All are fully compliant with international standards and accustomed to working in high-specification Dairy, Food, and Beverage processing facilities.
-        </p>
-      </div>
-      <div class="split-media media-112" role="img" aria-label="Stainless steel process tanks in a dairy processing facility"></div>
-    </section>
+        <div class="split-text sky"  v-reveal>
+         
+            <h2>A network of experienced and trusted manufacturers</h2>
+            <div class="network-grid">
+              <article v-for="(c, i) in networkCards" :key="c.title" class="network-card" :class="c.tone" v-reveal>
+                <span class="card-index" aria-hidden="true">0{{ i + 1 }}</span>
+                <div class="card-icon">
+                <svg v-if="c.icon === 'dairy'" viewBox="0 0 48 48" aria-hidden="true">
+                  <path d="M14 12c0-3.5 4.5-6 10-6s10 2.5 10 6" />
+                  <path d="M14 12v20a4 4 0 0 0 4 4h12a4 4 0 0 0 4-4V12" />
+                  <path d="M14 22h20" />
+                  <path d="M24 6v10M19 19l5-3 5 3" />
+                  <path d="M18 36v6M30 36v6" />
+                  <path d="M34 16h6v10h-6" />
+                </svg>
+                <svg v-else-if="c.icon === 'filling'" viewBox="0 0 48 48" aria-hidden="true">
+                  <path d="M17 6h6v6l3 5v25H14V17l3-5V6z" />
+                  <path d="M17 10h6M14 26h12" />
+                  <path d="M30 24l3-4h6l3 4v18H30V24z" />
+                  <path d="M36 24v18M30 28h12" />
+                </svg>
+                <svg v-else-if="c.icon === 'automation'" viewBox="0 0 48 48" aria-hidden="true">
+                  <path d="M8 42h24M16 42v-6h10v6" />
+                  <circle cx="21" cy="31" r="3" />
+                  <path d="M19 29l-5-9" />
+                  <circle cx="13" cy="17" r="3" />
+                  <path d="M16 16l12-5" />
+                  <circle cx="30" cy="10" r="2.5" />
+                  <path d="M32 8l7-2M32 12l7 2" />
+                  <path d="M36 24a13 13 0 0 1-5 9" />
+                </svg>
+                <svg v-else viewBox="0 0 48 48" aria-hidden="true">
+                  <circle cx="16" cy="16" r="8" />
+                  <circle cx="16" cy="16" r="2.5" />
+                  <path d="M22 22l16 16" />
+                  <path d="M30 30l3-3M34 34l3-3" />
+                  <path d="M8 36l4 4 8-8" />
+                </svg>
+                </div>
+                <h3>{{ c.title }}</h3>
+                <p>{{ c.sub }}</p>
+              </article>
+            </div>
+        </div>
+        <div class="network-photo" v-reveal role="img" aria-label="KUKA robotic palletizing arm on a packaging line"></div>
+      </section>
     </div>
+
     <CtaBand />
   </main>
 </template>
@@ -94,16 +140,13 @@ import CtaBand from './components/CtaBand.vue'
 
 .page-hero-inner {
   position: relative;
-  width: 100%;
+  width: 80%;
   padding-top: 60px;
   padding-bottom: 60px;
   text-align: center;
 }
 
-h1 {
-  font-size: 48.83px;
-  line-height: 1.2;
-  font-weight: 400;
+.page-hero-inner h2 {
   color: var(--white);
 }
 
@@ -145,13 +188,17 @@ h1 {
 }
 
 h2 {
-  font-size: 35px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 39px;
+  font-weight: bold;
+  margin-bottom: 16px;
   color: var(--dark);
 }
 
 .split-text p {
-  font-size: 17px;
-  line-height: 1.6;
+  font-size: 20px;
+  line-height: 1.8;
+  padding: 5px;
   color: var(--text);
 }
 
@@ -186,7 +233,8 @@ h2 {
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  font-size: 18px;
+  font-size: 20px;
+  line-height: 1.8;
   font-weight: 600;
   color: var(--dark);
 }
@@ -203,20 +251,259 @@ h2 {
   margin-top: 3px;
 }
 
+.network {
+  position: relative;
+  background: var(--ink);
+  padding: 90px 0;
+}
+
+.network::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('/assets/up-image-section-05.jpg') center / cover no-repeat;
+  opacity: 0.18;
+  mix-blend-mode: color-dodge;
+  pointer-events: none;
+}
+
+.network-layout {
+  position: relative;
+  display: flex;
+  gap: 50px;
+  align-items: stretch;
+}
+
+.network-main {
+  flex: 1.5;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.network-main h2 {
+  color: var(--white);
+  margin-bottom: 0;
+}
+
+.network-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-rows: 1fr;
+  gap: 20px;
+}
+
+.network-card {
+  position: relative;
+  overflow: hidden;
+  padding: 24px 22px;
+  min-height: 190px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-radius: 16px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.network-card::before {
+  content: '';
+  position: absolute;
+  top: -46px;
+  right: -46px;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  pointer-events: none;
+  transition: transform 0.4s ease;
+}
+
+.network-card::after {
+  content: '';
+  position: absolute;
+  left: 22px;
+  bottom: 0;
+  height: 3px;
+  width: 34px;
+  border-radius: 3px 3px 0 0;
+  transition: width 0.35s ease;
+}
+
+.network-card:hover {
+  transform: translateY(-6px);
+}
+
+.network-card:hover::before {
+  transform: scale(1.35);
+}
+
+.network-card:hover::after {
+  width: calc(100% - 44px);
+}
+
+.network-card.paper {
+  background: linear-gradient(160deg, #ffffff 30%, #eaf6ff 100%);
+  border: 1px solid rgba(41, 152, 219, 0.22);
+  box-shadow: 0 6px 18px rgba(27, 124, 184, 0.1);
+}
+
+.network-card.paper::before {
+  background: radial-gradient(circle, rgba(41, 152, 219, 0.16), transparent 70%);
+}
+
+.network-card.paper::after {
+  background: linear-gradient(90deg, var(--blue), var(--blue-deep));
+}
+
+.network-card.paper:hover {
+  box-shadow: 0 18px 38px rgba(27, 124, 184, 0.24);
+}
+
+.network-card.sky {
+  background: linear-gradient(150deg, var(--blue) 0%, var(--blue-deep) 55%, #135a86 100%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 8px 22px rgba(19, 90, 134, 0.32);
+}
+
+.network-card.sky::before {
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.22), transparent 70%);
+}
+
+.network-card.sky::after {
+  background: linear-gradient(90deg, #ffffff, var(--sky));
+}
+
+.network-card.sky:hover {
+  box-shadow: 0 18px 42px rgba(19, 90, 134, 0.45);
+}
+
+.card-index {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.network-card.paper .card-index {
+  color: rgba(27, 124, 184, 0.22);
+}
+
+.network-card.sky .card-index {
+  color: rgba(255, 255, 255, 0.32);
+}
+
+.card-icon {
+  width: 54px;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  margin-bottom: 8px;
+  transition: transform 0.3s ease;
+}
+
+.network-card:hover .card-icon {
+  transform: scale(1.08) rotate(-4deg);
+}
+
+.network-card.paper .card-icon {
+  background: linear-gradient(150deg, var(--sky), #ffffff);
+  border: 1px solid rgba(41, 152, 219, 0.3);
+  box-shadow: 0 4px 10px rgba(41, 152, 219, 0.16);
+}
+
+.network-card.sky .card-icon {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  backdrop-filter: blur(4px);
+}
+
+.network-card svg {
+  width: 34px;
+  height: 34px;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.3s ease;
+}
+
+.network-card.paper svg {
+  stroke: var(--blue-deep);
+}
+
+.network-card.paper:hover svg {
+  stroke: var(--blue);
+}
+
+.network-card.sky svg {
+  stroke: var(--white);
+}
+
+.network-card h3 {
+  font-family: var(--font-body);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.35;
+  margin: 0;
+}
+
+.network-card p {
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+}
+
+.network-card.paper h3 {
+  color: var(--dark);
+}
+
+.network-card.paper p {
+  color: #5c6b78;
+}
+
+.network-card.sky h3 {
+  color: var(--white);
+}
+
+.network-card.sky p {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.network-photo {
+  flex: 1;
+  min-width: 0;
+  border-radius: 15px;
+  background: url('/assets/112.jpg') center / cover no-repeat;
+  min-height: 400px;
+}
+
+@media (max-width: 1200px) {
+  .network-layout {
+    flex-direction: column;
+  }
+  .network-photo {
+    min-height: 320px;
+  }
+}
 
 @media (max-width: 1024px) {
-  h1 {
-    font-size: 39.06px;
-  }
   .split-text {
     padding: 40px;
+  }
+  .network {
+    padding: 60px 0;
   }
 }
 
 @media (max-width: 767px) {
-  h1 {
-    font-size: 33.18px;
-  }
   .split {
     flex-direction: column;
     min-height: 0;
@@ -233,8 +520,70 @@ h2 {
   .split-media {
     min-height: 260px;
   }
-  h2 {
-    font-size: 28px;
+  .network {
+    padding: 40px 0;
+  }
+  .network-grid {
+    gap: 12px;
+  }
+  .network-card {
+    padding: 18px 16px;
+    min-height: 160px;
+    border-radius: 13px;
+  }
+  .card-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 11px;
+  }
+  .network-card svg {
+    width: 28px;
+    height: 28px;
+  }
+  .card-index {
+    font-size: 20px;
+    top: 12px;
+    right: 14px;
+  }
+  .network-card::after {
+    left: 16px;
+  }
+  .network-card:hover::after {
+    width: calc(100% - 32px);
+  }
+  .network-card h3 {
+    font-size: 16px;
+  }
+  .network-card p {
+    font-size: 13.5px;
+  }
+  .network-photo {
+    min-height: 260px;
+  }
+}
+
+@media (max-width: 560px) {
+  .network-grid {
+    grid-template-columns: 1fr;
+  }
+  .network-card {
+    min-height: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .network-card,
+  .network-card::before,
+  .network-card::after,
+  .card-icon,
+  .network-card svg {
+    transition: none;
+  }
+  .network-card:hover {
+    transform: none;
+  }
+  .network-card:hover .card-icon {
+    transform: none;
   }
 }
 </style>

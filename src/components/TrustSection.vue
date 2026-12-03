@@ -17,7 +17,7 @@ const reasons = [
         <p class="lead">
           With practical experience in international trade and dairy processing projects in the Middle East, 
           we understand the importance of technical expertise, transparent communication, and reliable project coordination.
-          Our mission is to make sourcing from China more efficient, transparent, and dependa.
+          Our mission is to make sourcing from China more efficient, transparent, and dependable.
         </p>
         <ul class="reasons">
           <li v-for="reason in reasons" :key="reason">
@@ -64,7 +64,7 @@ const reasons = [
 .trust-photo {
   width: 45%;
   border-radius: 15px;
-  background: url('/assets/810.jpg') center / cover no-repeat;
+  background: url('/assets/factory.png') center / cover no-repeat;
   min-height: 400px;
 }
 
@@ -76,13 +76,17 @@ const reasons = [
 }
 
 h2 {
+  font-family: 'Roboto', sans-serif;
+  font-size: 39px;
+  font-weight: bold;
+  margin-bottom: 16px;
   color: var(--white);
-  font-size: 33px;
 }
 
 .lead {
   font-size: 20px;
-  line-height: 1.6;
+  line-height: 1.8;
+  padding: 5px;
   color: var(--white);
 }
 
@@ -100,7 +104,8 @@ h2 {
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  font-size: 18px;
+  font-size: 20px;
+  line-height: 1.8;
   color: var(--white);
 }
 
@@ -126,11 +131,8 @@ h2 {
   .trust {
     padding: 50px 0;
   }
-  h2 {
-    font-size: 28px;
-  }
   .lead {
-    font-size: 18px;
+    font-size: 20px;
   }
 }
 </style>

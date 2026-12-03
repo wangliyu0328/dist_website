@@ -1,20 +1,65 @@
 <script setup>
-const reasons=[
-  { label: 'Scope', text: 'Design and integration of an advanced continuous sugar dissolving system for a high-capacity dairy plant.' },
-  { label: 'Our Role', text: 'Technical feasibility study, equipment selection, and factory audit.' },
-  { label: 'Highlight', text: "Ensured the system perfectly matched the client's existing Brix and temperature control requirements, significantly improving production efficiency and reducing energy consumption."}
-]
-const mixReasons = [
-  { label: 'Scope', text: 'Full turnkey liquid processing line from raw material pre-treatment, continuous mixing, and filling, all the way to final palletizing.' },
-  { label: 'Our Role', text: 'Full supply chain coordination, factory vetting, and technical layout optimization.' },
-  { label: 'Highlight', text: "Integrated multiple sub-systems from different Chinese OEMs into a single, seamless production line, ensuring precise material flow and eliminating space constraints for the client's new facility." }
-]
 import WhyChooseSection from './components/WhyChooseSection.vue'
 import CtaBand from './components/CtaBand.vue'
+
+const cases = [
+  {
+    id: '01',
+    region: 'Qatar',
+    sector: 'Dairy Processing',
+    title: '$300M Mega Dairy Greenfield Project',
+    image: '/assets/CocaCola.png',
+    alt: 'Stainless steel pipework and valve clusters of a continuous sugar dissolving system',
+    points: [
+      { label: 'Scope', text: 'End-to-end plant design, budget estimation, and supplier assessment for a mega dairy production facility.' },
+      { label: 'Our Role', text: 'Strategic Development & Project Lead (Led by Lee Pringle)' },
+      { label: 'Impact', text: "Strategic Development & Project Lead (Led by Lee Pringle)" },
+    ],
+  },
+  {
+    id: '02',
+    region: 'UK',
+    sector: 'Turnkey Delivery',
+    title: 'Turnkey Liquid Processing & Packaging Line',
+    image: '/assets/kuka.png',
+    alt: 'Operator supervising a conveyor and filling line inside a liquid processing plant',
+    points: [
+      { label: 'Scope', text: 'Set up the entire engineering function for a greenfield manufacturing facility (capacity: 2.8M litres/day) and developed the European maintenance strategy.' },
+      { label: 'Our Role', text: 'Head of Engineering (Led by Lee Pringle)' },
+      { label: 'Impact', text: "Achieved World Class AMIS status; ensured full legislative and SOX financial compliance across the site." },
+    ],
+  },
+  {
+    id: '03',
+    region: 'Middle East',
+    sector: 'Engineering Leadership',
+    title: 'Continuous Sugar Dissolving System Integration',
+    image: '/assets/tank.png',
+    alt: 'Engineer inspecting a stainless steel processing line in a greenfield dairy facility',
+    points: [
+      { label: 'Scope', text: 'Full turnkey integration of an advanced continuous sugar dissolving system for a high-capacity dairy plant.' },
+      { label: 'Our Role', text: 'Technical Optimization & Supply Chain Coordination (Led by Shasha Pu)' },
+      { label: 'Impact', text: "Integrated sub-systems from Chinese OEMs to perfectly match the client's Brix and temperature control requirements, significantly improving energy efficiency."},
+    ],
+  },
+  {
+    id: '04',
+    region: 'Middle East',
+    sector: 'Process Upgrade',
+    title: 'Complete Mix Plant Production Line',
+    image: '/assets/walve.jpg',
+    alt: 'Plate heat exchangers and automated valve matrix of a modernized pasteurization plant',
+    points: [
+      { label: 'Scope', text: 'Full turnkey liquid processing line from raw material pre-treatment, continuous mixing, and filling, to final palletizing.' },
+      { label: 'Our Role', text: 'Factory Vetting & Layout Optimization (Led by Shasha Pu)' },
+      { label: 'Impact', text: "Successfully combined multiple sub-systems from different Chinese factories into a single seamless line, eliminating space constraints for the client's new facility."},
+    ],
+  },
+]
 </script>
 
 <template>
-  <main id="about-us">
+  <main id="project-cases">
     <section class="hero">
       <video
         class="hero-video"
@@ -28,63 +73,49 @@ import CtaBand from './components/CtaBand.vue'
       ></video>
       <div class="hero-overlay" aria-hidden="true"></div>
       <div class="hero-inner">
-        <h1 v-reveal>Project Cases</h1>
-      </div>
-    </section>
-    <section class="plevnik">
-      <div class="inner">
-        <div class="plevnik-box" v-reveal>
-          <h3>Proven Expertise in Global Equipment Sourcing</h3>
-          <div class="team-photo" role="img" aria-label="The Plevnik team"></div>
-          <p>Our team brings decades of combined experience in delivering high-specification processing solutions. Below are representative examples of projects successfully managed and optimized by our core team. (Client names are withheld due to strict NDAs).</p>
-        </div>
+        <h2 v-reveal>Project Cases</h2>
       </div>
     </section>
 
-    <section class="services">
+    <section class="cases">
       <div class="inner">
-        <div class="services-row">
-          <img class="intro-logo" src="/assets/112.jpg" alt="信桥" width="800" height="400" />
-          <div class="services-intro" v-reveal>
-            <div class="icon-box">
-              <h2>Complete Mix Plant Production Line (Middle East)</h2>
+        <div class="cases-intro" v-reveal>
+          <h2>Proven Expertise in Global Equipment Sourcing &amp; Turnkey Delivery</h2>
+          <p>
+            Our team combines executive manufacturing leadership with deep local supply chain
+            execution. Below are representative projects delivered across the Middle East and Europe.
+            <em>(Client names are withheld due to strict NDAs.)</em>
+          </p>
+        </div>
+
+        <div class="case-list">
+          <article v-for="c in cases" :key="c.id" class="case-card" v-reveal>
+            <div class="case-body">
+              <div class="case-meta">
+                <span class="case-no">Case {{ c.id }}</span>
+                <span class="case-chip region">{{ c.region }}</span>
+                <span class="case-chip sector">{{ c.sector }}</span>
+              </div>
+              <h2>{{ c.title }}</h2>
+              <ul class="reasons">
+                <li v-for="point in c.points" :key="point.label">
+                  <svg class="check" viewBox="0 0 512 512" aria-hidden="true">
+                    <path
+                      d="M504 256c0 136.967-111.033 248-248 248S8 392.967 8 256 119.033 8 256 8s248 111.033 248 248zM227.314 387.314l184-184c6.248-6.248 6.248-16.379 0-22.627l-22.627-22.627c-6.248-6.249-16.379-6.249-22.628 0L216 308.118l-70.059-70.059c-6.248-6.248-16.379-6.248-22.628 0l-22.627 22.627c-6.248 6.248-6.248 16.379 0 22.627l104 104c6.249 6.249 16.379 6.249 22.628.001z"
+                    />
+                  </svg>
+                  <span><strong>{{ point.label }}:</strong> {{ point.text }}</span>
+                </li>
+              </ul>
             </div>
-          </div>
-        </div>
-        <div class="reason-cols" v-reveal>
-          <div class="reason-col" v-for="reason in mixReasons" :key="reason.label">
-            <h3>{{ reason.label }}</h3>
-            <p>{{ reason.text }}</p>
-          </div>
+            <div class="case-media">
+              <img :src="c.image" :alt="c.alt" loading="lazy" />
+            </div>
+          </article>
         </div>
       </div>
     </section>
-
-
-
-    <section class="welcome">
-      <div class="inner welcome-row">
-        <div class="welcome-text" v-reveal>
-          <h2>Continuous Sugar Dissolving System Integration (Middle East)</h2>
-          <ul class="reasons">
-          <li v-for="reason in reasons" :key="reason.label">
-            <svg class="check" viewBox="0 0 512 512" aria-hidden="true">
-              <path
-                d="M504 256c0 136.967-111.033 248-248 248S8 392.967 8 256 119.033 8 256 8s248 111.033 248 248zM227.314 387.314l184-184c6.248-6.248 6.248-16.379 0-22.627l-22.627-22.627c-6.248-6.249-16.379-6.249-22.628 0L216 308.118l-70.059-70.059c-6.248-6.248-16.379-6.248-22.628 0l-22.627 22.627c-6.248 6.248-6.248 16.379 0 22.627l104 104c6.249 6.249 16.379 6.249 22.628.001z"
-              />
-            </svg>
-            <span><strong>{{ reason.label }}:</strong> {{ reason.text }}</span>
-            </li>
-        </ul>
-        </div>
-        <div class="welcome-photo" role="img" aria-label="Dairy processing equipment"></div>
-       
-      </div>
-    </section>
-
-    <WhyChooseSection/>
     <CtaBand />
-
   </main>
 </template>
 
@@ -92,17 +123,17 @@ import CtaBand from './components/CtaBand.vue'
 .inner {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 60px 0;
+  padding: 80px 0;
 }
 
 .hero {
   position: relative;
   overflow: hidden;
-  min-height: 300px;
+  min-height: 340px;
   display: flex;
   align-items: center;
   background: var(--dark);
-  padding: 0 30px;
+  padding: 40px 30px;
 }
 
 .hero-video {
@@ -116,7 +147,7 @@ import CtaBand from './components/CtaBand.vue'
 .hero-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(32, 32, 43, 0.7);
+  background: linear-gradient(100deg, rgba(32, 32, 43, 0.88) 0%, rgba(27, 124, 184, 0.55) 100%);
 }
 
 .hero-inner {
@@ -127,260 +158,103 @@ import CtaBand from './components/CtaBand.vue'
   text-align: center;
 }
 
-h1 {
-  font-size: 48.83px;
-  line-height: 1.2;
-  font-weight: 400;
+h2 {
+  font-family: 'Roboto', sans-serif;
+  font-size: 39px;
+  font-weight: bold;
+  margin-bottom: 16px;
+  color: var(--dark);
+}
+
+.hero-inner h2 {
   color: var(--white);
 }
 
-.welcome {
+.cases {
+  background: var(--white);
   padding: 0 30px;
 }
 
-.welcome-row {
-  display: flex;
-  flex-wrap: nowrap;
+.cases-intro {
+  max-width: 900px;
+  margin: 0 auto 56px;
+  text-align: center;
 }
 
-.welcome-text {
-  flex: 0 1 auto;
-  min-width: 0;
-  width: 100%;
-  background: var(--sky);
-  padding: 60px;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.welcome-text h2 {
-  font-size: 48.83px;
-  line-height: 1.2;
-  font-weight: 400;
-  color: var(--dark);
-  margin: 0;
-}
-
-.t-dark p {
-  font-size: 21px;
-  line-height: 1.6;
-  color: var(--dark);
-  margin: 0 0 14.4px;
-}
-
-.t-gray p {
-  font-size: 17px;
+.cases-intro p {
+  font-size: 20px;
   line-height: 1.8;
   color: var(--text);
-  margin: 0 0 14.4px;
-}
-
-.welcome-photo {
-  flex: 0 1 auto;
-  min-width: 0;
-  width: 50%;
-  min-height: 300px;
-  background: url('/assets/13239.jpg') center / cover no-repeat;
-}
-
-.welcome-stack {
-  flex: 0 1 auto;
-  min-width: 0;
-  width: 50%;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.stack-factory {
-  min-height: 475px;
-  background: url('/assets/2010-10-13-12.58.31-scaled.jpg') center / cover no-repeat;
-}
-
-.stack-charles {
-  min-height: 568px;
-  background: url('/assets/charles-683x1024.jpg') center / cover no-repeat;
-}
-
-.services {
-  position: relative;
-  background: #000;
-  padding: 0 30px;
-}
-
-.services-row {
-  position: relative;
-  display: flex;
-  flex-wrap: nowrap;
-  gap: 60px;
-}
-
-.services-intro {
-  flex: 0 1 auto;
-  min-width: 0;
-  width: 75%;
-  min-height: 320px;
-  background: transparent;
-  padding: 60px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 20px;
-}
-
-.services-row > .intro-logo {
-  flex: 0 1 40%;
-  min-width: 0;
-  width: 40%;
-  height: auto;
-  align-self: stretch;
-  object-fit: cover;
-}
-
-.icon-box {
-  margin-bottom: 15px;
-}
-.services-intro h2 {
-  font-size: 38px;
-  line-height: 1.2;
-  font-weight: 400;
-  color: var(--white);
-  margin: 8px 0 16px;
-}
-
-.services-intro .desc {
-  font-size: 21px;
-  line-height: 1.6;
-  color: var(--paper);
+  padding: 0;
   margin: 0;
 }
 
-.ab-btn {
-  display: inline-block;
-  font-family: var(--font-body);
-  font-size: 18px;
-  font-weight: 500;
-  line-height: 1.8;
-  color: var(--dark);
-  background: var(--blue);
-  padding: 10px 20px;
-  border: none;
-  border-radius: 0;
-  cursor: pointer;
-  transition: background-color 0.3s ease, color 0.3s ease;
+.cases-intro em {
+  font-style: normal;
+  color: var(--blue-deep);
+  font-weight: 600;
 }
 
-.ab-btn:hover {
-  background: var(--dark);
-  color: var(--paper);
-}
-
-.services-cards {
-  flex: 0 1 auto;
-  min-width: 0;
-  width: 100%;
+.case-list {
   display: flex;
   flex-direction: column;
-  gap: 40px;
+  gap: 48px;
 }
 
-.card-row {
+.case-card {
+  display: flex;
+  align-items: stretch;
+  background: #F7F9FC;
+  border: 1px solid var(--line);
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.case-card:hover {
+  border-color: var(--blue);
+  box-shadow: 0 18px 44px rgba(32, 32, 43, 0.12);
+}
+
+.case-body {
+  flex: 0 0 60%;
+  max-width: 60%;
+  min-width: 0;
+  padding: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.case-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 20px;
+  align-items: center;
+  gap: 10px;
 }
 
-.card {
-  flex: 0 1 auto;
-  min-width: 0;
-  width: 45%;
-  min-height: 420px;
+.case-no {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--blue-deep);
 }
 
-.card-row.reverse .card {
-  width: 100%;
-  min-height: 0;
+.case-chip {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  padding: 7px 12px;
 }
 
-.card-body {
-  padding: 40px;
-}
-
-.card.paper {
-  background: var(--paper);
-}
-
-.card.sky {
-  background: var(--sky);
-}
-
-.card img {
-  width: 60px;
-  height: 60px;
-}
-
-.card h3 {
-  font-family: var(--font-body);
-  font-size: 25px;
-  font-weight: 400;
-  text-transform: capitalize;
-  line-height: 1.5;
-  color: var(--dark);
-  margin: 8px 0 10px;
-}
-
-.card p {
-  font-size: 17px;
-  line-height: 1.8;
-  color: var(--text);
-  margin: 0;
-}
-
-.plevnik {
-  background: var(--paper);
-  padding: 0 30px;
-}
-
-.plevnik-box {
-  background: var(--white);
-  padding: 60px;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.plevnik-box h3 {
-  font-size: 39.06px;
-  line-height: 1.3;
-  font-weight: 400;
-  color: var(--dark);
-  margin: 8px 0 16px;
-}
-
-.plevnik-logo {
-  display: inline;
-  width: 80px;
-  vertical-align: baseline;
-}
-
-.team-photo {
-  min-height: 588px;
-  background: url('/assets/Team-Plevnik.jpg') center / cover no-repeat;
-}
-
-.plevnik-box p {
-  font-size: 24px;
-  line-height: 1.6;
-  color: #000;
-  margin: 0 0 14.4px;
-}
-
-.ab-btn-block {
-  display: block;
-  width: 100%;
-  text-align: center;
+.case-chip.region {
+  background: var(--dark);
   color: var(--white);
+}
+
+.case-chip.sector {
+  background: var(--sky);
+  color: var(--blue-deep);
 }
 
 .reasons {
@@ -393,144 +267,90 @@ h1 {
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  font-size: 24px;
-  font-weight: 600;
-  color: var(--dark);
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--text);
 }
 
 .reasons li strong {
   font-weight: 700;
+  color: var(--dark);
 }
 
 .check {
   flex: none;
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
   fill: var(--blue);
-  margin-top: 3px;
+  margin-top: 4px;
 }
 
-.reason-cols {
-  display: flex;
-  gap: 48px;
-  margin-top: 50px;
-}
-
-.reason-col {
-  flex: 1 1 0;
+.case-media {
+  flex: 0 0 40%;
+  max-width: 40%;
   min-width: 0;
+  position: relative;
+  overflow: hidden;
+  background: var(--dark);
 }
 
-.reason-col h3 {
-  font-family: var(--font-body);
-  font-size: 24px;
-  font-weight: 700;
-  line-height: 1.4;
-  text-align: center;
-  color: var(--white);
-  margin: 0 0 12px;
+.case-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
 }
 
-.reason-col p {
-  font-size: 24px;
-  line-height: 1.6;
-  color: var(--paper);
-  margin: 0;
-}
-
-@media (max-width: 1200px) {
-  .card-body {
-    padding: 30px;
-  }
+.case-card:hover .case-media img {
+  transform: scale(1.05);
 }
 
 @media (max-width: 1024px) {
-  .inner {
-    max-width: 1024px;
-  }
-  h1,
-  .welcome-text h2 {
-    font-size: 39.06px;
-  }
-  .plevnik-box h3 {
-    font-size: 31.25px;
-  }
-  .card h3 {
-    font-size: 20px;
-  }
-  .welcome-text,
-  .services-intro,
-  .plevnik-box {
-    padding: 40px;
-  }
-  .services-row {
-    flex-wrap: wrap;
-  }
-  .services-row > .intro-logo {
-    width: 100%;
-    flex-basis: 100%;
-    max-height: 420px;
-  }
-  .services-intro {
-    width: 100%;
-    min-height: 0;
+  .case-body {
+    padding: 36px;
   }
 }
 
 @media (max-width: 880px) {
-  .welcome-row {
+  .inner {
+    padding: 56px 0;
+  }
+  .case-list {
+    gap: 36px;
+  }
+  .case-card {
     flex-wrap: wrap;
+  }
+  .case-body {
+    flex-basis: 100%;
+    max-width: 100%;
+    padding: 30px;
+  }
+  .case-media {
+    flex-basis: 100%;
+    max-width: 100%;
+    min-height: 260px;
   }
 }
 
 @media (max-width: 767px) {
-  h1,
-  .welcome-text h2 {
-    font-size: 33.18px;
+  .reasons li {
+    font-size: 17px;
   }
-  .reason-cols {
-    flex-direction: column;
-    gap: 24px;
-  }
-  .plevnik-box h3 {
-    font-size: 27.65px;
-  }
-  .card h3 {
-    font-size: 19.2px;
-  }
-  .t-dark p,
-  .services-intro .desc {
-    font-size: 20px;
-  }
-  .plevnik-box p {
-    font-size: 22px;
-  }
-  .welcome-text,
-  .services-intro,
-  .plevnik-box {
-    padding: 30px;
-  }
-  .welcome-photo,
-  .welcome-stack {
-    width: 100%;
-  }
-  .services-row {
-    gap: 40px;
-  }
-  .card-row.reverse {
-    flex-direction: column-reverse;
-  }
-  .card {
-    width: 100%;
-    min-height: 346px;
-  }
-  .card-body {
-    width: 100%;
-    max-width: 100%;
-  }
-  .team-photo {
-    min-height: 300px;
+  .case-media {
+    min-height: 220px;
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .case-media img,
+  .case-card {
+    transition: none;
+  }
+  .case-card:hover .case-media img {
+    transform: none;
+  }
+}
 </style>

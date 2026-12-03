@@ -13,8 +13,9 @@
       <div class="welcome-text" v-reveal>
         <p class="tagline">Your Trusted Sourcing Partner</p>
         <p class="body">
-          Your Independent Sourcing Consultant TrustBridge provides <strong>end-to-end</strong> project coordination, technical clarification, and supply chain management. 
-          We act as the single point of contact to protect your commercial interests.
+          TrustBridge provides <strong>end-to-end</strong> project coordination, technical clarification, 
+          and supply chain management for dairy and beverage processing projects. 
+          We act as your single point of contact, protecting your commercial interests from factory audits to final delivery.
         </p>
       </div>
     </div>
@@ -41,7 +42,10 @@
 }
 
 h2 {
-  font-size: 35px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 39px;
+  font-weight: bold;
+  margin-bottom: 16px;
   color: var(--dark);
 }
 
@@ -61,7 +65,8 @@ h2 {
 
 .body {
   font-size: 20px;
-  line-height: 1.6;
+  line-height: 1.8;
+  padding: 5px;
   color: var(--dark);
 }
 
@@ -83,12 +88,11 @@ h2 {
   .welcome {
     padding: 50px 0;
   }
-  h2,
   .tagline {
     font-size: 28px;
   }
   .body {
-    font-size: 18px;
+    font-size: 20px;
   }
 }
 </style>

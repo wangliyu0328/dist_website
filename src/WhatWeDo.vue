@@ -22,7 +22,7 @@ const reasons=[
       ></video>
       <div class="page-hero-overlay" aria-hidden="true"></div>
       <div class="container page-hero-inner">
-        <h1 v-reveal>What We Do</h1>
+        <h2 v-reveal>What We Do</h2>
       </div>
     </section>
     <div class="split-frist">
@@ -107,10 +107,7 @@ const reasons=[
   text-align: center;
 }
 
-h1 {
-  font-size: 48.83px;
-  line-height: 1.2;
-  font-weight: 400;
+.page-hero-inner h2 {
   color: var(--white);
 }
 
@@ -152,13 +149,17 @@ h1 {
 }
 
 h2 {
-  font-size: 35px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 39px;
+  font-weight: bold;
+  margin-bottom: 16px;
   color: var(--dark);
 }
 
 .split-text p {
-  font-size: 17px;
-  line-height: 1.6;
+  font-size: 20px;
+  line-height: 1.8;
+  padding: 5px;
   color: var(--text);
 }
 
@@ -193,7 +194,8 @@ h2 {
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  font-size: 18px;
+  font-size: 20px;
+  line-height: 1.8;
   font-weight: 600;
   color: var(--dark);
 }
@@ -212,18 +214,12 @@ h2 {
 
 
 @media (max-width: 1024px) {
-  h1 {
-    font-size: 39.06px;
-  }
   .split-text {
     padding: 40px;
   }
 }
 
 @media (max-width: 767px) {
-  h1 {
-    font-size: 33.18px;
-  }
   .split {
     flex-direction: column;
     min-height: 0;
@@ -239,9 +235,6 @@ h2 {
   }
   .split-media {
     min-height: 260px;
-  }
-  h2 {
-    font-size: 28px;
   }
 }
 </style>

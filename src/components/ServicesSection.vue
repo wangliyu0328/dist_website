@@ -4,25 +4,25 @@ const services = [
     title: 'Equipment Sourcing',
     icon: '/assets/mentoring_16904628.png',
     tone: 'paper',
-    text: 'Confidential, expert and impartial sourcing advice, backed by over forty years of industry experience.',
+    text: "Confidential, expert, and impartial sourcing advice, leveraging our team's 40+ years of industry experience.",
   },
   {
     title: 'Supplier Evaluation',
     icon: '/assets/project-management_3286685.png',
     tone: 'sky',
-    text: "Independent assessment of bidders' technical and commercial proposals — for clients ranging from start-ups to multinational groups.",
+    text: "Independent assessment of bidders' technical and commercial proposals—from start-ups to multinational groups.",
   },
   {
     title: 'Technical Due Diligence',
     icon: '/assets/agreement_9167124.png',
     tone: 'sky',
-    text: 'Confidential advice on acquisitions, giving both our clients and their targets an independent view of the opportunity.',
+    text: 'Confidential advice on acquisitions, providing an independent view of the opportunity.',
   },
   {
     title: 'Project Delivery',
     icon: '/assets/machine_2719036.png',
     tone: 'paper',
-    text: 'From FAT to site commissioning: specialist oversight of installation, start-up and handover, at competitive cost.',
+    text: 'From FAT to site commissioning: specialist oversight of installation, start-up, and handover, ensuring cost-efficiency.',
   },
 ]
 </script>
@@ -83,8 +83,11 @@ const services = [
 }
 
 h2 {
+  font-family: 'Roboto', sans-serif;
+  font-size: 39px;
+  font-weight: bold;
+  margin-bottom: 16px;
   color: var(--white);
-  font-size: 33px;
 }
 
 .services-grid {
@@ -120,15 +123,16 @@ h2 {
 }
 
 .service-card p {
-  font-size: 17px;
+  font-size: 20px;
   line-height: 1.8;
+  padding: 5px;
   color: var(--text);
 }
 
 .services-photo {
   flex: 1;
   border-radius: 15px;
-  background: url('/assets/2010-10-13-12.58.31-scaled.jpg') center / cover no-repeat;
+  background: url('/assets/robot.png') right / cover no-repeat;
   min-height: 400px;
 }
 

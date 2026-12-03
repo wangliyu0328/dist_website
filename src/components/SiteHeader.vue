@@ -17,7 +17,7 @@ const links = [
   <header class="site-header">
     <div class="container header-inner">
       <RouterLink to="/" class="logo" aria-label="CMN Technology home">
-        <img src="/assets/1123.png" alt="CMN Technology Ltd" width="335" height="189" />
+        <img src="/assets/1123.png" alt="CMN Technology Ltd" width="140" height="140" />
       </RouterLink>
       <div class="header-right">
         <nav class="main-nav" aria-label="Main navigation">
@@ -60,14 +60,14 @@ const links = [
 .site-header {
   position: relative;
   background: var(--white);
+  border-bottom: 1px solid var(--line);
   z-index: 50;
 }
 
 .header-inner {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 20px;
+  gap: 10px;
   padding-top: 15px;
   padding-bottom: 15px;
 }
@@ -75,12 +75,15 @@ const links = [
 .logo img {
   width: 140px;
   height: 140px;
+  /* PNG 透明边距上下不对称（图形内容偏上约 1.28%），下移补偿使可见图形与菜单文字垂直居中 */
+  transform: translateY(1.28%);
 }
 
 .header-right {
   display: flex;
   align-items: center;
-  gap: 20px;
+  flex: 1;
+  gap: 10px;
 }
 
 .main-nav ul {
@@ -91,14 +94,19 @@ const links = [
 .main-nav a {
   display: block;
   padding: 13px 8px;
-  font-size: 17px;
-  font-weight: 500;
+  font-family: 'Roboto', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
   color: var(--dark);
-  transition: color 0.3s ease;
 }
 
 .main-nav a:hover {
   color: var(--blue);
+  text-decoration: underline;
+  text-decoration-color: var(--blue);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+  transition: color 0.3s ease;
 }
 
 .main-nav a.router-link-exact-active {
@@ -107,6 +115,7 @@ const links = [
 
 .burger {
   display: none;
+  margin-left: auto;
   flex-direction: column;
   justify-content: center;
   gap: 5px;
@@ -150,9 +159,14 @@ const links = [
 .mobile-nav a {
   display: block;
   padding: 14px 30px;
-  font-size: 17px;
-  font-weight: 500;
+  font-family: 'Roboto', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
   color: var(--dark);
+  text-decoration: underline;
+  text-decoration-color: var(--blue);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
   border-top: 1px solid var(--line);
 }
 
@@ -178,7 +192,7 @@ const links = [
 @media (max-width: 1200px) {
   .main-nav a {
     padding: 13px 6px;
-    font-size: 16px;
+    font-size: 17px;
   }
 }
 

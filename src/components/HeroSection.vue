@@ -16,7 +16,7 @@
     <div class="hero-overlay" aria-hidden="true"></div>
     <div class="container">
       <div class="hero-content" v-reveal>
-        <h1>Your Trusted Partner in Food and Beverage Processing Equipment Sourcing</h1>
+        <h2>Your Trusted Bridge to China's Top-Tier Dairy & Beverage Equipment</h2>
         <p>
           TrustBridge is an independent sourcing and project solutions partner specializing in food and beverage processing equipment in China.
           We connect international buyers with suitable Chinese manufacturers, helping them source reliable machinery, evaluate technical solutions, and coordinate equipment procurement for dairy and beverage processing projects.
@@ -63,25 +63,25 @@
   width: 46%;
 }
 
-h1 {
-  font-size: 48px;
-  line-height: 53px;
+h2 {
+  font-family: 'Roboto', sans-serif;
+  font-size: 39px;
+  font-weight: bold;
+  margin-bottom: 16px;
+  line-height: 1.2;
   color: var(--dark);
 }
 
 p {
   font-size: 20px;
-  line-height: 1.6;
+  line-height: 1.8;
+  padding: 5px;
   color: var(--dark);
 }
 
 @media (max-width: 1024px) {
   .hero-content {
     width: 60%;
-  }
-  h1 {
-    font-size: 40px;
-    line-height: 1.2;
   }
 }
 
@@ -91,11 +91,8 @@ p {
     min-height: 500px;
     padding: 60px 0;
   }
-  h1 {
-    font-size: 34px;
-  }
   p {
-    font-size: 18px;
+    font-size: 20px;
   }
 }
 </style>

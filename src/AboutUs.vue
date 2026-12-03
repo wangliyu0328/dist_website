@@ -200,15 +200,17 @@ h1 {
 }
 
 .t-dark p {
-  font-size: 21px;
-  line-height: 1.6;
+  font-size: 20px;
+  line-height: 1.8;
+  padding: 5px;
   color: var(--dark);
   margin: 0 0 14.4px;
 }
 
 .t-gray p {
-  font-size: 17px;
+  font-size: 20px;
   line-height: 1.8;
+  padding: 5px;
   color: var(--text);
   margin: 0 0 14.4px;
 }
@@ -287,8 +289,9 @@ h1 {
 }
 
 .services-intro .desc {
-  font-size: 21px;
-  line-height: 1.6;
+  font-size: 20px;
+  line-height: 1.8;
+  padding: 5px;
   color: var(--paper);
   margin: 0;
 }
@@ -363,8 +366,9 @@ h1 {
 }
 
 .card p {
-  font-size: 17px;
+  font-size: 20px;
   line-height: 1.8;
+  padding: 5px;
   color: var(--text);
   margin: 0;
 }
@@ -402,8 +406,9 @@ h1 {
 }
 
 .plevnik-box p {
-  font-size: 21px;
-  line-height: 1.6;
+  font-size: 20px;
+  line-height: 1.8;
+  padding: 5px;
   color: var(--text);
   margin: 0 0 14.4px;
 }

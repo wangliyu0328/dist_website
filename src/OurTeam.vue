@@ -382,7 +382,9 @@ onBeforeUnmount(() => {
 
 .hero-inner p {
   margin-top: 14px;
-  font-size: 21px;
+  font-size: 20px;
+  line-height: 1.8;
+  padding: 5px;
   color: var(--paper);
 }
 
@@ -551,8 +553,9 @@ onBeforeUnmount(() => {
 }
 
 .summary {
-  font-size: 16px;
-  line-height: 1.95;
+  font-size: 20px;
+  line-height: 1.8;
+  padding: 5px;
   font-weight:500;
   color: #4A4A4A;
 }
@@ -711,8 +714,9 @@ onBeforeUnmount(() => {
 }
 
 .modal-body p {
-  font-size: 16px;
+  font-size: 20px;
   line-height: 1.8;
+  padding: 5px;
   color: var(--text);
   margin-bottom: 10px;
 }
@@ -730,8 +734,8 @@ onBeforeUnmount(() => {
 .detail-list li {
   position: relative;
   padding-left: 20px;
-  font-size: 15.5px;
-  line-height: 1.7;
+  font-size: 20px;
+  line-height: 1.8;
 }
 
 .detail-list li::before {
@@ -758,7 +762,7 @@ blockquote {
   border-left: 3px solid var(--blue);
   background: var(--sky);
   padding: 18px 22px;
-  font-size: 16.5px;
+  font-size: 20px;
   line-height: 1.8;
   color: var(--dark);
   font-style: italic;
@@ -862,7 +866,7 @@ blockquote {
     font-size: 33.18px;
   }
   .hero-inner p {
-    font-size: 18px;
+    font-size: 20px;
   }
   .member-card {
     flex-direction: column;

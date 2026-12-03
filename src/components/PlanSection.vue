@@ -5,18 +5,17 @@
   <section class="plan">
     <div class="container plan-layout">
       <div class="plan-card" v-reveal>
-        <h2>Build a plan that will grow with you...</h2>
+        <h2>Ready to Optimize Your Next Project?...</h2>
         <p>
-          TrustBridge is an independent sourcing and project oversight partner, 
-          combining decades of hands-on experience in food and beverage processing with a vetted network of equipment manufacturers, 
-          engineers and food technologists worldwide.
+          TrustBridge Team combines decades of hands-on experience in the dairy and beverage industry with a vetted network of top-tier Chinese manufacturers. 
+          Let us help you secure the right equipment and minimize investment risks.
         </p>
         <div>
           <a class="btn" href="https://www.cmntechnologyltd.co.uk/contact-us/">Contact Us</a>
         </div>
       </div>
       <div class="plan-photo" v-reveal>
-        <img src="/assets/charles-683x1024.jpg" alt="Charles Wait, director and founder of CMN" />
+        
       </div>
     </div>
   </section>
@@ -45,20 +44,24 @@
 }
 
 h2 {
-  font-size: 33px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 39px;
+  font-weight: bold;
+  margin-bottom: 16px;
   color: var(--dark);
 }
 
 p {
   font-size: 20px;
-  line-height: 1.6;
+  line-height: 1.8;
+  padding: 5px;
   color: var(--dark);
 }
 
 .plan-photo {
   flex: 1;
   min-height: 400px;
-  background: url('/assets/13239.jpg') center / cover no-repeat;
+  background: url('/assets/lee-photo.png') center / cover no-repeat;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -86,11 +89,8 @@ p {
   .plan {
     padding: 50px 0;
   }
-  h2 {
-    font-size: 28px;
-  }
   p {
-    font-size: 18px;
+    font-size: 20px;
   }
   .plan-photo {
     min-height: 300px;
