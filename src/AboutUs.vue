@@ -127,7 +127,7 @@ const services = [
 
 <style scoped>
 .inner {
-  max-width: 1200px;
+  max-width: 1400px;
   margin: 0 auto;
   padding: 60px 0;
 }
@@ -159,7 +159,7 @@ const services = [
 .hero-inner {
   position: relative;
   width: 100%;
-  max-width: 1200px;
+  max-width: 1400px;
   margin: 0 auto;
   text-align: center;
 }
@@ -200,7 +200,7 @@ h1 {
 }
 
 .t-dark p {
-  font-size: 20px;
+  font-size: 22px;
   line-height: 1.8;
   padding: 5px;
   color: var(--dark);
@@ -208,7 +208,7 @@ h1 {
 }
 
 .t-gray p {
-  font-size: 20px;
+  font-size: 22px;
   line-height: 1.8;
   padding: 5px;
   color: var(--text);
@@ -289,7 +289,7 @@ h1 {
 }
 
 .services-intro .desc {
-  font-size: 20px;
+  font-size: 22px;
   line-height: 1.8;
   padding: 5px;
   color: var(--paper);
@@ -366,7 +366,7 @@ h1 {
 }
 
 .card p {
-  font-size: 20px;
+  font-size: 22px;
   line-height: 1.8;
   padding: 5px;
   color: var(--text);
@@ -406,7 +406,7 @@ h1 {
 }
 
 .plevnik-box p {
-  font-size: 20px;
+  font-size: 22px;
   line-height: 1.8;
   padding: 5px;
   color: var(--text);
@@ -420,7 +420,7 @@ h1 {
   color: var(--white);
 }
 
-@media (max-width: 1200px) {
+@media (max-width: 1400px) {
   .card-body {
     padding: 30px;
     width: 47%;
@@ -441,7 +441,7 @@ h1 {
     font-size: 31.25px;
   }
   .card h3 {
-    font-size: 20px;
+    font-size: 24px;
   }
   .welcome-text,
   .services-intro,
@@ -472,12 +472,12 @@ h1 {
     font-size: 27.65px;
   }
   .card h3 {
-    font-size: 19.2px;
+    font-size: 24px;
   }
   .t-dark p,
   .services-intro .desc,
   .plevnik-box p {
-    font-size: 20px;
+    font-size: 22px;
   }
   .welcome-text,
   .services-intro,

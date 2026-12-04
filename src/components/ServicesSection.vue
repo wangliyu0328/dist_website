@@ -117,13 +117,13 @@ h2 {
 
 .service-card h3 {
   font-family: var(--font-body);
-  font-size: 19px;
+  font-size: 24px;
   color: var(--dark);
   margin-bottom: 10px;
 }
 
 .service-card p {
-  font-size: 20px;
+  font-size: 22px;
   line-height: 1.8;
   padding: 5px;
   color: var(--text);
@@ -136,7 +136,7 @@ h2 {
   min-height: 400px;
 }
 
-@media (max-width: 1200px) {
+@media (max-width: 1400px) {
   .services-layout {
     flex-direction: column;
   }

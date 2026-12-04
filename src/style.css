@@ -4,13 +4,13 @@
   --dark: #20202b;
   --ink: #080808;
   --black: #000000;
-  --text: #808080;
+  --text: #555555;
   --paper: #f8f8f8;
   --sky: #d4efff;
   --mint: #e8f8f1;
   --line: #e5e5e5;
   --white: #ffffff;
-  --font-body: 'Cabin', sans-serif;
+  --font-body: 'Roboto', sans-serif;
   --font-display: 'Playfair Display', serif;
 }
 
@@ -28,7 +28,7 @@ html {
 
 body {
   font-family: var(--font-body);
-  font-size: 20px;
+  font-size: 22px;
   line-height: 1.8;
   color: var(--text);
   background: var(--white);
@@ -36,7 +36,7 @@ body {
 }
 
 p {
-  font-size: 20px;
+  font-size: 22px;
   line-height: 1.8;
   padding: 5px;
 }
@@ -66,7 +66,8 @@ h4 {
 }
 
 .container {
-  max-width: 1140px;
+  width: 1400px;
+  max-width: 100%;
   margin: 0 auto;
   padding-left: 30px;
   padding-right: 30px;

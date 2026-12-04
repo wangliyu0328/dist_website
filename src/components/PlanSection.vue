@@ -52,7 +52,7 @@ h2 {
 }
 
 p {
-  font-size: 20px;
+  font-size: 22px;
   line-height: 1.8;
   padding: 5px;
   color: var(--dark);
@@ -90,7 +90,7 @@ p {
     padding: 50px 0;
   }
   p {
-    font-size: 20px;
+    font-size: 22px;
   }
   .plan-photo {
     min-height: 300px;

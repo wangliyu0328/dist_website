@@ -24,7 +24,7 @@ const networkCards = [
       ></video>
       <div class="page-hero-overlay" aria-hidden="true"></div>
       <div class="container page-hero-inner">
-        <h2 v-reveal>Equipment Solutions</h2>
+        <h1 v-reveal>Equipment Solutions</h1>
       </div>
     </section>
     <div class="split-frist">
@@ -146,7 +146,11 @@ const networkCards = [
   text-align: center;
 }
 
-.page-hero-inner h2 {
+.page-hero-inner h1 {
+  font-size: 48.83px;
+  line-height: 1.2;
+  font-weight: 600;
+  font-family: 'Roboto';
   color: var(--white);
 }
 
@@ -164,7 +168,8 @@ const networkCards = [
 .split {
   display: flex;
   align-items: stretch;
-  max-width: 1140px;
+  width: 1400px;
+  max-width: 100%;
   margin: 0 auto;
   padding-left: 30px;
   padding-right: 30px;
@@ -196,7 +201,7 @@ h2 {
 }
 
 .split-text p {
-  font-size: 20px;
+  font-size: 22px;
   line-height: 1.8;
   padding: 5px;
   color: var(--text);
@@ -233,7 +238,7 @@ h2 {
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  font-size: 20px;
+  font-size: 22px;
   line-height: 1.8;
   font-weight: 600;
   color: var(--dark);
@@ -448,14 +453,14 @@ h2 {
 
 .network-card h3 {
   font-family: var(--font-body);
-  font-size: 19px;
+  font-size: 24px;
   font-weight: 600;
   line-height: 1.35;
   margin: 0;
 }
 
 .network-card p {
-  font-size: 15px;
+  font-size: 22px;
   line-height: 1.6;
   margin: 0;
   padding: 0;
@@ -485,7 +490,7 @@ h2 {
   min-height: 400px;
 }
 
-@media (max-width: 1200px) {
+@media (max-width: 1400px) {
   .network-layout {
     flex-direction: column;
   }
@@ -552,10 +557,10 @@ h2 {
     width: calc(100% - 32px);
   }
   .network-card h3 {
-    font-size: 16px;
+    font-size: 22px;
   }
   .network-card p {
-    font-size: 13.5px;
+    font-size: 22px;
   }
   .network-photo {
     min-height: 260px;

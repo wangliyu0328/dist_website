@@ -22,7 +22,7 @@ const reasons=[
       ></video>
       <div class="page-hero-overlay" aria-hidden="true"></div>
       <div class="container page-hero-inner">
-        <h2 v-reveal>What We Do</h2>
+        <h1 v-reveal>What We Do</h1>
       </div>
     </section>
     <div class="split-frist">
@@ -107,7 +107,11 @@ const reasons=[
   text-align: center;
 }
 
-.page-hero-inner h2 {
+.page-hero-inner h1 {
+  font-size: 48.83px;
+  line-height: 1.2;
+  font-weight: 600;
+  font-family: 'Roboto';
   color: var(--white);
 }
 
@@ -125,7 +129,8 @@ const reasons=[
 .split {
   display: flex;
   align-items: stretch;
-  max-width: 1140px;
+  width: 1400px;
+  max-width: 100%;
   margin: 0 auto;
   padding-left: 30px;
   padding-right: 30px;
@@ -157,7 +162,7 @@ h2 {
 }
 
 .split-text p {
-  font-size: 20px;
+  font-size: 22px;
   line-height: 1.8;
   padding: 5px;
   color: var(--text);
@@ -194,14 +199,15 @@ h2 {
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  font-size: 20px;
+  font-size: 22px;
   line-height: 1.8;
   font-weight: 600;
   color: var(--dark);
 }
 
 .reasons li strong {
-  font-weight: 700;
+  font-weight: 800;
+  font-size: 22px;
 }
 
 .check {
@@ -209,7 +215,7 @@ h2 {
   width: 24px;
   height: 24px;
   fill: var(--blue);
-  margin-top: 3px;
+  margin-top: 7px;
 }
 
 

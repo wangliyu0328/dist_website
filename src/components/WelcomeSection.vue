@@ -64,7 +64,7 @@ h2 {
 }
 
 .body {
-  font-size: 20px;
+  font-size: 22px;
   line-height: 1.8;
   padding: 5px;
   color: var(--dark);
@@ -92,7 +92,7 @@ h2 {
     font-size: 28px;
   }
   .body {
-    font-size: 20px;
+    font-size: 22px;
   }
 }
 </style>

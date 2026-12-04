@@ -189,7 +189,7 @@ const links = [
   transform: translateY(-8px);
 }
 
-@media (max-width: 1200px) {
+@media (max-width: 1400px) {
   .main-nav a {
     padding: 13px 6px;
     font-size: 17px;

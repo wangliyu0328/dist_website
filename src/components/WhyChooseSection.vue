@@ -58,7 +58,7 @@ const points = [
 }
 
 .lead {
-  font-size: 20px;
+  font-size: 22px;
   line-height: 1.8;
   padding: 5px;
   color: var(--text);
@@ -95,7 +95,7 @@ const points = [
   align-items: flex-start;
   gap: 16px;
   padding: 24px 0;
-  font-size: 20px;
+  font-size: 22px;
   line-height: 1.8;
   color: var(--dark);
 }
@@ -150,7 +150,7 @@ const points = [
     font-size: 28px;
   }
   .why-points li {
-    font-size: 20px;
+    font-size: 22px;
     padding: 20px 0;
   }
 }

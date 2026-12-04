@@ -368,7 +368,7 @@ onBeforeUnmount(() => {
 .hero-inner {
   position: relative;
   width: 100%;
-  max-width: 1140px;
+  width: 1400px;
   margin: 0 auto;
   text-align: center;
 }
@@ -376,13 +376,14 @@ onBeforeUnmount(() => {
 .hero-inner h1 {
   font-size: 48.83px;
   line-height: 1.2;
-  font-weight: 400;
+  font-weight: 600;
+  font-family: 'Roboto';
   color: var(--white);
 }
 
 .hero-inner p {
   margin-top: 14px;
-  font-size: 20px;
+  font-size: 22px;
   line-height: 1.8;
   padding: 5px;
   color: var(--paper);
@@ -410,7 +411,7 @@ onBeforeUnmount(() => {
 }
 
 .intro-text p {
-  font-size: 20px;
+  font-size: 22px;
   line-height: 1.8;
   color: #555555;
   padding: 5px;
@@ -553,11 +554,11 @@ onBeforeUnmount(() => {
 }
 
 .summary {
-  font-size: 20px;
+  font-size: 22px;
   line-height: 1.8;
   padding: 5px;
   font-weight:500;
-  color: #4A4A4A;
+  color: var(--text);
 }
 
 .tags {
@@ -714,7 +715,7 @@ onBeforeUnmount(() => {
 }
 
 .modal-body p {
-  font-size: 20px;
+  font-size: 22px;
   line-height: 1.8;
   padding: 5px;
   color: var(--text);
@@ -734,7 +735,7 @@ onBeforeUnmount(() => {
 .detail-list li {
   position: relative;
   padding-left: 20px;
-  font-size: 20px;
+  font-size: 22px;
   line-height: 1.8;
 }
 
@@ -762,7 +763,7 @@ blockquote {
   border-left: 3px solid var(--blue);
   background: var(--sky);
   padding: 18px 22px;
-  font-size: 20px;
+  font-size: 22px;
   line-height: 1.8;
   color: var(--dark);
   font-style: italic;
@@ -866,7 +867,7 @@ blockquote {
     font-size: 33.18px;
   }
   .hero-inner p {
-    font-size: 20px;
+    font-size: 22px;
   }
   .member-card {
     flex-direction: column;

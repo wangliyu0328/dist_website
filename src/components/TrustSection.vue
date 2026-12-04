@@ -84,7 +84,7 @@ h2 {
 }
 
 .lead {
-  font-size: 20px;
+  font-size: 22px;
   line-height: 1.8;
   padding: 5px;
   color: var(--white);
@@ -104,7 +104,7 @@ h2 {
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  font-size: 20px;
+  font-size: 22px;
   line-height: 1.8;
   color: var(--white);
 }
@@ -132,7 +132,7 @@ h2 {
     padding: 50px 0;
   }
   .lead {
-    font-size: 20px;
+    font-size: 22px;
   }
 }
 </style>

@@ -73,7 +73,7 @@ const cases = [
       ></video>
       <div class="hero-overlay" aria-hidden="true"></div>
       <div class="hero-inner">
-        <h2 v-reveal>Project Cases</h2>
+        <h1 v-reveal>Project Cases</h1>
       </div>
     </section>
 
@@ -121,7 +121,7 @@ const cases = [
 
 <style scoped>
 .inner {
-  max-width: 1200px;
+  max-width: 1400px;
   margin: 0 auto;
   padding: 80px 0;
 }
@@ -153,7 +153,7 @@ const cases = [
 .hero-inner {
   position: relative;
   width: 100%;
-  max-width: 1200px;
+  max-width: 1400px;
   margin: 0 auto;
   text-align: center;
 }
@@ -166,7 +166,11 @@ h2 {
   color: var(--dark);
 }
 
-.hero-inner h2 {
+.hero-inner h1 {
+  font-size: 48.83px;
+  line-height: 1.2;
+  font-weight: 600;
+  font-family: 'Roboto';
   color: var(--white);
 }
 
@@ -182,7 +186,7 @@ h2 {
 }
 
 .cases-intro p {
-  font-size: 20px;
+  font-size: 22px;
   line-height: 1.8;
   color: var(--text);
   padding: 0;
@@ -267,7 +271,7 @@ h2 {
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  font-size: 18px;
+  font-size: 22px;
   line-height: 1.7;
   color: var(--text);
 }
@@ -337,7 +341,7 @@ h2 {
 
 @media (max-width: 767px) {
   .reasons li {
-    font-size: 17px;
+    font-size: 22px;
   }
   .case-media {
     min-height: 220px;

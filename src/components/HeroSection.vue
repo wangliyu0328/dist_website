@@ -9,7 +9,7 @@
       muted
       loop
       playsinline
-      poster="/assets/hero-poster.png"
+      poster="/assets/home01.png"
       src="/assets/website_video.mp4"
       aria-hidden="true"
     ></video>
@@ -73,7 +73,7 @@ h2 {
 }
 
 p {
-  font-size: 20px;
+  font-size: 22px;
   line-height: 1.8;
   padding: 5px;
   color: var(--dark);
@@ -92,7 +92,7 @@ p {
     padding: 60px 0;
   }
   p {
-    font-size: 20px;
+    font-size: 22px;
   }
 }
 </style>
