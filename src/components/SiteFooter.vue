@@ -46,14 +46,6 @@ const services = [
           <p>
             Independent sourcing and project oversight for food and beverage producers worldwide. Consultancy, equipment supply, and delivery assurance — from RFQ to SAT.
           </p>
-          <a class="phone" href="tel:+8613281263159">
-            <svg viewBox="0 0 512 512" aria-hidden="true">
-              <path
-                d="M493.4 24.6l-104-24c-11.3-2.6-22.9 3.3-27.5 13.9l-48 112c-4.2 9.8-1.4 21.3 6.9 28l60.6 49.6c-36 76.7-98.9 140.5-177.2 177.2l-49.6-60.6c-6.8-8.3-18.2-11.1-28-6.9l-112 48C3.9 366.5-2 378.1.6 389.4l24 104C27.1 504.2 36.7 512 48 512c256.1 0 464-207.5 464-464 0-11.2-7.7-20.9-18.6-23.4z"
-              />
-            </svg>
-            <span>Call +86 13281263159</span>
-          </a>
         </div>
         <nav class="footer-col" aria-label="Explore">
           <h3>Explore</h3>
@@ -100,20 +92,24 @@ const services = [
               </a>
             </li>
           </ul>
-          <a class="footer-linkedin" href="https://www.linkedin.com/in/shasha-pu-510698106" target="_blank" rel="noopener" aria-label=" Follow us on LinkedIn">
-            <svg viewBox="0 0 34 34" aria-hidden="true">
-              <rect x="1.75" y="1.75" width="30.5" height="30.5" rx="6" fill="none" stroke="currentColor" stroke-width="2.5" />
-              <g fill="currentColor">
-                <circle cx="9.5" cy="10" r="2.3" />
-                <rect x="7.3" y="14" width="4.4" height="12.5" />
-                <path
-                  d="M15.3 14h4.3v2.1a5.6 5.6 0 0 1 4.5-2.3c3.5 0 5.6 2.3 5.6 6.2v6.5h-4.3v-6c0-1.8-1-2.9-2.5-2.9-1.8 0-3.3 1.3-3.3 3.4v5.5h-4.3z"
-                />
-              </g>
-            </svg>
-            <span>Follow us on LinkedIn</span>
-          </a>
         </nav>
+        <a class="phone" href="tel:+8613281263159">
+          <svg viewBox="0 0 512 512" aria-hidden="true">
+            <path
+              d="M493.4 24.6l-104-24c-11.3-2.6-22.9 3.3-27.5 13.9l-48 112c-4.2 9.8-1.4 21.3 6.9 28l60.6 49.6c-36 76.7-98.9 140.5-177.2 177.2l-49.6-60.6c-6.8-8.3-18.2-11.1-28-6.9l-112 48C3.9 366.5-2 378.1.6 389.4l24 104C27.1 504.2 36.7 512 48 512c256.1 0 464-207.5 464-464 0-11.2-7.7-20.9-18.6-23.4z"
+            />
+          </svg>
+          <span>Call +86 13281263159</span>
+        </a>
+        <a class="footer-linkedin" href="https://www.linkedin.com/in/shasha-pu-510698106" target="_blank" rel="noopener" aria-label="Follow us on LinkedIn">
+          <svg viewBox="0 0 34 34" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M34 2.5v29a2.5 2.5 0 0 1-2.5 2.5h-29A2.5 2.5 0 0 1 0 31.5v-29A2.5 2.5 0 0 1 2.5 0h29A2.5 2.5 0 0 1 34 2.5M10 13H5v16h5zm.45-5.5a2.88 2.88 0 0 0-2.86-2.9H7.5a2.9 2.9 0 0 0 0 5.8 2.88 2.88 0 0 0 2.95-2.81zM29 19.28c0-4.81-3.06-6.68-6.1-6.68a5.7 5.7 0 0 0-5.06 2.58h-.14V13H13v16h5v-8.51a3.32 3.32 0 0 1 3-3.58h.19c1.59 0 2.77 1 2.77 3.52V29h5z"
+            />
+          </svg>
+          <span>Follow us on LinkedIn</span>
+        </a>
       </div>
       <div class="footer-bottom">
         <button class="credit" type="button" @click="openDesigner">
@@ -182,7 +178,7 @@ const services = [
 .footer-grid {
   display: grid;
   grid-template-columns: 2fr 1fr 1fr;
-  gap: 40px;
+  gap: 24px 40px;
 }
 
 .footer-about {
@@ -204,6 +200,10 @@ const services = [
 }
 
 .phone {
+  grid-column: 1;
+  grid-row: 2;
+  align-self: center;
+  justify-self: start;
   display: inline-flex;
   align-items: center;
   gap: 12px;
@@ -257,16 +257,19 @@ const services = [
   fill: var(--blue);
 }
 
-.footer-col .footer-linkedin {
-  display: flex;
-  margin-left: 20px;
-  padding-top: 18px;
-  border-top: 1px solid var(--dark);
+.footer-linkedin {
+  grid-column: 3;
+  grid-row: 2;
+  align-self: center;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
 }
 
-.footer-col .footer-linkedin svg {
-  width: 30px;
-  height: 30px;
+.footer-linkedin svg {
+  width: 34px;
+  height: 34px;
   flex-shrink: 0;
   color: #0a66c2;
 }
@@ -470,6 +473,13 @@ const services = [
   .footer-about {
     grid-column: 1 / -1;
   }
+  .phone {
+    grid-row: 3;
+  }
+  .footer-linkedin {
+    grid-column: 2;
+    grid-row: 3;
+  }
 }
 
 @media (max-width: 767px) {
@@ -478,6 +488,11 @@ const services = [
   }
   .footer-grid {
     grid-template-columns: 1fr;
+  }
+  .phone,
+  .footer-linkedin {
+    grid-column: 1;
+    grid-row: auto;
   }
   .footer-bottom {
     flex-direction: column;

@@ -595,7 +595,7 @@ onBeforeUnmount(() => {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 500;
   color: var(--blue-deep);
   white-space: nowrap;
@@ -603,9 +603,9 @@ onBeforeUnmount(() => {
 
 .role {
   margin-top: 4px;
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--blue-deep);
+  font-size: 20px;
+  font-weight: 700;
+  color:  var(--blue-deep);
 }
 
 .rule {
@@ -630,7 +630,7 @@ onBeforeUnmount(() => {
 }
 
 .tags li {
-  font-size: 12.5px;
+  font-size: 16px;
   font-weight: 500;
   color: var(--blue-deep);
   background: var(--sky);

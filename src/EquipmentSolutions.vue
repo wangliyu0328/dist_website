@@ -246,11 +246,11 @@ h2 {
 }
 
 .media-112 {
-  background-image: url('/assets/112.jpg');
+  background-image: url('/assets/work.jpg');
 }
 
 .media-11907 {
-  background-image: url('/assets/11907.jpg');
+  background-image: url('/assets/storage.png');
 }
 
 .reasons {
@@ -345,7 +345,7 @@ h2 {
   min-width: 0;
   border-radius: 16px;
   box-shadow: 0 4px 18px rgba(32, 32, 43, 0.08);
-  background: url('/assets/112.jpg') center / cover no-repeat;
+  background: url('/assets/lawout.jpg') center / cover no-repeat;
   min-height: 400px;
 }
 

@@ -174,10 +174,11 @@ const commitments = [
       <div class="container">
         <div class="commitment-head" v-reveal>
           <span class="badge">100% Free</span>
-          <h2>Our Commitment: 100% Free Value-Added Services</h2>
+          <h2> Our Value-Added Services</h2>
           <p class="lead">
-            We provide free rigorous factory audits, legal compliance checks, and on-site
-            Factory Acceptance Tests (FAT) to minimize your investment risk.
+            As your independent sourcing partner, 
+            we provide these services 100% free to minimize your investment risk and guarantee project success. 
+            Our commission comes solely from the manufacturer.
           </p>
         </div>
         <div class="commitment-grid">
@@ -202,7 +203,6 @@ const commitments = [
         </div>
       </div>
     </section>
-
     <CtaBand />
   </main>
 </template>
@@ -676,8 +676,9 @@ const commitments = [
 .commitment .lead {
   font-size: 22px;
   line-height: 1.8;
-  padding: 5px;
+  padding: 4px;
   color: #1A2B4C;
+  text-align: left;
 }
 
 .commitment-grid {

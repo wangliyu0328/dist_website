@@ -7,7 +7,8 @@ const cases = [
     region: 'Qatar',
     sector: 'Dairy Processing',
     title: '$300M Mega Dairy Greenfield Project',
-    image: '/assets/CocaCola.png',
+    // image: '/assets/CocaCola.png',
+    image: '/assets/milk silos.png',
     alt: 'Stainless steel pipework and valve clusters of a continuous sugar dissolving system',
     points: [
       { label: 'Scope', text: 'End-to-end plant design, budget estimation, and supplier assessment for a mega dairy production facility.' },
@@ -208,11 +209,21 @@ h2 {
 
 .case-card {
   display: flex;
+  flex-direction: row-reverse;
   align-items: stretch;
   background: #F7F9FC;
   border: 1px solid var(--line);
   overflow: hidden;
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.case-card:nth-child(odd) {
+  background: var(--sky);
+  flex-direction: row;
+}
+
+.case-card:nth-child(odd) .case-chip.sector {
+  background: var(--white);
 }
 
 .case-card:hover {
@@ -221,8 +232,8 @@ h2 {
 }
 
 .case-body {
-  flex: 0 0 60%;
-  max-width: 60%;
+  flex: 0 0 50%;
+  max-width: 50%;
   min-width: 0;
   padding: 48px;
   display: flex;
@@ -291,8 +302,8 @@ h2 {
 }
 
 .case-media {
-  flex: 0 0 40%;
-  max-width: 40%;
+  flex: 0 0 50%;
+  max-width: 50%;
   min-width: 0;
   position: relative;
   overflow: hidden;
