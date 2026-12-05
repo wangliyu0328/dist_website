@@ -24,14 +24,14 @@ onBeforeUnmount(() => {
 
 const explore = [
   { label: 'Home', to: '/' },
-  { label: 'About Us', to: '/our-team' },
-  { label: 'Contact Us', href: 'https://www.trustbridgeequipment.com/contact-us/' },
+  { label: 'Our Team', to: '/our-team' },
+  { label: 'Contact Us', href: '/contact-us' },
 ]
 const services = [
-  { label: 'Equipment Sourcing', to: '/what-we-do' },
-  { label: 'Supplier Evaluation', href: 'https://www.cmntechnologyltd.co.uk/project-management/' },
-  { label: 'Technical Due Diligence', href: 'https://www.cmntechnologyltd.co.uk/company-acquisitions-and-disposals/' },
-  { label: 'Project Delivery', href: 'https://www.cmntechnologyltd.co.uk/equipment-supply/' },
+  { label: 'What We Do', href: '/what-we-do' },
+  { label: 'Equipment Sourcing', to: '/EquipmentSolutions' },
+  { label: 'Project Case', href: '/ProjectCases' },
+  { label: 'Why Trustbridge', href: '/why-trustbridge' },
 ]
 </script>
 
@@ -116,10 +116,6 @@ const services = [
           Designed By liyu Wang Web Design
         </button>
         <p class="copyright">© 2026 TrustBridge Equipment. All rights reserved.</p>
-        <ul class="legal">
-          <li><a href="https://www.cmntechnologyltd.co.uk/privacy-notice/">Privacy Policy</a></li>
-          <li><a href="https://www.cmntechnologyltd.co.uk/terms-conditions/">Terms &amp; Conditions</a></li>
-        </ul>
       </div>
     </div>
     <Teleport to="body">
@@ -295,7 +291,7 @@ const services = [
 }
 
 .credit {
-  font-size: 17px;
+  font-size: 22px;
   color: var(--blue);
   background: none;
   border: 0;
@@ -447,7 +443,7 @@ const services = [
 }
 
 .copyright {
-  font-size: 14px;
+  font-size: 18px;
   color: var(--white);
   text-align: center;
 }

@@ -345,7 +345,7 @@ h2 {
   min-width: 0;
   border-radius: 16px;
   box-shadow: 0 4px 18px rgba(32, 32, 43, 0.08);
-  background: url('/assets/lawout.jpg') center / cover no-repeat;
+  background: url('/assets/workshop.png') center / cover no-repeat;
   min-height: 400px;
 }
 

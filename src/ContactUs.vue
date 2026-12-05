@@ -1,5 +1,5 @@
 <script setup>
-import { reactive, ref } from 'vue'
+import { computed, reactive, ref } from 'vue'
 import CtaBand from './components/CtaBand.vue'
 
 const form = reactive({
@@ -11,7 +11,23 @@ const form = reactive({
 })
 
 const errors = reactive({})
-const status = ref('idle') // idle | sending | sent
+const status = ref('idle') // idle | sent
+
+const mailtoHref = computed(() => {
+  const subject = form.name.trim()
+    ? `Inquiry from Website - ${form.name.trim()}`
+    : 'Inquiry from Website'
+  const body = [
+    `Name: ${form.name.trim()}`,
+    `Email: ${form.email.trim()}`,
+    `Company: ${form.company.trim()}`,
+    `Phone: ${form.phone.trim()}`,
+    '',
+    'Project Details:',
+    form.projectDetails.trim(),
+  ].join('\n')
+  return `mailto:shasha@trustbridgeequipment.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+})
 
 function clearError(field) {
   delete errors[field]
@@ -29,13 +45,13 @@ function validate() {
   return Object.keys(errors).length === 0
 }
 
-function onSubmit() {
-  if (status.value === 'sending') return
-  if (!validate()) return
-  status.value = 'sending'
-  setTimeout(() => {
-    status.value = 'sent'
-  }, 900)
+function onSubmit(event) {
+  if (!validate()) {
+    event.preventDefault()
+    return
+  }
+  status.value = 'sent'
+  if (event.type === 'submit') window.location.href = mailtoHref.value
 }
 
 function sendAnother() {
@@ -106,7 +122,7 @@ function sendAnother() {
               <path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
             <h3>Thank you, {{ form.name.trim() }}!</h3>
-            <p>Your inquiry has been sent. We'll get back to you within one business day.</p>
+            <p>Your email app should now open with your inquiry ready to send. Just hit send there, and we'll get back to you within one business day.</p>
             <button type="button" class="submit-btn" @click="sendAnother">Send another message</button>
           </div>
 
@@ -173,9 +189,7 @@ function sendAnother() {
               <span v-if="errors.projectDetails" class="error">{{ errors.projectDetails }}</span>
             </div>
             <div class="field-full">
-              <button type="submit" class="submit-btn" :disabled="status === 'sending'">
-                {{ status === 'sending' ? 'Submitting…' : 'Submit' }}
-              </button>
+              <a class="submit-btn" :href="mailtoHref" @click="onSubmit">Submit</a>
             </div>
           </form>
         </div>
@@ -375,17 +389,14 @@ function sendAnother() {
   border: none;
   border-radius: 0;
   cursor: pointer;
+  text-decoration: none;
+  text-align: center;
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-.submit-btn:hover:not(:disabled) {
+.submit-btn:hover {
   background: var(--dark);
   color: var(--paper);
-}
-
-.submit-btn:disabled {
-  opacity: 0.7;
-  cursor: wait;
 }
 
 .form-success {
