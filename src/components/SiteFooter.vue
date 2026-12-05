@@ -101,12 +101,17 @@ const services = [
             </li>
           </ul>
           <a class="footer-linkedin" href="https://www.linkedin.com/in/shasha-pu-510698106" target="_blank" rel="noopener" aria-label=" Follow us on LinkedIn">
-            <span>Follow us on LinkedIn</span>
             <svg viewBox="0 0 34 34" aria-hidden="true">
-              <path
-                d="M34 2.5v29a2.5 2.5 0 0 1-2.5 2.5h-29A2.5 2.5 0 0 1 0 31.5v-29A2.5 2.5 0 0 1 2.5 0h29A2.5 2.5 0 0 1 34 2.5M10 13H5v16h5zm.45-5.5a2.88 2.88 0 0 0-2.86-2.9H7.5a2.9 2.9 0 0 0 0 5.8 2.88 2.88 0 0 0 2.95-2.81zM29 19.28c0-4.81-3.06-6.68-6.1-6.68a5.7 5.7 0 0 0-5.06 2.58h-.14V13H13v16h5v-8.51a3.32 3.32 0 0 1 3-3.58h.19c1.59 0 2.77 1 2.77 3.52V29h5z"
-              />
+              <rect x="1.75" y="1.75" width="30.5" height="30.5" rx="6" fill="none" stroke="currentColor" stroke-width="2.5" />
+              <g fill="currentColor">
+                <circle cx="9.5" cy="10" r="2.3" />
+                <rect x="7.3" y="14" width="4.4" height="12.5" />
+                <path
+                  d="M15.3 14h4.3v2.1a5.6 5.6 0 0 1 4.5-2.3c3.5 0 5.6 2.3 5.6 6.2v6.5h-4.3v-6c0-1.8-1-2.9-2.5-2.9-1.8 0-3.3 1.3-3.3 3.4v5.5h-4.3z"
+                />
+              </g>
             </svg>
+            <span>Follow us on LinkedIn</span>
           </a>
         </nav>
       </div>
@@ -260,13 +265,20 @@ const services = [
 }
 
 .footer-col .footer-linkedin svg {
-  width: 46px;
-  height: 46px;
-  fill: var(--white);
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  color: #0a66c2;
 }
-.footer-linkedin span{
+
+.footer-linkedin span {
   font-size: 18px;
-  padding: 10px;
+  color: var(--white);
+  transition: color 0.3s ease;
+}
+
+.footer-linkedin:hover span {
+  color: var(--blue);
 }
 .footer-bottom {
   display: flex;

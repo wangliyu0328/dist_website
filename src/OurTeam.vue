@@ -505,6 +505,14 @@ onBeforeUnmount(() => {
   padding: 70px 0 90px;
 }
 
+.container {
+  width: 1200px;
+  max-width: 100%;
+  margin: 0 auto;
+  padding-left: 30px;
+  padding-right: 30px;
+}
+
 .team-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
