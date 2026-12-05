@@ -1,5 +1,4 @@
 <script setup>
-import WhyChooseSection from './components/WhyChooseSection.vue'
 import CtaBand from './components/CtaBand.vue'
 
 const cases = [
@@ -180,15 +179,17 @@ h2 {
 }
 
 .cases-intro {
-  max-width: 900px;
-  margin: 0 auto 56px;
+  max-width: 1200px;
+  margin: 0 0 56px;
   text-align: center;
 }
 
 .cases-intro p {
+  height: 100px;
   font-size: 22px;
   line-height: 1.8;
   color: var(--text);
+  text-align: left;
   padding: 0;
   margin: 0;
 }
@@ -283,10 +284,10 @@ h2 {
 
 .check {
   flex: none;
-  width: 22px;
+  width: 24px;
   height: 22px;
   fill: var(--blue);
-  margin-top: 4px;
+  height: 1.8em;
 }
 
 .case-media {

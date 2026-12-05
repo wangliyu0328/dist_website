@@ -9,7 +9,7 @@ const links = [
   { label: 'Equipment Solutions', to: '/EquipmentSolutions' },
   { label: 'Project Cases', to: '/ProjectCases' },
   { label: 'Our Team', to: '/our-team' },
-  { label: 'Why TrustBridge', href: 'https://www.cmntechnologyltd.co.uk/company-acquisitions-and-disposals/' },
+  { label: 'Why TrustBridge', to: '/why-trustbridge' },
 ]
 </script>
 
@@ -28,7 +28,7 @@ const links = [
             </li>
           </ul>
         </nav>
-        <a class="btn header-cta" href="https://www.cmntechnologyltd.co.uk/contact-us/">Contact Us</a>
+        <a class="btn header-cta" href="/contact-us/">Contact Us</a>
         <button
           class="burger"
           :class="{ open }"
@@ -48,7 +48,7 @@ const links = [
             <a v-else :href="link.href" @click="open = false">{{ link.label }}</a>
           </li>
           <li>
-            <a href="https://www.cmntechnologyltd.co.uk/contact-us/" @click="open = false">Contact Us</a>
+            <a href="https://www.trustbridgeequipment.com/contact-us/" @click="open = false">Contact Us</a>
           </li>
         </ul>
       </nav>
@@ -95,7 +95,7 @@ const links = [
   display: block;
   padding: 13px 8px;
   font-family: 'Roboto', sans-serif;
-  font-size: 18px;
+  font-size: 22px;
   font-weight: 700;
   color: var(--dark);
 }
@@ -160,7 +160,7 @@ const links = [
   display: block;
   padding: 14px 30px;
   font-family: 'Roboto', sans-serif;
-  font-size: 18px;
+  font-size: 22px;
   font-weight: 700;
   color: var(--dark);
   text-decoration: underline;
@@ -192,7 +192,7 @@ const links = [
 @media (max-width: 1400px) {
   .main-nav a {
     padding: 13px 6px;
-    font-size: 17px;
+    font-size: 22px;
   }
 }
 

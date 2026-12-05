@@ -13,7 +13,7 @@ const points = [
         <h2> Packaging Line Upgrade & Automation (Middle East)</h2>
         <p class="lead">With TrustBridge, compliance is not a barrier—it's your competitive edge.</p>
         <div>
-          <a class="contact-btn" href="https://www.cmntechnologyltd.co.uk/contact-us/">Contact</a>
+          <a class="contact-btn" href="https://www.trustbridgeequipment.com/contact-us/">Contact</a>
         </div>
       </div>
       <ul class="why-points" v-reveal>

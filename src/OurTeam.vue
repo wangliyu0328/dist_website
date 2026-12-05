@@ -110,6 +110,56 @@ const members = [
       'Liyu Wang manages the digital backbone of our operations. She ensures that all technical documentation, equipment layouts, and communication channels are running securely and efficiently, allowing our clients to collaborate with us with absolute peace of mind.',
     quote: false,
   },
+  {
+    name: 'Darmawan Rahardja',
+    photo: '/assets/DarmawanRahardja.png',
+    fit: 'contain',
+    backdrop:
+      'linear-gradient(180deg, #032543 0%, #0c2f4c 25%, #0d2f52 50%, #0b3052 75%, #0e1420 100%) left center / 50.5% 100% no-repeat, linear-gradient(180deg, #04243f 0%, #07294b 25%, #092e51 50%, #052847 75%, #050a13 100%) right center / 50.5% 100% no-repeat #0a2b4d',
+    role: 'Indonesia Technical Lead',
+    location: 'Indonesia',
+    summary:
+      'A veteran food technologist and plant executive with 40+ years of leadership across Indonesia’s dairy and beverage industry, specializing in UHT aseptic filling and greenfield plant operations.',
+    tags: ['UHT & Aseptic Filling', 'Plant Operations', 'Indonesia Market Entry', 'GMP & HACCP'],
+    profile: [
+      'A veteran food technologist and plant executive with over 40 years of leadership across Indonesia’s dairy and beverage industry. Darmawan specializes in UHT aseptic filling, greenfield plant operations, and cross-border equipment sourcing. He ensures every project we deliver is technically sound and operationally proven in the local market.',
+    ],
+    expertise: [
+      { title: 'Plant Operations & UHT Aseptic', text: 'Expert in dairy processing, ice cream, chocolate, and UHT/ESL milk plants, with deep experience in Tetra Pak systems and aseptic filling lines.' },
+      { title: 'Indonesia Market Entry & Sourcing', text: 'Assessing local regulatory, operational, and supply chain risks; bridging Chinese equipment/EPC solutions with Indonesian factory needs.' },
+      { title: 'Project Turnaround & Compliance', text: 'Specialized in solving critical production issues (sterility, browning, yield), GMP/HACCP implementation, and driving revenue growth (5x in 3 years) for major groups like 7-Eleven.' },
+    ],
+    highlights: [],
+    closingTitle: 'Role at TrustBridge',
+    closing:
+      'Darmawan serves as our Indonesia Technical Lead, validating every equipment solution against real local operating conditions. From regulatory compliance to aseptic line performance, he ensures each project is not only technically sound but operationally proven in the Indonesian market.',
+    quote: false,
+  },
+  {
+    name: 'Yueping Fang',
+    photo: '/assets/YuepingFang.png',
+    fit: 'contain',
+    backdrop:
+      'linear-gradient(180deg, #081c3a 0%, #081e3d 25%, #0b2242 50%, #0e2849 75%, #0e1e39 100%) left center / 50.5% 100% no-repeat, linear-gradient(180deg, #081e3d 0%, #092041 25%, #0a2143 50%, #0e284b 75%, #0d1425 100%) right center / 50.5% 100% no-repeat #0a2040',
+    role: 'Legal & Risk Advisor',
+    location: 'China',
+    summary:
+      'A licensed attorney with 5+ years at Sichuan Sigao Law Firm, specializing in commercial contract law, international trade risk management, and corporate legal compliance.',
+    tags: ['Contract Drafting', 'Trade Risk & Compliance', 'Dispute Resolution', 'Cross-Border Legal'],
+    profile: [
+      'A licensed attorney with over 5 years of professional experience at Sichuan Sigao Law Firm. Yueping specializes in commercial contract law, international trade risk management, and corporate legal compliance. She ensures every agreement we handle is legally bulletproof.',
+    ],
+    expertise: [
+      { title: 'Commercial Contract Drafting', text: 'Expert in international sales contracts, OEM agreements, and cross-border terms.' },
+      { title: 'Risk & Compliance', text: 'Assessing legal risks in global equipment sourcing and protecting our clients from commercial fraud.' },
+      { title: 'Dispute Resolution', text: 'Specialized in commercial litigation and dispute mediation for international trade entities.' },
+    ],
+    highlights: [],
+    closingTitle: 'Role at TrustBridge',
+    closing:
+      'Yueping safeguards every agreement we handle. From international sales contracts to OEM terms, she reviews the legal details that protect our clients from commercial risk, ensuring each cross-border transaction is legally bulletproof.',
+    quote: false,
+  },
 ]
 
 const stats = [
@@ -456,7 +506,7 @@ onBeforeUnmount(() => {
 
 .team-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 5px;
 }
 
@@ -743,7 +793,8 @@ onBeforeUnmount(() => {
   content: '';
   position: absolute;
   left: 0;
-  top: 10px;
+  /* 行高的一半减去方框的一半，使方框与首行文字垂直居中 */
+  top: calc(0.9em - 4px);
   width: 8px;
   height: 8px;
   background: var(--blue);

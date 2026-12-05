@@ -65,7 +65,7 @@ const reasons=[
           Leveraging our deep local supply chains, we ensure every detail is thoroughly optimized.
         </p>
         <div>
-          <a class="btn" href="https://www.cmntechnologyltd.co.uk/contact-us/">Contact us</a>
+          <a class="btn" href="https://www.trustbridgeequipment.com/contact-us/">Contact us</a>
         </div>
       </div>
     </section>
@@ -207,15 +207,15 @@ h2 {
 
 .reasons li strong {
   font-weight: 800;
-  font-size: 22px;
+  font-size: 24px;
 }
 
 .check {
   flex: none;
   width: 24px;
-  height: 24px;
+  /* 高度等于一行行高，SVG 默认居中缩放，使图标与首行文字垂直居中 */
+  height: 1.8em;
   fill: var(--blue);
-  margin-top: 7px;
 }
 
 

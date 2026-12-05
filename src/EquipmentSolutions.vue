@@ -2,10 +2,12 @@
 import CtaBand from './components/CtaBand.vue'
 
 const networkCards = [
-  { icon: 'dairy', tone: 'paper', title: 'Dairy Processing', sub: 'Mix plants, UHT' },
-  { icon: 'filling', tone: 'sky', title: 'Filling & Packaging', sub: 'Glass bottle, PET' },
-  { icon: 'automation', tone: 'sky', title: 'Automation', sub: 'KUKA robotic palletizing' },
-  { icon: 'turnkey', tone: 'paper', title: 'Turnkey Delivery', sub: 'FAT, Site commissioning' },
+  { icon: 'code', title: 'Dairy Processing', sub: 'Mix plants, UHT sterilizers' },
+  { icon: 'layers', title: 'Filling & Packaging', sub: 'Glass bottle, PET' },
+  { icon: 'consulting', title: 'Automation & Robotics', sub: 'KUKA robotic palletizing' },
+  { icon: 'team', title: 'Water Treatment & CIP', sub: 'RO systems, CIP stations' },
+  { icon: 'app', title: 'Utilities & Facility', sub: 'Steam boilers, Compressed air' },
+  { icon: 'support', title: 'Turnkey Delivery', sub: 'FAT, Site commissioning' },
 ]
 </script>
 
@@ -55,50 +57,71 @@ const networkCards = [
           Finally, we coordinate performance tests, signing off on the contract, and ensuring all employee training and work instructions are fully delivered. Each of these equipment solutions is available either individually or as a complete turnkey package.
         </p>
         <div>
-          <a class="btn" href="https://www.cmntechnologyltd.co.uk/contact-us/">Contact us</a>
+          <a class="btn" href="https://www.trustbridgeequipment.com/contact-us/">Contact us</a>
         </div>
       </div>
     </section>
     </div>
     <div class="split-band">
-      <section class="split">
-        <div class="split-text sky"  v-reveal>
-         
+      <section class="split network-split">
+        <div class="split-text sky network-panel" v-reveal>
             <h2>A network of experienced and trusted manufacturers</h2>
             <div class="network-grid">
-              <article v-for="(c, i) in networkCards" :key="c.title" class="network-card" :class="c.tone" v-reveal>
-                <span class="card-index" aria-hidden="true">0{{ i + 1 }}</span>
+              <article v-for="c in networkCards" :key="c.title" class="network-card" v-reveal>
                 <div class="card-icon">
-                <svg v-if="c.icon === 'dairy'" viewBox="0 0 48 48" aria-hidden="true">
-                  <path d="M14 12c0-3.5 4.5-6 10-6s10 2.5 10 6" />
-                  <path d="M14 12v20a4 4 0 0 0 4 4h12a4 4 0 0 0 4-4V12" />
-                  <path d="M14 22h20" />
-                  <path d="M24 6v10M19 19l5-3 5 3" />
-                  <path d="M18 36v6M30 36v6" />
-                  <path d="M34 16h6v10h-6" />
+                <svg v-if="c.icon === 'code'" viewBox="0 0 48 48" aria-hidden="true">
+                  <path d="M9 8h30a3 3 0 0 1 3 3v26a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V11a3 3 0 0 1 3-3z" />
+                  <path d="M6 16h36" />
+                  <circle cx="11" cy="12" r="0.6" />
+                  <circle cx="16" cy="12" r="0.6" />
+                  <circle cx="21" cy="12" r="0.6" />
+                  <path d="M33 12h5" />
+                  <path d="M17 23l-5 5 5 5" />
+                  <path d="M31 23l5 5-5 5" />
+                  <path d="M26.5 21l-5 14" />
                 </svg>
-                <svg v-else-if="c.icon === 'filling'" viewBox="0 0 48 48" aria-hidden="true">
-                  <path d="M17 6h6v6l3 5v25H14V17l3-5V6z" />
-                  <path d="M17 10h6M14 26h12" />
-                  <path d="M30 24l3-4h6l3 4v18H30V24z" />
-                  <path d="M36 24v18M30 28h12" />
+                <svg v-else-if="c.icon === 'layers'" viewBox="0 0 48 48" aria-hidden="true">
+                  <circle cx="24" cy="10" r="4" />
+                  <circle cx="24" cy="10" r="1.3" />
+                  <path d="M24 4.2v1.8M24 14v1.8M18.2 10H20M28 10h1.8" />
+                  <path d="M19.8 5.8l1.3 1.3M28.2 5.8l-1.3 1.3M19.8 14.2l1.3-1.3M28.2 14.2l-1.3-1.3" />
+                  <path d="M24 19l16 7-16 7-16-7 16-7z" />
+                  <path d="M8 32l16 7 16-7" />
+                  <path d="M8 38l16 7 16-7" />
                 </svg>
-                <svg v-else-if="c.icon === 'automation'" viewBox="0 0 48 48" aria-hidden="true">
-                  <path d="M8 42h24M16 42v-6h10v6" />
-                  <circle cx="21" cy="31" r="3" />
-                  <path d="M19 29l-5-9" />
-                  <circle cx="13" cy="17" r="3" />
-                  <path d="M16 16l12-5" />
-                  <circle cx="30" cy="10" r="2.5" />
-                  <path d="M32 8l7-2M32 12l7 2" />
-                  <path d="M36 24a13 13 0 0 1-5 9" />
+                <svg v-else-if="c.icon === 'consulting'" viewBox="0 0 48 48" aria-hidden="true">
+                  <path d="M18 6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-4l-3 3v-3h-1a2 2 0 0 1-2-2V6z" />
+                  <path d="M24 16v7" />
+                  <path d="M10 23v-3h28v3" />
+                  <circle cx="10" cy="27" r="3.2" />
+                  <path d="M4 40v-1.5a6 6 0 0 1 12 0V40" />
+                  <circle cx="38" cy="27" r="3.2" />
+                  <path d="M32 40v-1.5a6 6 0 0 1 12 0V40" />
+                  <circle cx="24" cy="26.5" r="3.5" />
+                  <path d="M18 42v-2a6 6 0 0 1 12 0v2" />
+                </svg>
+                <svg v-else-if="c.icon === 'team'" viewBox="0 0 48 48" aria-hidden="true">
+                  <circle cx="12" cy="15" r="4" />
+                  <path d="M4 34v-1a8 8 0 0 1 8-8" />
+                  <circle cx="36" cy="15" r="4" />
+                  <path d="M44 34v-1a8 8 0 0 0-8-8" />
+                  <circle cx="24" cy="20" r="5.5" />
+                  <path d="M13 42v-2a11 11 0 0 1 22 0v2" />
+                </svg>
+                <svg v-else-if="c.icon === 'app'" viewBox="0 0 48 48" aria-hidden="true">
+                  <path d="M18 4h12a3 3 0 0 1 3 3v34a3 3 0 0 1-3 3H18a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3z" />
+                  <path d="M21 8h6" />
+                  <path d="M21 40h6" />
+                  <path d="M24 27V15" />
+                  <path d="M19 20l5-5 5 5" />
+                  <path d="M18 28v4h12v-4" />
                 </svg>
                 <svg v-else viewBox="0 0 48 48" aria-hidden="true">
-                  <circle cx="16" cy="16" r="8" />
-                  <circle cx="16" cy="16" r="2.5" />
-                  <path d="M22 22l16 16" />
-                  <path d="M30 30l3-3M34 34l3-3" />
-                  <path d="M8 36l4 4 8-8" />
+                  <path d="M10 26v-4a14 14 0 0 1 28 0v4" />
+                  <rect x="8" y="24" width="6" height="10" rx="2.5" />
+                  <rect x="34" y="24" width="6" height="10" rx="2.5" />
+                  <path d="M37 34v1a7 7 0 0 1-7 7h-3" />
+                  <circle cx="25" cy="42" r="2" />
                 </svg>
                 </div>
                 <h3>{{ c.title }}</h3>
@@ -122,6 +145,9 @@ const networkCards = [
   display: flex;
   align-items: center;
   background: var(--dark);
+  margin: 24px 30px 0;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(32, 32, 43, 0.12);
 }
 
 .page-hero-video {
@@ -156,13 +182,11 @@ const networkCards = [
 
 .split-frist{
   background: var(--white);
-  padding-top: 60px;
-  padding-bottom: 60px;
+  padding: 60px 30px;
 }
 .split-band {
   background: var(--paper);
-  padding-top: 60px;
-  padding-bottom: 60px;
+  padding: 60px 30px;
 }
 
 .split {
@@ -171,9 +195,10 @@ const networkCards = [
   width: 1400px;
   max-width: 100%;
   margin: 0 auto;
-  padding-left: 30px;
-  padding-right: 30px;
   min-height: 500px;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 18px rgba(32, 32, 43, 0.08);
 }
 
 .split-text {
@@ -292,207 +317,112 @@ h2 {
   margin-bottom: 0;
 }
 
+.network-split {
+  gap: 24px;
+  border-radius: 0;
+  overflow: visible;
+  box-shadow: none;
+}
+
+.network-split .network-panel {
+  box-sizing: border-box;
+  width: auto;
+  flex: 1 1 50%;
+  min-width: 0;
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 4px 18px rgba(32, 32, 43, 0.08);
+}
+
+.network-panel h2 {
+  text-align: center;
+  color: var(--black);
+}
+
+.network-photo {
+  box-sizing: border-box;
+  flex: 1 1 50%;
+  min-width: 0;
+  border-radius: 16px;
+  box-shadow: 0 4px 18px rgba(32, 32, 43, 0.08);
+  background: url('/assets/112.jpg') center / cover no-repeat;
+  min-height: 400px;
+}
+
 .network-grid {
-  flex: 1;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-auto-rows: 1fr;
-  gap: 20px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
 }
 
 .network-card {
   position: relative;
-  overflow: hidden;
-  padding: 24px 22px;
-  min-height: 190px;
+  padding: 22px 18px;
+  min-height: 180px;
   display: flex;
   flex-direction: column;
   gap: 8px;
-  border-radius: 16px;
+  background: #f7f9fc;
+  border: 1px solid #eef1f6;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(27, 124, 184, 0.06);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.network-card::before {
-  content: '';
-  position: absolute;
-  top: -46px;
-  right: -46px;
-  width: 130px;
-  height: 130px;
-  border-radius: 50%;
-  pointer-events: none;
-  transition: transform 0.4s ease;
-}
-
-.network-card::after {
-  content: '';
-  position: absolute;
-  left: 22px;
-  bottom: 0;
-  height: 3px;
-  width: 34px;
-  border-radius: 3px 3px 0 0;
-  transition: width 0.35s ease;
-}
-
 .network-card:hover {
-  transform: translateY(-6px);
-}
-
-.network-card:hover::before {
-  transform: scale(1.35);
-}
-
-.network-card:hover::after {
-  width: calc(100% - 44px);
-}
-
-.network-card.paper {
-  background: linear-gradient(160deg, #ffffff 30%, #eaf6ff 100%);
-  border: 1px solid rgba(41, 152, 219, 0.22);
-  box-shadow: 0 6px 18px rgba(27, 124, 184, 0.1);
-}
-
-.network-card.paper::before {
-  background: radial-gradient(circle, rgba(41, 152, 219, 0.16), transparent 70%);
-}
-
-.network-card.paper::after {
-  background: linear-gradient(90deg, var(--blue), var(--blue-deep));
-}
-
-.network-card.paper:hover {
-  box-shadow: 0 18px 38px rgba(27, 124, 184, 0.24);
-}
-
-.network-card.sky {
-  background: linear-gradient(150deg, var(--blue) 0%, var(--blue-deep) 55%, #135a86 100%);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  box-shadow: 0 8px 22px rgba(19, 90, 134, 0.32);
-}
-
-.network-card.sky::before {
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.22), transparent 70%);
-}
-
-.network-card.sky::after {
-  background: linear-gradient(90deg, #ffffff, var(--sky));
-}
-
-.network-card.sky:hover {
-  box-shadow: 0 18px 42px rgba(19, 90, 134, 0.45);
-}
-
-.card-index {
-  position: absolute;
-  top: 14px;
-  right: 18px;
-  font-family: var(--font-display);
-  font-size: 26px;
-  font-weight: 700;
-  line-height: 1;
-  pointer-events: none;
-}
-
-.network-card.paper .card-index {
-  color: rgba(27, 124, 184, 0.22);
-}
-
-.network-card.sky .card-index {
-  color: rgba(255, 255, 255, 0.32);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(27, 124, 184, 0.14);
 }
 
 .card-icon {
-  width: 54px;
-  height: 54px;
+  width: 44px;
+  height: 44px;
   display: flex;
   align-items: center;
-  justify-content: center;
-  border-radius: 14px;
+  justify-content: flex-start;
   margin-bottom: 8px;
-  transition: transform 0.3s ease;
-}
-
-.network-card:hover .card-icon {
-  transform: scale(1.08) rotate(-4deg);
-}
-
-.network-card.paper .card-icon {
-  background: linear-gradient(150deg, var(--sky), #ffffff);
-  border: 1px solid rgba(41, 152, 219, 0.3);
-  box-shadow: 0 4px 10px rgba(41, 152, 219, 0.16);
-}
-
-.network-card.sky .card-icon {
-  background: rgba(255, 255, 255, 0.16);
-  border: 1px solid rgba(255, 255, 255, 0.38);
-  backdrop-filter: blur(4px);
 }
 
 .network-card svg {
-  width: 34px;
-  height: 34px;
+  width: 40px;
+  height: 40px;
   fill: none;
+  stroke: var(--blue);
   stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
   transition: stroke 0.3s ease;
 }
 
-.network-card.paper svg {
+.network-card:hover svg {
   stroke: var(--blue-deep);
-}
-
-.network-card.paper:hover svg {
-  stroke: var(--blue);
-}
-
-.network-card.sky svg {
-  stroke: var(--white);
 }
 
 .network-card h3 {
   font-family: var(--font-body);
-  font-size: 24px;
-  font-weight: 600;
+  font-size: 20px;
+  font-weight: 500;
   line-height: 1.35;
   margin: 0;
-}
-
-.network-card p {
-  font-size: 22px;
-  line-height: 1.6;
-  margin: 0;
-  padding: 0;
-}
-
-.network-card.paper h3 {
   color: var(--dark);
 }
 
-.network-card.paper p {
-  color: #5c6b78;
+.network-card p {
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+  color: #6b7280;
 }
 
-.network-card.sky h3 {
-  color: var(--white);
-}
-
-.network-card.sky p {
-  color: rgba(255, 255, 255, 0.82);
-}
-
-.network-photo {
-  flex: 1;
-  min-width: 0;
-  border-radius: 15px;
-  background: url('/assets/112.jpg') center / cover no-repeat;
-  min-height: 400px;
-}
-
-@media (max-width: 1400px) {
-  .network-layout {
+@media (max-width: 1200px) {
+  .network-split {
     flex-direction: column;
+    gap: 24px;
+  }
+  .network-split .network-panel,
+  .network-split .network-photo {
+    flex: 0 0 auto;
   }
   .network-photo {
     min-height: 320px;
@@ -506,14 +436,23 @@ h2 {
   .network {
     padding: 60px 0;
   }
+  .network-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
 @media (max-width: 767px) {
+  .page-hero {
+    margin: 16px 16px 0;
+  }
+  .split-frist,
+  .split-band {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
   .split {
     flex-direction: column;
     min-height: 0;
-    padding-left: 0;
-    padding-right: 0;
   }
   .split-text,
   .split-media {
@@ -529,38 +468,29 @@ h2 {
     padding: 40px 0;
   }
   .network-grid {
-    gap: 12px;
+    gap: 16px;
   }
   .network-card {
-    padding: 18px 16px;
+    padding: 20px 18px;
     min-height: 160px;
-    border-radius: 13px;
   }
   .card-icon {
     width: 44px;
     height: 44px;
-    border-radius: 11px;
+    margin-bottom: 6px;
   }
   .network-card svg {
-    width: 28px;
-    height: 28px;
-  }
-  .card-index {
-    font-size: 20px;
-    top: 12px;
-    right: 14px;
-  }
-  .network-card::after {
-    left: 16px;
-  }
-  .network-card:hover::after {
-    width: calc(100% - 32px);
+    width: 36px;
+    height: 36px;
   }
   .network-card h3 {
-    font-size: 22px;
+    font-size: 20px;
   }
   .network-card p {
-    font-size: 22px;
+    font-size: 15px;
+  }
+  .network-split .network-panel {
+    padding: 30px;
   }
   .network-photo {
     min-height: 260px;
@@ -578,16 +508,10 @@ h2 {
 
 @media (prefers-reduced-motion: reduce) {
   .network-card,
-  .network-card::before,
-  .network-card::after,
-  .card-icon,
   .network-card svg {
     transition: none;
   }
   .network-card:hover {
-    transform: none;
-  }
-  .network-card:hover .card-icon {
     transform: none;
   }
 }

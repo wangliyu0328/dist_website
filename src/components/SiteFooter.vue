@@ -1,10 +1,31 @@
 <script setup>
+import { ref, onBeforeUnmount } from 'vue'
 import { RouterLink } from 'vue-router'
+
+const showDesigner = ref(false)
+
+function onDesignerEsc(e) {
+  if (e.key === 'Escape') closeDesigner()
+}
+function openDesigner() {
+  showDesigner.value = true
+  document.body.style.overflow = 'hidden'
+  document.addEventListener('keydown', onDesignerEsc)
+}
+function closeDesigner() {
+  showDesigner.value = false
+  document.body.style.overflow = ''
+  document.removeEventListener('keydown', onDesignerEsc)
+}
+onBeforeUnmount(() => {
+  document.body.style.overflow = ''
+  document.removeEventListener('keydown', onDesignerEsc)
+})
 
 const explore = [
   { label: 'Home', to: '/' },
   { label: 'About Us', to: '/our-team' },
-  { label: 'Contact Us', href: 'https://www.cmntechnologyltd.co.uk/contact-us/' },
+  { label: 'Contact Us', href: 'https://www.trustbridgeequipment.com/contact-us/' },
 ]
 const services = [
   { label: 'Equipment Sourcing', to: '/what-we-do' },
@@ -34,21 +55,13 @@ const services = [
             <span>Call +86 13281263159</span>
           </a>
           <div class="contact-row">
-            <a href="https://www.linkedin.com/in/shasha-pu-510698106" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
-              <svg viewBox="0 0 448 512" aria-hidden="true">
+            <a class="linkedin" href="https://www.linkedin.com/in/shasha-pu-510698106" target="_blank" rel="noopener" aria-label="Visit our LinkedIn profile">
+              <svg viewBox="0 0 34 34" aria-hidden="true">
                 <path
-                  d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"
+                  d="M34 2.5v29a2.5 2.5 0 0 1-2.5 2.5h-29A2.5 2.5 0 0 1 0 31.5v-29A2.5 2.5 0 0 1 2.5 0h29A2.5 2.5 0 0 1 34 2.5M10 13H5v16h5zm.45-5.5a2.88 2.88 0 0 0-2.86-2.9H7.5a2.9 2.9 0 0 0 0 5.8 2.88 2.88 0 0 0 2.95-2.81zM29 19.28c0-4.81-3.06-6.68-6.1-6.68a5.7 5.7 0 0 0-5.06 2.58h-.14V13H13v16h5v-8.51a3.32 3.32 0 0 1 3-3.58h.19c1.59 0 2.77 1 2.77 3.52V29h5z"
                 />
               </svg>
-              <span>WhatsApp</span>
-            </a>
-            <a href="mailto:Pss156234210@gmail.com" aria-label="Send an email">
-              <svg viewBox="0 0 512 512" aria-hidden="true">
-                <path
-                  d="M502.3 190.8c3.9-3.1 9.7-.2 9.7 4.7V400c0 26.5-21.5 48-48 48H48c-26.5 0-48-21.5-48-48V195.6c0-5 5.7-7.8 9.7-4.7 22.4 17.4 52.1 39.5 154.1 113.6 21.1 15.4 56.7 47.8 92.2 47.6 35.7.3 72-32.8 92.3-47.6 102-74.1 131.6-96.3 154-113.7zM256 320c23.2.4 56.6-29.2 73.4-41.4 132.7-96.3 142.8-104.7 173.4-128.7 5.8-4.5 9.2-11.5 9.2-18.9v-19c0-26.5-21.5-48-48-48H48C21.5 64 0 85.5 0 112v19c0 7.4 3.4 14.3 9.2 18.9 30.6 23.9 40.7 32.4 173.4 128.7 16.8 12.2 50.2 41.8 73.4 41.4z"
-                />
-              </svg>
-              <span>Email</span>
+              <span>LinkedIn</span>
             </a>
           </div>
         </div>
@@ -100,9 +113,9 @@ const services = [
         </nav>
       </div>
       <div class="footer-bottom">
-        <a class="credit" href="https://www.pumpkinwebdesign.com/" target="_blank" rel="noopener">
-          Designed By Pumpkin Web Design
-        </a>
+        <button class="credit" type="button" @click="openDesigner">
+          Designed By liyu Wang Web Design
+        </button>
         <p class="copyright">© 2026 TrustBridge Equipment. All rights reserved.</p>
         <ul class="legal">
           <li><a href="https://www.cmntechnologyltd.co.uk/privacy-notice/">Privacy Policy</a></li>
@@ -110,6 +123,50 @@ const services = [
         </ul>
       </div>
     </div>
+    <Teleport to="body">
+      <Transition name="designer-pop">
+        <div v-if="showDesigner" class="designer-overlay" @click.self="closeDesigner">
+          <div class="designer-card" role="dialog" aria-modal="true" aria-label="Contact the web designer">
+            <button class="designer-close" type="button" aria-label="Close" @click="closeDesigner">
+              <svg viewBox="0 0 352 512" aria-hidden="true">
+                <path
+                  d="M242.72 256l100.07-100.07c12.28-12.28 12.28-32.19 0-44.48l-22.24-22.24c-12.28-12.28-32.19-12.28-44.48 0L176 189.28 75.93 89.21c-12.28-12.28-32.19-12.28-44.48 0L9.21 111.45c-12.28 12.28-12.28 32.19 0 44.48L109.28 256 9.21 356.07c-12.28 12.28-12.28 32.19 0 44.48l22.24 22.24c12.28 12.28 32.19 12.28 44.48 0L176 322.72l100.07 100.07c12.28 12.28 32.19 12.28 44.48 0l22.24-22.24c12.28-12.28 12.28-32.19 0-44.48L242.72 256z"
+                />
+              </svg>
+            </button>
+            <p class="designer-kicker">Web Design</p>
+            <h3 class="designer-name">Liyu Wang</h3>
+            <p class="designer-sub">Designed &amp; built this website. Reach out any time:</p>
+            <div class="designer-links">
+              <a href="tel:+8613143409252">
+                <svg viewBox="0 0 512 512" aria-hidden="true">
+                  <path
+                    d="M493.4 24.6l-104-24c-11.3-2.6-22.9 3.3-27.5 13.9l-48 112c-4.2 9.8-1.4 21.3 6.9 28l60.6 49.6c-36 76.7-98.9 140.5-177.2 177.2l-49.6-60.6c-6.8-8.3-18.2-11.1-28-6.9l-112 48C3.9 366.5-2 378.1.6 389.4l24 104C27.1 504.2 36.7 512 48 512c256.1 0 464-207.5 464-464 0-11.2-7.7-20.9-18.6-23.4z"
+                  />
+                </svg>
+                <span>+86 13143409252</span>
+              </a>
+              <a href="mailto:wangliyu202303@gmail.com">
+                <svg viewBox="0 0 512 512" aria-hidden="true">
+                  <path
+                    d="M502.3 190.8c3.9-3.1 9.7-.2 9.7 4.7V400c0 26.5-21.5 48-48 48H48c-26.5 0-48-21.5-48-48V195.6c0-5 5.7-7.8 9.7-4.7 22.4 17.4 52.1 39.5 154.1 113.6 21.1 15.4 56.7 47.8 92.2 47.6 35.7.3 72-32.8 92.3-47.6 102-74.1 131.6-96.3 154-113.7zM256 320c23.2.4 56.6-29.2 73.4-41.4 132.7-96.3 142.8-104.7 173.4-128.7 5.8-4.5 9.2-11.5 9.2-18.9v-19c0-26.5-21.5-48-48-48H48C21.5 64 0 85.5 0 112v19c0 7.4 3.4 14.3 9.2 18.9 30.6 23.9 40.7 32.4 173.4 128.7 16.8 12.2 50.2 41.8 73.4 41.4z"
+                  />
+                </svg>
+                <span>wangliyu202303@gmail.com</span>
+              </a>
+              <a href="https://www.linkedin.com/in/丽瑜-王-749b2327b" target="_blank" rel="noopener">
+                <svg class="designer-linkedin" viewBox="0 0 34 34" aria-hidden="true">
+                  <path
+                    d="M34 2.5v29a2.5 2.5 0 0 1-2.5 2.5h-29A2.5 2.5 0 0 1 0 31.5v-29A2.5 2.5 0 0 1 2.5 0h29A2.5 2.5 0 0 1 34 2.5M10 13H5v16h5zm.45-5.5a2.88 2.88 0 0 0-2.86-2.9H7.5a2.9 2.9 0 0 0 0 5.8 2.88 2.88 0 0 0 2.95-2.81zM29 19.28c0-4.81-3.06-6.68-6.1-6.68a5.7 5.7 0 0 0-5.06 2.58h-.14V13H13v16h5v-8.51a3.32 3.32 0 0 1 3-3.58h.19c1.59 0 2.77 1 2.77 3.52V29h5z"
+                  />
+                </svg>
+                <span>LinkedIn</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </Transition>
+    </Teleport>
   </footer>
 </template>
 
@@ -152,9 +209,13 @@ const services = [
 
 .phone svg,
 .contact-row svg {
-  width: 22px;
-  height: 22px;
+  width: 40px;
+  height: 40px;
   fill: var(--blue);
+}
+
+.contact-row .linkedin svg {
+  fill: #0a66c2;
 }
 
 .phone span,
@@ -221,10 +282,153 @@ const services = [
 .credit {
   font-size: 17px;
   color: var(--blue);
+  background: none;
+  border: 0;
+  padding: 0;
+  font-family: inherit;
+  cursor: pointer;
+  transition: color 0.3s ease;
 }
 
 .credit:hover {
   color: var(--paper);
+}
+
+.designer-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.designer-card {
+  position: relative;
+  width: min(400px, 100%);
+  padding: 34px 30px 30px;
+  border-radius: 18px;
+  background: linear-gradient(160deg, #262633 0%, var(--dark) 55%, #16161f 100%);
+  border: 1px solid rgba(41, 152, 219, 0.4);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.6),
+    0 0 40px rgba(41, 152, 219, 0.18);
+}
+
+.designer-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.designer-close svg {
+  width: 13px;
+  height: 13px;
+  fill: var(--paper);
+  transition: fill 0.25s ease;
+}
+
+.designer-close:hover {
+  background: rgba(41, 152, 219, 0.25);
+  border-color: var(--blue);
+}
+
+.designer-close:hover svg {
+  fill: var(--white);
+}
+
+.designer-kicker {
+  font-size: 13px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 6px;
+}
+
+.designer-name {
+  font-size: 28px;
+  color: var(--white);
+  margin-bottom: 8px;
+}
+
+.designer-sub {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #b9b9c4;
+  margin-bottom: 22px;
+}
+
+.designer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.designer-links a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+}
+
+.designer-links a:hover {
+  border-color: var(--blue);
+  background: rgba(41, 152, 219, 0.12);
+  transform: translateX(4px);
+}
+
+.designer-links svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  fill: var(--blue);
+}
+
+.designer-links .designer-linkedin {
+  fill: #0a66c2;
+}
+
+.designer-links span {
+  font-size: 16px;
+  color: var(--mint);
+  word-break: break-all;
+}
+
+.designer-pop-enter-active,
+.designer-pop-leave-active {
+  transition: opacity 0.25s ease;
+}
+
+.designer-pop-enter-active .designer-card,
+.designer-pop-leave-active .designer-card {
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.designer-pop-enter-from,
+.designer-pop-leave-to {
+  opacity: 0;
+}
+
+.designer-pop-enter-from .designer-card,
+.designer-pop-leave-to .designer-card {
+  transform: translateY(18px) scale(0.96);
+  opacity: 0;
 }
 
 .copyright {

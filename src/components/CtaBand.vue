@@ -9,7 +9,7 @@
         Ready to optimize your next project?
       </h2>
       <div>
-        <a class="btn" href="https://www.cmntechnologyltd.co.uk/contact-us/">Contact Us</a>
+        <a class="btn" href="https://www.trustbridgeequipment.com/contact-us/">Contact Us</a>
       </div>
     </div>
   </section>
