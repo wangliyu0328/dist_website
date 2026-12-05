@@ -40,8 +40,8 @@ const services = [
     <div class="container">
       <div class="footer-grid">
         <div class="footer-about">
-          <RouterLink to="/" aria-label="CMN Technology home">
-            <img src="/assets/03_logo.png" alt="CMN Technology Ltd" width="335" height="189" />
+          <RouterLink to="/" aria-label="Trustbridge Equipment home">
+            <img src="/assets/03_logo.png" alt="Trustbridge Equipment" width="335" height="189" />
           </RouterLink>
           <p>
             Independent sourcing and project oversight for food and beverage producers worldwide. Consultancy, equipment supply, and delivery assurance — from RFQ to SAT.
@@ -212,7 +212,7 @@ const services = [
 }
 
 .phone span {
-  font-size: 24px;
+  font-size: 22px;
   color: var(--mint);
   transition: color 0.3s ease;
 }
@@ -260,7 +260,7 @@ const services = [
   justify-self: start;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 20px;
 }
 
 .footer-linkedin svg {
@@ -271,7 +271,7 @@ const services = [
 }
 
 .footer-linkedin span {
-  font-size: 24px;
+  font-size: 22px;
   color: var(--white);
   transition: color 0.3s ease;
 }

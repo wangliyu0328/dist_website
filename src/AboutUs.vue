@@ -49,7 +49,7 @@ const services = [
     <section class="welcome">
       <div class="inner welcome-row">
         <div class="welcome-text" v-reveal>
-          <h2>Welcome To CMN Technology</h2>
+          <h2>Welcome To Trustbridge Equipment</h2>
           <div class="t-dark">
             <p>Charles Wait our director, has wealth of technical knowledge as well as hands on experience in the Dairy, Food and Beverage processing.</p>
             <p>Initially starting in 1982, Charles has had over 40 years involvement in building a wide variety of Dairy processing and packaging operations here in the UK and around the world.</p>
@@ -75,7 +75,7 @@ const services = [
       <div class="inner services-row">
         <div class="services-intro" v-reveal>
           <div class="icon-box">
-            <h2>CMN Services</h2>
+            <h2>Trustbridge Equipment Services</h2>
             <p class="desc">Our Independent knowledge, expertise and experience particularly in Aseptic Processing and Packaging is unrivalled outside of multinational machinery suppliers who have a vested interest in providing their corporate solution rather than having the freedom to be totally objective in the selection of processing and packaging systems.</p>
           </div>
           <div>

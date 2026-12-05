@@ -16,7 +16,7 @@ const links = [
 <template>
   <header class="site-header">
     <div class="container header-inner">
-      <RouterLink to="/" class="logo" aria-label="CMN Technology home">
+      <RouterLink to="/" class="logo" aria-label="Trustbridge Equipment home">
         <img src="/assets/1123.png" alt="CMN Technology Ltd" width="140" height="140" />
       </RouterLink>
       <div class="header-right">
