@@ -47,7 +47,7 @@ const pillars = [
       <div class="container">
         <div class="pillars-head" v-reveal>
           <span class="pillars-eyebrow">The TrustBridge Difference</span>
-          <h2 class="pillars-title">We don't just find factories; we protect your investment.</h2>
+          <h2 class="pillars-title">We don't just find factories, we protect your investment.</h2>
         </div>
         <div class="pillars-grid">
           <article v-for="(p, i) in pillars" :key="p.num" class="pillar" :style="{ '--delay': i * 0.15 + 's' }" v-reveal>
@@ -145,7 +145,7 @@ const pillars = [
 }
 
 .pillars-head {
-  max-width: 980px;
+  max-width: 1100px;
   margin: 0 auto 64px;
   text-align: center;
 }
