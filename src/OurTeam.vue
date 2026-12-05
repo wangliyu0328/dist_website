@@ -58,6 +58,32 @@ const members = [
     quote: false,
   },
   {
+    name: 'Liyu Wang',
+    photo: '/assets/liyuwang.png',
+    fit: 'contain',
+    backdrop:
+      'linear-gradient(180deg, #051222 0%, #08172c 25%, #0c1c33 50%, #08182f 75%, #07182c 100%) left center / 50.5% 100% no-repeat, linear-gradient(180deg, #0d1a2d 0%, #0e1d32 25%, #0d1d36 50%, #0f1d38 75%, #081a32 100%) right center / 50.5% 100% no-repeat #081830',
+    role: 'Project IT Lead',
+    location: 'China',
+    summary:
+      'IT and systems specialist focused on digital infrastructure and data security, keeping TrustBridge’s global sourcing operations connected, secure and reliable.',
+    tags: ['Digital Infrastructure', 'MES & Automation Support', 'Data Security', 'Technical Project Support'],
+    profile: [
+      "A dedicated IT and systems specialist with a strong focus on digital infrastructure and data security. Liyu Wang supports TrustBridge's global sourcing operations by ensuring seamless digital communication, secure data transmission, and robust system integration for complex industrial projects.",
+    ],
+    expertise: [
+      { title: 'Industrial Digital Infrastructure', text: 'Managing secure networks and digital platforms for the dairy and beverage processing equipment sector.' },
+      { title: 'Technical Project Support', text: 'Assisting the sourcing team with digital documentation, technical data translation, and system integration during equipment evaluation.' },
+      { title: 'MES & Automation Support', text: 'Providing specialized IT support for Manufacturing Execution Systems (MES) and automated control system maintenance.' },
+      { title: 'Data Security & Communications', text: 'Ensuring reliable email systems and secure cross-border data exchanges between global buyers and Chinese manufacturers.' },
+    ],
+    highlights: [],
+    closingTitle: 'Role at TrustBridge',
+    closing:
+      'Liyu Wang manages the digital backbone of our operations. She ensures that all technical documentation, equipment layouts, and communication channels are running securely and efficiently, allowing our clients to collaborate with us with absolute peace of mind.',
+    quote: false,
+  },
+  {
     name: 'Yi Yang',
     photo: '/assets/yiyang.png',
     role: 'Engineering Project Manager',
@@ -84,32 +110,7 @@ const members = [
       'Yi acts as our on-site Engineering Project Manager. While we handle equipment sourcing and technical optimization, Yi ensures that the physical installation, factory infrastructure, and construction phases are executed flawlessly, safely, and on schedule.',
     quote: false,
   },
-  {
-    name: 'Liyu Wang',
-    photo: '/assets/liyuwang.png',
-    fit: 'contain',
-    backdrop:
-      'linear-gradient(180deg, #051222 0%, #08172c 25%, #0c1c33 50%, #08182f 75%, #07182c 100%) left center / 50.5% 100% no-repeat, linear-gradient(180deg, #0d1a2d 0%, #0e1d32 25%, #0d1d36 50%, #0f1d38 75%, #081a32 100%) right center / 50.5% 100% no-repeat #081830',
-    role: 'Project IT Lead',
-    location: 'China',
-    summary:
-      'IT and systems specialist focused on digital infrastructure and data security, keeping TrustBridge’s global sourcing operations connected, secure and reliable.',
-    tags: ['Digital Infrastructure', 'MES & Automation Support', 'Data Security', 'Technical Project Support'],
-    profile: [
-      "A dedicated IT and systems specialist with a strong focus on digital infrastructure and data security. Liyu Wang supports TrustBridge's global sourcing operations by ensuring seamless digital communication, secure data transmission, and robust system integration for complex industrial projects.",
-    ],
-    expertise: [
-      { title: 'Industrial Digital Infrastructure', text: 'Managing secure networks and digital platforms for the dairy and beverage processing equipment sector.' },
-      { title: 'Technical Project Support', text: 'Assisting the sourcing team with digital documentation, technical data translation, and system integration during equipment evaluation.' },
-      { title: 'MES & Automation Support', text: 'Providing specialized IT support for Manufacturing Execution Systems (MES) and automated control system maintenance.' },
-      { title: 'Data Security & Communications', text: 'Ensuring reliable email systems and secure cross-border data exchanges between global buyers and Chinese manufacturers.' },
-    ],
-    highlights: [],
-    closingTitle: 'Role at TrustBridge',
-    closing:
-      'Liyu Wang manages the digital backbone of our operations. She ensures that all technical documentation, equipment layouts, and communication channels are running securely and efficiently, allowing our clients to collaborate with us with absolute peace of mind.',
-    quote: false,
-  },
+
   {
     name: 'Darmawan Rahardja',
     photo: '/assets/DarmawanRahardja.png',
@@ -531,7 +532,8 @@ onBeforeUnmount(() => {
 
 .member-photo {
   flex: 0 0 auto;
-  height: 260px;
+  width: 100%;
+  aspect-ratio: 4 / 5;
   min-width: 0;
   overflow: hidden;
   background: var(--dark);
@@ -548,6 +550,7 @@ onBeforeUnmount(() => {
 
 .member-photo.contain img {
   object-fit: contain;
+  transform: none;
 }
 
 .member-card:hover .member-photo img,
@@ -577,7 +580,7 @@ onBeforeUnmount(() => {
   line-height: 1.15;
   letter-spacing: -0.01em;
   white-space: nowrap;
-  color:  #2C3E50;
+  color: #1A2B4C;
 }
 
 .loc {
@@ -760,7 +763,7 @@ onBeforeUnmount(() => {
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--blue-deep);
+  color: #1A2B4C;
   margin-bottom: 10px;
 }
 
@@ -905,9 +908,6 @@ blockquote {
   .team-grid {
     grid-template-columns: repeat(2, 1fr);
   }
-  .member-photo {
-    height: 300px;
-  }
 }
 
 @media (max-width: 640px) {
@@ -925,10 +925,6 @@ blockquote {
   }
   .team-grid {
     grid-template-columns: 1fr;
-  }
-  .member-photo {
-    flex: 0 0 auto;
-    height: 300px;
   }
   .member-info {
     padding: 30px 26px;

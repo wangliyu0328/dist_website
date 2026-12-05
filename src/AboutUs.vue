@@ -195,7 +195,7 @@ h1 {
   font-size: 48.83px;
   line-height: 1.2;
   font-weight: 400;
-  color: var(--dark);
+  color: #1A2B4C;
   margin: 0;
 }
 
@@ -361,7 +361,7 @@ h1 {
   font-weight: 400;
   text-transform: capitalize;
   line-height: 1.5;
-  color: var(--dark);
+  color: #1A2B4C;
   margin: 8px 0 10px;
 }
 
@@ -390,7 +390,7 @@ h1 {
   font-size: 39.06px;
   line-height: 1.3;
   font-weight: 400;
-  color: var(--dark);
+  color: #1A2B4C;
   margin: 8px 0 16px;
 }
 

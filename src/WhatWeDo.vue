@@ -158,7 +158,7 @@ h2 {
   font-size: 39px;
   font-weight: bold;
   margin-bottom: 16px;
-  color: var(--dark);
+  color: #1A2B4C;
 }
 
 .split-text p {

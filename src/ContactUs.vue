@@ -242,7 +242,7 @@ function sendAnother() {
   font-family: var(--font-display);
   font-size: 32px;
   font-weight: 600;
-  color: var(--dark);
+  color: #1A2B4C;
   line-height: 1.3;
 }
 
@@ -399,7 +399,7 @@ function sendAnother() {
   font-family: var(--font-display);
   font-size: 26px;
   font-weight: 600;
-  color: var(--dark);
+  color: #1A2B4C;
   margin-top: 14px;
 }
 

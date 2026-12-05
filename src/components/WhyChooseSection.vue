@@ -54,7 +54,7 @@ const points = [
   font-size: 40px;
   font-weight: 600;
   line-height: 1.2;
-  color: var(--dark);
+  color: #1A2B4C;
 }
 
 .lead {

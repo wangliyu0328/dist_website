@@ -54,16 +54,6 @@ const services = [
             </svg>
             <span>Call +86 13281263159</span>
           </a>
-          <div class="contact-row">
-            <a class="linkedin" href="https://www.linkedin.com/in/shasha-pu-510698106" target="_blank" rel="noopener" aria-label="Visit our LinkedIn profile">
-              <svg viewBox="0 0 34 34" aria-hidden="true">
-                <path
-                  d="M34 2.5v29a2.5 2.5 0 0 1-2.5 2.5h-29A2.5 2.5 0 0 1 0 31.5v-29A2.5 2.5 0 0 1 2.5 0h29A2.5 2.5 0 0 1 34 2.5M10 13H5v16h5zm.45-5.5a2.88 2.88 0 0 0-2.86-2.9H7.5a2.9 2.9 0 0 0 0 5.8 2.88 2.88 0 0 0 2.95-2.81zM29 19.28c0-4.81-3.06-6.68-6.1-6.68a5.7 5.7 0 0 0-5.06 2.58h-.14V13H13v16h5v-8.51a3.32 3.32 0 0 1 3-3.58h.19c1.59 0 2.77 1 2.77 3.52V29h5z"
-                />
-              </svg>
-              <span>LinkedIn</span>
-            </a>
-          </div>
         </div>
         <nav class="footer-col" aria-label="Explore">
           <h3>Explore</h3>
@@ -110,6 +100,14 @@ const services = [
               </a>
             </li>
           </ul>
+          <a class="footer-linkedin" href="https://www.linkedin.com/in/shasha-pu-510698106" target="_blank" rel="noopener" aria-label=" Follow us on LinkedIn">
+            <span>Follow us on LinkedIn</span>
+            <svg viewBox="0 0 34 34" aria-hidden="true">
+              <path
+                d="M34 2.5v29a2.5 2.5 0 0 1-2.5 2.5h-29A2.5 2.5 0 0 1 0 31.5v-29A2.5 2.5 0 0 1 2.5 0h29A2.5 2.5 0 0 1 34 2.5M10 13H5v16h5zm.45-5.5a2.88 2.88 0 0 0-2.86-2.9H7.5a2.9 2.9 0 0 0 0 5.8 2.88 2.88 0 0 0 2.95-2.81zM29 19.28c0-4.81-3.06-6.68-6.1-6.68a5.7 5.7 0 0 0-5.06 2.58h-.14V13H13v16h5v-8.51a3.32 3.32 0 0 1 3-3.58h.19c1.59 0 2.77 1 2.77 3.52V29h5z"
+              />
+            </svg>
+          </a>
         </nav>
       </div>
       <div class="footer-bottom">
@@ -200,40 +198,26 @@ const services = [
   color:  #dcdada;
 }
 
-.phone,
-.contact-row a {
+.phone {
   display: inline-flex;
   align-items: center;
   gap: 12px;
 }
 
-.phone svg,
-.contact-row svg {
+.phone svg {
   width: 40px;
   height: 40px;
   fill: var(--blue);
 }
 
-.contact-row .linkedin svg {
-  fill: #0a66c2;
-}
-
-.phone span,
-.contact-row span {
+.phone span {
   font-size: 24px;
   color: var(--mint);
   transition: color 0.3s ease;
 }
 
-.phone:hover span,
-.contact-row a:hover span {
+.phone:hover span {
   color: var(--blue);
-}
-
-.contact-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 32px;
 }
 
 .footer-col h3 {
@@ -268,6 +252,22 @@ const services = [
   fill: var(--blue);
 }
 
+.footer-col .footer-linkedin {
+  display: flex;
+  margin-left: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--dark);
+}
+
+.footer-col .footer-linkedin svg {
+  width: 46px;
+  height: 46px;
+  fill: var(--white);
+}
+.footer-linkedin span{
+  font-size: 18px;
+  padding: 10px;
+}
 .footer-bottom {
   display: flex;
   align-items: center;

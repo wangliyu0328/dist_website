@@ -222,7 +222,7 @@ h2 {
   font-size: 39px;
   font-weight: bold;
   margin-bottom: 16px;
-  color: var(--dark);
+  color: #1A2B4C;
 }
 
 .split-text p {
@@ -336,7 +336,7 @@ h2 {
 
 .network-panel h2 {
   text-align: center;
-  color: var(--black);
+  color: #1A2B4C;
 }
 
 .network-photo {
@@ -404,7 +404,7 @@ h2 {
   font-weight: 500;
   line-height: 1.35;
   margin: 0;
-  color: var(--dark);
+  color: #1A2B4C;
 }
 
 .network-card p {

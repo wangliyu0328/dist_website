@@ -178,7 +178,7 @@ const pillars = [
   font-size: 42px;
   font-weight: 600;
   line-height: 1.3;
-  color: var(--dark);
+  color: #1A2B4C;
 }
 
 .pillars-grid {
@@ -273,7 +273,7 @@ const pillars = [
   font-size: 26px;
   font-weight: 600;
   line-height: 1.3;
-  color: var(--dark);
+  color: #1A2B4C;
   margin-bottom: 14px;
 }
 
