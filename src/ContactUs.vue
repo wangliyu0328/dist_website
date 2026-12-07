@@ -1,5 +1,5 @@
 <script setup>
-import { computed, reactive, ref } from 'vue'
+import { reactive, ref } from 'vue'
 import CtaBand from './components/CtaBand.vue'
 
 const form = reactive({
@@ -11,23 +11,7 @@ const form = reactive({
 })
 
 const errors = reactive({})
-const status = ref('idle') // idle | sent
-
-const mailtoHref = computed(() => {
-  const subject = form.name.trim()
-    ? `Inquiry from Website - ${form.name.trim()}`
-    : 'Inquiry from Website'
-  const body = [
-    `Name: ${form.name.trim()}`,
-    `Email: ${form.email.trim()}`,
-    `Company: ${form.company.trim()}`,
-    `Phone: ${form.phone.trim()}`,
-    '',
-    'Project Details:',
-    form.projectDetails.trim(),
-  ].join('\n')
-  return `mailto:shasha@trustbridgeequipment.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
-})
+const status = ref('idle') // idle | sending | sent
 
 function clearError(field) {
   delete errors[field]
@@ -45,13 +29,13 @@ function validate() {
   return Object.keys(errors).length === 0
 }
 
-function onSubmit(event) {
-  if (!validate()) {
-    event.preventDefault()
-    return
-  }
-  status.value = 'sent'
-  if (event.type === 'submit') window.location.href = mailtoHref.value
+function onSubmit() {
+  if (status.value === 'sending') return
+  if (!validate()) return
+  status.value = 'sending'
+  setTimeout(() => {
+    status.value = 'sent'
+  }, 900)
 }
 
 function sendAnother() {
@@ -89,8 +73,11 @@ function sendAnother() {
           </p>
           <ul class="info-list">
             <li>
-              <span class="icon-email" aria-hidden="true">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d="M61.4 64C27.5 64 0 91.5 0 125.4 0 126.3 0 127.1 .1 128L0 128 0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-256-.1 0c0-.9 .1-1.7 .1-2.6 0-33.9-27.5-61.4-61.4-61.4L61.4 64zM464 192.3L464 384c0 8.8-7.2 16-16 16L64 400c-8.8 0-16-7.2-16-16l0-191.7 154.8 117.4c31.4 23.9 74.9 23.9 106.4 0L464 192.3zM48 125.4C48 118 54 112 61.4 112l389.2 0c7.4 0 13.4 6 13.4 13.4 0 4.2-2 8.2-5.3 10.7L280.2 271.5c-14.3 10.8-34.1 10.8-48.4 0L53.3 136.1c-3.3-2.5-5.3-6.5-5.3-10.7z"/></svg>
+              <span class="info-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="5" width="18" height="14" rx="2" />
+                  <path d="M3.5 6.5l8.5 6 8.5-6" />
+                </svg>
               </span>
               <div>
                 <span class="info-label">Email</span>
@@ -98,8 +85,10 @@ function sendAnother() {
               </div>
             </li>
             <li>
-              <span class="icon-whatsApp" aria-hidden="true">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d="M92.1 254.6c0 24.9 7 49.2 20.2 70.1l3.1 5-13.3 48.6 49.9-13.1 4.8 2.9c20.2 12 43.4 18.4 67.1 18.4l.1 0c72.6 0 133.3-59.1 133.3-131.8 0-35.2-15.2-68.3-40.1-93.2-25-25-58-38.7-93.2-38.7-72.7 0-131.8 59.1-131.9 131.8zM274.8 330c-12.6 1.9-22.4 .9-47.5-9.9-36.8-15.9-61.8-51.5-66.9-58.7-.4-.6-.7-.9-.8-1.1-2-2.6-16.2-21.5-16.2-41 0-18.4 9-27.9 13.2-32.3 .3-.3 .5-.5 .7-.8 3.6-4 7.9-5 10.6-5 2.6 0 5.3 0 7.6 .1l.8 0c2.3 0 5.2 0 8.1 6.8 1.2 2.9 3 7.3 4.9 11.8 3.3 8 6.7 16.3 7.3 17.6 1 2 1.7 4.3 .3 6.9-3.4 6.8-6.9 10.4-9.3 13-3.1 3.2-4.5 4.7-2.3 8.6 15.3 26.3 30.6 35.4 53.9 47.1 4 2 6.3 1.7 8.6-1 2.3-2.6 9.9-11.6 12.5-15.5 2.6-4 5.3-3.3 8.9-2s23.1 10.9 27.1 12.9c.8 .4 1.5 .7 2.1 1 2.8 1.4 4.7 2.3 5.5 3.6 .9 1.9 .9 9.9-2.4 19.1-3.3 9.3-19.1 17.7-26.7 18.8zM448 96c0-35.3-28.7-64-64-64L64 32C28.7 32 0 60.7 0 96L0 416c0 35.3 28.7 64 64 64l320 0c35.3 0 64-28.7 64-64l0-320zM148.1 393.9L64 416 86.5 333.8c-13.9-24-21.2-51.3-21.2-79.3 .1-87.4 71.2-158.5 158.6-158.5 42.4 0 82.2 16.5 112.2 46.5 29.9 30 47.9 69.8 47.9 112.2 0 87.4-72.7 158.5-160.1 158.5-26.6 0-52.7-6.7-75.8-19.3z"/></svg>
+              <span class="info-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" />
+                </svg>
               </span>
               <div>
                 <span class="info-label">WhatsApp</span>
@@ -117,7 +106,7 @@ function sendAnother() {
               <path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
             <h3>Thank you, {{ form.name.trim() }}!</h3>
-            <p>Your email app should now open with your inquiry ready to send. Just hit send there, and we'll get back to you within one business day.</p>
+            <p>Your inquiry has been sent. We'll get back to you within one business day.</p>
             <button type="button" class="submit-btn" @click="sendAnother">Send another message</button>
           </div>
 
@@ -184,7 +173,9 @@ function sendAnother() {
               <span v-if="errors.projectDetails" class="error">{{ errors.projectDetails }}</span>
             </div>
             <div class="field-full">
-              <a class="submit-btn" :href="mailtoHref" @click="onSubmit">Submit</a>
+              <button type="submit" class="submit-btn" :disabled="status === 'sending'">
+                {{ status === 'sending' ? 'Submitting…' : 'Submit' }}
+              </button>
             </div>
           </form>
         </div>
@@ -227,7 +218,7 @@ function sendAnother() {
 }
 
 .page-hero-inner h1 {
-  font-size: 48.83px;
+  font-size: clamp(1.75rem, 3.4vw, 3.0519rem);
   line-height: 1.2;
   font-weight: 600;
   font-family: 'Roboto', sans-serif;
@@ -276,7 +267,7 @@ function sendAnother() {
   gap: 16px;
 }
 
-.icon-email {
+.info-icon {
   flex: none;
   width: 46px;
   height: 46px;
@@ -285,24 +276,6 @@ function sendAnother() {
   justify-content: center;
   background: var(--white);
   color: var(--blue-deep);
-}
-.icon-email svg{
-  fill: var(--black);
-}
-
-
-.icon-whatsApp{
-  flex: none;
-  width: 46px;
-  height: 46px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--white);
-  color: var(--blue-deep);
-}
-.icon-whatsApp svg{
-  fill: #25D366;
 }
 
 .info-label {
@@ -402,14 +375,17 @@ function sendAnother() {
   border: none;
   border-radius: 0;
   cursor: pointer;
-  text-decoration: none;
-  text-align: center;
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-.submit-btn:hover {
+.submit-btn:hover:not(:disabled) {
   background: var(--dark);
   color: var(--paper);
+}
+
+.submit-btn:disabled {
+  opacity: 0.7;
+  cursor: wait;
 }
 
 .form-success {

@@ -165,7 +165,7 @@ const services = [
 }
 
 h1 {
-  font-size: 48.83px;
+  font-size: clamp(1.5rem, 3.4vw, 3.0519rem);
   line-height: 1.2;
   font-weight: 400;
   color: var(--blue);
@@ -432,7 +432,6 @@ h1 {
   .inner {
     max-width: 1024px;
   }
-  h1,
   .welcome-text h2,
   .services-intro h2 {
     font-size: 39.06px;
@@ -463,21 +462,20 @@ h1 {
 }
 
 @media (max-width: 767px) {
-  h1,
   .welcome-text h2,
   .services-intro h2 {
-    font-size: 33.18px;
+    font-size: 24px;
   }
   .plevnik-box h3 {
-    font-size: 27.65px;
+    font-size: 22px;
   }
   .card h3 {
-    font-size: 24px;
+    font-size: 22px;
   }
   .t-dark p,
   .services-intro .desc,
   .plevnik-box p {
-    font-size: 22px;
+    font-size: 17px;
   }
   .welcome-text,
   .services-intro,

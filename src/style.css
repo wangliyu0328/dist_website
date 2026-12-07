@@ -24,6 +24,8 @@
 
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
@@ -41,8 +43,107 @@ p {
   padding: 5px;
 }
 
-img {
+@media (max-width: 768px) {
+  :root {
+    --fs-h1: clamp(1.75rem, 3.4vw, 3.0519rem);
+    --fs-h2: clamp(1.5rem, 1.1rem + 2.5vw, 1.875rem);
+    --fs-h3: clamp(1.25rem, 1rem + 1.2vw, 1.5rem);
+    --fs-body: 1.0625rem;
+    --fs-btn: 1rem;
+  }
+
+  #app {
+    font-size: var(--fs-body);
+    line-height: 1.7;
+  }
+
+  /* 标题统一使用有界 clamp，避免纯 vw 无限缩放；h1 不换行 */
+  #app h1 {
+    font-size: var(--fs-h1);
+    white-space: nowrap;
+  }
+
+  #app h2 {
+    font-size: var(--fs-h2);
+  }
+
+  /* 首页 hero 标题语义上是页面主标题 */
+  #app .hero-content h2 {
+    font-size: var(--fs-h1);
+  }
+
+  /* 页面横幅（page hero）标题与全局 h1 保持统一 */
+  #app .page-hero-inner h1 {
+    font-size: var(--fs-h1);
+  }
+
+  #app .contact-form-col h2 {
+    font-size: clamp(1.25rem, 1rem + 0.9vw, 1.4375rem);
+  }
+
+  #app h3 {
+    font-size: var(--fs-h3);
+  }
+
+  #app h4 {
+    font-size: 1rem;
+  }
+
+  #app p,
+  #app li,
+  #app blockquote {
+    font-size: var(--fs-body);
+    line-height: 1.7;
+  }
+
+  #app .btn,
+  #app .submit-btn {
+    font-size: var(--fs-btn);
+  }
+
+  #app input,
+  #app textarea,
+  #app select {
+    font-size: var(--fs-btn);
+  }
+
+  #app .main-nav a,
+  #app .mobile-nav a {
+    font-size: 1.125rem;
+  }
+
+  #app .info-label {
+    font-size: 0.875rem;
+  }
+
+  #app .info-value,
+  #app .phone span,
+  #app .footer-linkedin span {
+    font-size: var(--fs-body);
+  }
+
+  #app .credit {
+    font-size: var(--fs-btn);
+  }
+
+  #app .network-card p {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+
+  #app .modal-title p {
+    font-size: 0.9375rem;
+  }
+}
+
+img,
+video,
+table {
   max-width: 100%;
+  height: auto;
+}
+
+img {
   display: block;
 }
 

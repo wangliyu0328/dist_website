@@ -160,14 +160,14 @@ const cases = [
 
 h2 {
   font-family: 'Roboto', sans-serif;
-  font-size: 39px;
+  font-size: clamp(1.5rem, 3.1vw, 2.4375rem);
   font-weight: bold;
   margin-bottom: 16px;
   color: #1A2B4C;
 }
 
 .hero-inner h1 {
-  font-size: 48.83px;
+  font-size: clamp(1.75rem, 3.4vw, 3.0519rem);
   line-height: 1.2;
   font-weight: 600;
   font-family: 'Roboto';

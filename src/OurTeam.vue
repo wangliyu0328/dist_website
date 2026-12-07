@@ -425,7 +425,7 @@ onBeforeUnmount(() => {
 }
 
 .hero-inner h1 {
-  font-size: 48.83px;
+  font-size: clamp(2rem, 3.8vw, 3.0519rem);
   line-height: 1.2;
   font-weight: 600;
   font-family: 'Roboto';
@@ -506,7 +506,7 @@ onBeforeUnmount(() => {
 }
 
 .container {
-  width: 1200px;
+  width: 1100px;
   max-width: 100%;
   margin: 0 auto;
   padding-left: 30px;
@@ -787,6 +787,14 @@ onBeforeUnmount(() => {
   margin-bottom: 0;
 }
 
+@media (max-width: 768px) {
+  /* 弹窗 Teleport 到 body，不继承 #app 的移动端字号刻度，需在此同步 */
+  .modal-body p {
+    font-size: 1.0625rem;
+    line-height: 1.7;
+  }
+}
+
 .detail-list {
   display: flex;
   flex-direction: column;
@@ -893,9 +901,6 @@ blockquote {
 }
 
 @media (max-width: 1024px) {
-  .hero-inner h1 {
-    font-size: 39.06px;
-  }
   .intro-text h2 {
     font-size: 31.25px;
     font-family: 'Roboto';
@@ -921,9 +926,6 @@ blockquote {
 @media (max-width: 640px) {
   .hero {
     min-height: 280px;
-  }
-  .hero-inner h1 {
-    font-size: 33.18px;
   }
   .hero-inner p {
     font-size: 22px;
@@ -975,6 +977,20 @@ blockquote {
   .member-card:hover,
   .member-card:focus-visible {
     transform: none;
+  }
+}
+
+@media (max-width: 768px) {
+  /* 必须放在基础规则之后，同权重才能覆盖桌面字号 */
+  .detail-list li {
+    font-size: 1.0625rem;
+    line-height: 1.7;
+  }
+
+  blockquote {
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    padding: 14px 18px;
   }
 }
 </style>

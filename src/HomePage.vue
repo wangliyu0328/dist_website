@@ -259,19 +259,45 @@ const commitments = [
 }
 
 @media (max-width: 1024px) {
+  /* 窄屏：白底排版，视频改为下方圆角卡片，避免遮罩切断文字 */
+  .hero {
+    display: flex;
+    flex-direction: column;
+    background: var(--white);
+  }
+  .hero-overlay {
+    display: none;
+  }
+  .hero .container {
+    order: 1;
+  }
+  .hero-video {
+    order: 2;
+    position: static;
+    width: auto;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    margin: 0 30px 60px;
+    border-radius: 15px;
+    object-fit: cover;
+  }
   .hero-content {
-    width: 60%;
+    width: 100%;
+    min-height: 0;
+    padding: 60px 0 40px;
   }
 }
 
 @media (max-width: 767px) {
-  .hero-content {
-    width: 100%;
-    min-height: 500px;
-    padding: 60px 0;
+  .hero-content h2 {
+    font-size: clamp(1.875rem, 5.5vw, 2.4375rem);
   }
   .hero-content p {
-    font-size: 22px;
+    font-size: clamp(1.0625rem, 3.2vw, 1.375rem);
+  }
+  .hero-video {
+    margin: 0 20px 40px;
+    border-radius: 12px;
   }
 }
 
@@ -451,10 +477,10 @@ const commitments = [
     padding: 50px 0;
   }
   .tagline {
-    font-size: 28px;
+    font-size: 22px;
   }
   .body {
-    font-size: 22px;
+    font-size: 17px;
   }
 }
 
@@ -524,15 +550,15 @@ const commitments = [
 .reasons li {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
-  font-size: 22px;
+  gap: 0.75em;
+  font-size: clamp(1.0625rem, 0.94rem + 0.5vw, 1.375rem);
   line-height: 1.8;
   color: var(--white);
 }
 
 .reasons .check {
   flex: none;
-  width: 24px;
+  width: 1.1em;
   /* 高度等于一行行高，SVG 默认居中缩放，使图标与首行文字垂直居中 */
   height: 1.8em;
   fill: var(--blue);

@@ -103,7 +103,7 @@
     padding: 56px 0;
   }
   .cta-copy h2 {
-    font-size: 26px;
+    font-size: 22px;
   }
   .cta-btn {
     width: 100%;

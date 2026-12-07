@@ -131,7 +131,7 @@ const pillars = [
 }
 
 .page-hero-inner h1 {
-  font-size: 48.83px;
+  font-size: clamp(1.75rem, 3.4vw, 3.0519rem);
   line-height: 1.2;
   font-weight: 600;
   font-family: 'Roboto', sans-serif;
@@ -402,14 +402,11 @@ const pillars = [
     padding-top: 50px;
     padding-bottom: 50px;
   }
-  .page-hero-inner h1 {
-    font-size: 34px;
-  }
   .pillars-head {
     margin-bottom: 40px;
   }
   .pillars-title {
-    font-size: 27px;
+    font-size: 24px;
   }
   .pillars-eyebrow {
     font-size: 12px;
@@ -431,16 +428,16 @@ const pillars = [
     font-size: 42px;
   }
   .pillar h2 {
-    font-size: 23px;
+    font-size: 22px;
   }
   .risk-cta {
     padding: 56px 0;
   }
   .risk-copy h2 {
-    font-size: 26px;
+    font-size: 22px;
   }
   .risk-copy p {
-    font-size: 19px;
+    font-size: 17px;
   }
   .risk-btn {
     width: 100%;

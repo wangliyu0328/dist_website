@@ -108,7 +108,7 @@ const reasons=[
 }
 
 .page-hero-inner h1 {
-  font-size: 48.83px;
+  font-size: clamp(1.75rem, 3.4vw, 3.0519rem);
   line-height: 1.2;
   font-weight: 600;
   font-family: 'Roboto';
@@ -155,7 +155,7 @@ const reasons=[
 
 h2 {
   font-family: 'Roboto', sans-serif;
-  font-size: 39px;
+  font-size: clamp(1.5rem, 3.1vw, 2.4375rem);
   font-weight: bold;
   margin-bottom: 16px;
   color: #1A2B4C;
@@ -182,11 +182,11 @@ h2 {
 }
 
 .media-112 {
-  background-image: url('/assets/112.jpg');
+  background-image: url('/assets/filler 4.jpg');
 }
 
 .media-11907 {
-  background-image: url('/assets/11907.jpg');
+  background-image: url('/assets/filler 5.jpg');
 }
 
 .reasons {
@@ -198,8 +198,8 @@ h2 {
 .reasons li {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
-  font-size: 22px;
+  gap: 0.75em;
+  font-size: clamp(1.0625rem, 0.94rem + 0.5vw, 1.375rem);
   line-height: 1.8;
   font-weight: 600;
   color: var(--dark);
@@ -207,12 +207,12 @@ h2 {
 
 .reasons li strong {
   font-weight: 800;
-  font-size: 24px;
+  font-size: clamp(1.0625rem, 0.92rem + 0.66vw, 1.5rem);
 }
 
 .check {
   flex: none;
-  width: 24px;
+  width: 1.1em;
   /* 高度等于一行行高，SVG 默认居中缩放，使图标与首行文字垂直居中 */
   height: 1.8em;
   fill: var(--blue);

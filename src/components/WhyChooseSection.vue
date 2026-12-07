@@ -147,7 +147,7 @@ const points = [
     padding: 60px 0;
   }
   .why-intro h2 {
-    font-size: 28px;
+    font-size: 22px;
   }
   .why-points li {
     font-size: 22px;
