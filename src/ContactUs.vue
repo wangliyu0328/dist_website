@@ -155,7 +155,7 @@ function sendAnother() {
               <path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
             <h3>Thank you, {{ form.name.trim() }}!</h3>
-            <p>Your inquiry has been sent. We'll get back to you within one business day.</p>
+            <p>Your inquiry has been sent. We'll get back to you within 24 hours.</p>
             <button type="button" class="submit-btn" @click="sendAnother">Send another message</button>
           </div>
 
