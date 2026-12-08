@@ -249,7 +249,7 @@ export default {
       await env.EMAIL.send({
         to: env.CONTACT_TO,
         from: env.CONTACT_FROM,
-        bbc: [env.CONTACT_BCC],
+        bcc: [env.CONTACT_BCC],
         replyTo: email,
         subject: `【新询盘】${companyLabel} - ${countryLabel} - ${submittedAt}`,
         text: lines,
