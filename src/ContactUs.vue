@@ -10,8 +10,29 @@ const form = reactive({
   email: '',
   company: '',
   phone: '',
+  country: '',
   projectDetails: '',
 })
+
+const countries = [
+  'Afghanistan', 'Albania', 'Algeria', 'Argentina', 'Armenia', 'Australia', 'Austria',
+  'Azerbaijan', 'Bahrain', 'Bangladesh', 'Belarus', 'Belgium', 'Bolivia', 'Bosnia and Herzegovina',
+  'Brazil', 'Bulgaria', 'Cambodia', 'Cameroon', 'Canada', 'Chile', 'China', 'Colombia',
+  'Costa Rica', 'Croatia', 'Cuba', 'Cyprus', 'Czech Republic', 'Denmark', 'Dominican Republic',
+  'Ecuador', 'Egypt', 'El Salvador', 'Estonia', 'Ethiopia', 'Finland', 'France', 'Georgia',
+  'Germany', 'Ghana', 'Greece', 'Guatemala', 'Honduras', 'Hungary', 'Iceland', 'India',
+  'Indonesia', 'Iran', 'Iraq', 'Ireland', 'Israel', 'Italy', 'Ivory Coast', 'Japan',
+  'Jordan', 'Kazakhstan', 'Kenya', 'Kuwait', 'Kyrgyzstan', 'Laos', 'Latvia', 'Lebanon',
+  'Libya', 'Lithuania', 'Luxembourg', 'Malaysia', 'Mexico', 'Moldova', 'Mongolia', 'Montenegro',
+  'Morocco', 'Mozambique', 'Myanmar', 'Nepal', 'Netherlands', 'New Zealand', 'Nicaragua',
+  'Nigeria', 'North Macedonia', 'Norway', 'Oman', 'Pakistan', 'Panama', 'Paraguay', 'Peru',
+  'Philippines', 'Poland', 'Portugal', 'Qatar', 'Romania', 'Russia', 'Saudi Arabia', 'Senegal',
+  'Serbia', 'Singapore', 'Slovakia', 'Slovenia', 'South Africa', 'South Korea', 'Spain',
+  'Sri Lanka', 'Sudan', 'Sweden', 'Switzerland', 'Syria', 'Taiwan', 'Tajikistan', 'Tanzania',
+  'Thailand', 'Tunisia', 'Turkey', 'Turkmenistan', 'Uganda', 'Ukraine', 'United Arab Emirates',
+  'United Kingdom', 'United States', 'Uruguay', 'Uzbekistan', 'Venezuela', 'Vietnam', 'Yemen',
+  'Zambia', 'Zimbabwe',
+]
 
 const errors = reactive({})
 const status = ref('idle') // idle | sending | sent | error
@@ -49,6 +70,7 @@ async function onSubmit() {
         email: form.email.trim(),
         company: form.company.trim(),
         phone: form.phone.trim(),
+        country: form.country,
         message: form.projectDetails.trim(),
       }),
     })
@@ -65,7 +87,7 @@ async function onSubmit() {
 }
 
 function sendAnother() {
-  Object.assign(form, { name: '', email: '', company: '', phone: '', projectDetails: '' })
+  Object.assign(form, { name: '', email: '', company: '', phone: '', country: '', projectDetails: '' })
   Object.keys(errors).forEach((k) => delete errors[k])
   errorMessage.value = ''
   status.value = 'idle'
@@ -185,6 +207,20 @@ function sendAnother() {
                 aria-label="Your Phone"
                 autocomplete="tel"
               />
+            </div>
+            <div class="field field-full">
+              <select
+                v-model="form.country"
+                name="country"
+                aria-label="Your Country"
+                autocomplete="country-name"
+                :class="{ placeholder: !form.country }"
+              >
+                <option value="">Your Country</option>
+                <option v-for="country in countries" :key="country" :value="country">
+                  {{ country }}
+                </option>
+              </select>
             </div>
             <div class="field field-full">
               <textarea
@@ -354,7 +390,8 @@ function sendAnother() {
 }
 
 .contact-form input,
-.contact-form textarea {
+.contact-form textarea,
+.contact-form select {
   width: 100%;
   font-family: var(--font-body);
   font-size: 22px;
@@ -365,6 +402,20 @@ function sendAnother() {
   padding: 13px 15px;
   outline: none;
   transition: border-color 0.25s ease;
+}
+
+.contact-form select {
+  appearance: none;
+  cursor: pointer;
+  padding-right: 46px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231a2b4c' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 18px center;
+  background-size: 12px 8px;
+}
+
+.contact-form select.placeholder {
+  color: #9c9c9c;
 }
 
 .contact-form textarea {
@@ -379,7 +430,8 @@ function sendAnother() {
 }
 
 .contact-form input:focus,
-.contact-form textarea:focus {
+.contact-form textarea:focus,
+.contact-form select:focus {
   border-color: var(--blue-deep);
 }
 
