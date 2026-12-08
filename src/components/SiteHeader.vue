@@ -17,7 +17,7 @@ const links = [
   <header class="site-header">
     <div class="container header-inner">
       <RouterLink to="/" class="logo" aria-label="Trustbridge Equipment home">
-        <img src="/assets/01_logo.png" alt="Trustbridge Equipment" width="140" height="140" />
+        <img src="/assets/01_logo.png" alt="Trustbridge Equipment" width="290" height="140" />
       </RouterLink>
       <div class="header-right">
         <nav class="main-nav" aria-label="Main navigation">
