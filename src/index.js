@@ -1,13 +1,35 @@
-// 收件地址必须与 wrangler.jsonc 中 send_email.destination_address 一致
-const CONTACT_TO = "wangliyu202303@gmail.com";
-const CONTACT_FROM = "contact@trustbridgeequipment.com";
+const ALLOWED_ORIGINS = new Set([
+  "https://www.trustbridgeequipment.com",
+  "https://trustbridgeequipment.com",
+]);
 
-function json(body, status = 200) {
-  return Response.json(body, { status });
+// 本地开发时 Vite 可能是 IPv6 的 [::1]
+const LOCAL_ORIGIN = /^http:\/\/(?:localhost|127\.0\.0\.1|\[::1\]):\d+$/;
+
+function corsHeaders(request) {
+  const headers = {
+    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type",
+    "Access-Control-Max-Age": "86400",
+  };
+  const origin = request.headers.get("Origin");
+  if (origin) {
+    headers["Access-Control-Allow-Origin"] = origin;
+    headers.Vary = "Origin";
+  }
+  return headers;
+}
+
+function jsonResponse(body, status, headers) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { ...headers, "Content-Type": "application/json" },
+  });
 }
 
 function clean(value, maxLength) {
-  return typeof value === "string" ? value.trim().slice(0, maxLength) : "";
+  if (typeof value !== "string") return "";
+  return value.trim().slice(0, maxLength);
 }
 
 function escapeHtml(value) {
@@ -19,17 +41,22 @@ function escapeHtml(value) {
 
 export default {
   async fetch(request, env) {
-    const url = new URL(request.url);
+    const origin = request.headers.get("Origin") || "";
+    const originAllowed =
+      !origin || ALLOWED_ORIGINS.has(origin) || LOCAL_ORIGIN.test(origin);
+    const cors = corsHeaders(request);
 
-    // 非接口请求交回静态资源（含 SPA 回退）
-    if (url.pathname !== "/api/submit") {
-      return env.ASSETS.fetch(request);
+    if (!originAllowed) {
+      return jsonResponse({ ok: false, error: "Origin not allowed" }, 403, {});
     }
 
+    if (request.method === "OPTIONS") {
+      return new Response(null, { status: 204, headers: cors });
+    }
     if (request.method !== "POST") {
       return new Response("Method not allowed", {
         status: 405,
-        headers: { Allow: "POST" },
+        headers: { ...cors, Allow: "POST, OPTIONS" },
       });
     }
 
@@ -37,10 +64,10 @@ export default {
     try {
       data = await request.json();
     } catch {
-      return json({ ok: false, error: "Invalid JSON body" }, 400);
+      return jsonResponse({ ok: false, error: "Invalid JSON body" }, 400, cors);
     }
     if (!data || typeof data !== "object" || Array.isArray(data)) {
-      return json({ ok: false, error: "Invalid payload" }, 400);
+      return jsonResponse({ ok: false, error: "Invalid payload" }, 400, cors);
     }
 
     const name = clean(data.name, 100);
@@ -49,13 +76,13 @@ export default {
     const phone = clean(data.phone, 50);
     const message = clean(data.message ?? data.projectDetails, 5000);
 
-    if (!name) return json({ ok: false, error: "Name is required" }, 400);
+    if (!name) return jsonResponse({ ok: false, error: "Name is required" }, 400, cors);
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      return json({ ok: false, error: "A valid email is required" }, 400);
+      return jsonResponse({ ok: false, error: "A valid email is required" }, 400, cors);
     }
-    if (!message) return json({ ok: false, error: "Message is required" }, 400);
+    if (!message) return jsonResponse({ ok: false, error: "Message is required" }, 400, cors);
 
-    const text = [
+    const lines = [
       `Name: ${name}`,
       `Email: ${email}`,
       ...(company ? [`Company: ${company}`] : []),
@@ -68,18 +95,18 @@ export default {
 
     try {
       await env.EMAIL.send({
-        to: CONTACT_TO,
-        from: CONTACT_FROM,
+        to: env.CONTACT_TO,
+        from: env.CONTACT_FROM,
         replyTo: email,
-        subject: `New contact form enquiry: ${name}`,
-        text,
-        html: `<pre style="white-space:pre-wrap;font-family:inherit">${escapeHtml(text)}</pre>`,
+        subject: `New enquiry from ${name}`,
+        text: lines,
+        html: `<pre style="font-family:inherit;white-space:pre-wrap">${escapeHtml(lines)}</pre>`,
       });
     } catch (error) {
       console.error("send_email failed:", error);
-      return json({ ok: false, error: "Email delivery failed" }, 502);
+      return jsonResponse({ ok: false, error: "Email delivery failed" }, 502, cors);
     }
 
-    return json({ ok: true });
+    return jsonResponse({ ok: true }, 200, cors);
   },
 };

@@ -2,6 +2,10 @@
   "name": "trustbridgeequipment",
   "compatibility_date": "2026-11-29",
   "main": "./src/index.js",              // 新增：Worker 入口
+  "vars": {                              // 新增：Worker 代码通过 env 读取
+    "CONTACT_TO": "wangliyu202303@gmail.com",   // 必须与下方 send_email.destination_address 一致
+    "CONTACT_FROM": "contact@trustbridgeequipment.com"
+  },
   "assets": {
     "directory": "./dist",
     "not_found_handling": "single-page-application",
