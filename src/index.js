@@ -3,9 +3,6 @@ const ALLOWED_ORIGINS = new Set([
   "https://trustbridgeequipment.com",
 ]);
 
-// 本地开发时 Vite 可能是 IPv6 的 [::1]
-const LOCAL_ORIGIN = /^http:\/\/(?:localhost|127\.0\.0\.1|\[::1\]):\d+$/;
-
 function corsHeaders(request) {
   const headers = {
     "Access-Control-Allow-Methods": "POST, OPTIONS",
@@ -187,7 +184,7 @@ export default {
   async fetch(request, env) {
     const origin = request.headers.get("Origin") || "";
     const originAllowed =
-      !origin || ALLOWED_ORIGINS.has(origin) || LOCAL_ORIGIN.test(origin);
+      !origin || ALLOWED_ORIGINS.has(origin);
     const cors = corsHeaders(request);
 
     if (!originAllowed) {
@@ -252,6 +249,7 @@ export default {
       await env.EMAIL.send({
         to: env.CONTACT_TO,
         from: env.CONTACT_FROM,
+        bbc: env.CONTACT_BCC,
         replyTo: email,
         subject: `【新询盘】${companyLabel} - ${countryLabel} - ${submittedAt}`,
         text: lines,
