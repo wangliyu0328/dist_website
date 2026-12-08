@@ -1,12 +1,19 @@
 {
-    // Worker 名称，小写字母/数字/连字符，部署后就是这个名字
-    "name": "trustbridgeequipment",
-    "compatibility_date": "2026-11-29",
-    "assets": {
-      // 相对于这个配置文件的位置，Vite/Vue CLI 默认输出 dist
-      "directory": "./dist",
-      // 只有 vue-router history 模式才需要；hash 模式（/#/）可删掉这行
-      "not_found_handling": "single-page-application"
+  "name": "trustbridgeequipment",
+  "compatibility_date": "2026-11-29",
+  "main": "./src/index.js",              // 新增：Worker 入口
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application",
+    "binding": "ASSETS",                 // 新增：让 Worker 能取静态资源
+    "run_worker_first": ["/api/*"]       // 新增：/api/* 先交给 Worker
+  },
+  "send_email": [                        // 新增：邮件绑定
+    {
+      "name": "EMAIL",
+      "destination_address": "wangliyu202303@gmail.com"   // 你已验证的收件邮箱
     }
-  }
+  ]
+}
+
   

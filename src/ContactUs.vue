@@ -2,6 +2,9 @@
 import { reactive, ref } from 'vue'
 import CtaBand from './components/CtaBand.vue'
 
+// 站点与接口同域，走 Worker 的 /api/submit
+const CONTACT_ENDPOINT = '/api/submit'
+
 const form = reactive({
   name: '',
   email: '',
@@ -11,7 +14,8 @@ const form = reactive({
 })
 
 const errors = reactive({})
-const status = ref('idle') // idle | sending | sent
+const status = ref('idle') // idle | sending | sent | error
+const errorMessage = ref('')
 
 function clearError(field) {
   delete errors[field]
@@ -29,18 +33,41 @@ function validate() {
   return Object.keys(errors).length === 0
 }
 
-function onSubmit() {
+async function onSubmit() {
   if (status.value === 'sending') return
   if (!validate()) return
+
   status.value = 'sending'
-  setTimeout(() => {
+  errorMessage.value = ''
+
+  try {
+    const res = await fetch(CONTACT_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: form.name.trim(),
+        email: form.email.trim(),
+        company: form.company.trim(),
+        phone: form.phone.trim(),
+        message: form.projectDetails.trim(),
+      }),
+    })
+    const payload = await res.json().catch(() => null)
+    if (!res.ok || !payload?.ok) {
+      throw new Error(payload?.error || `Request failed with status ${res.status}`)
+    }
     status.value = 'sent'
-  }, 900)
+  } catch (error) {
+    console.error('Contact form submission failed:', error)
+    status.value = 'error'
+    errorMessage.value = 'Sorry, we could not send your message. Please try again.'
+  }
 }
 
 function sendAnother() {
   Object.assign(form, { name: '', email: '', company: '', phone: '', projectDetails: '' })
   Object.keys(errors).forEach((k) => delete errors[k])
+  errorMessage.value = ''
   status.value = 'idle'
 }
 </script>
@@ -176,6 +203,10 @@ function sendAnother() {
               <button type="submit" class="submit-btn" :disabled="status === 'sending'">
                 {{ status === 'sending' ? 'Submitting…' : 'Submit' }}
               </button>
+              <p v-if="status === 'error'" class="form-error" role="alert">
+                {{ errorMessage }} You can also email us at
+                <a href="mailto:shasha@trustbridgeequipment.com">shasha@trustbridgeequipment.com</a>.
+              </p>
             </div>
           </form>
         </div>
@@ -386,6 +417,18 @@ function sendAnother() {
 .submit-btn:disabled {
   opacity: 0.7;
   cursor: wait;
+}
+
+.form-error {
+  margin-top: 12px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #c0392b;
+}
+
+.form-error a {
+  color: inherit;
+  text-decoration: underline;
 }
 
 .form-success {
