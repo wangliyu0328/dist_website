@@ -21,7 +21,7 @@ const cases = [
     region: 'UK',
     sector: 'Turnkey Delivery',
     title: 'Turnkey Liquid Processing & Packaging Line',
-    image: '/assets/kuka.png',
+    image: '/assets/filler2.jpg',
     alt: 'Operator supervising a conveyor and filling line inside a liquid processing plant',
     points: [
       { label: 'Scope', text: 'Set up the entire engineering function for a greenfield manufacturing facility (capacity: 2.8M litres/day) and developed the European maintenance strategy.' },
@@ -67,7 +67,7 @@ const cases = [
         muted
         loop
         playsinline
-        poster="/assets/hero-poster.png"
+        poster="/assets/whatwedo.png"
         src="/assets/equipment_video.mp4"
         aria-hidden="true"
       ></video>

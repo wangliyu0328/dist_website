@@ -212,7 +212,7 @@ onBeforeUnmount(() => {
         muted
         loop
         playsinline
-        poster="/assets/hero-poster.png"
+        poster="/assets/whatwedo.png"
         src="/assets/equipment_video.mp4"
         aria-hidden="true"
       ></video>
