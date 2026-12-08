@@ -513,6 +513,13 @@ onBeforeUnmount(() => {
   padding-right: 30px;
 }
 
+/* 桌面端整体缩约 10%：1100px → 990px，字号/间距/图片等比缩小 */
+@media (min-width: 1101px) {
+  .container {
+    zoom: 0.9;
+  }
+}
+
 .team-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
