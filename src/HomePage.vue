@@ -387,14 +387,23 @@ const commitments = [
 }
 
 @media (max-width: 1400px) {
-  .services-layout {
-    flex-direction: column;
-  }
   .service-card {
     padding: 30px;
   }
+}
+
+/* 与全站其他区块一致，1024px 以下才堆叠；更宽的视口保持左卡片右竖图 */
+@media (max-width: 1024px) {
+  .services-layout {
+    flex-direction: column;
+  }
+  /* 竖图放进全宽横幅会被裁成细长条，改用固定宽高比并按主角区域裁切 */
   .services-photo {
-    min-height: 300px;
+    flex: none;
+    width: 100%;
+    min-height: 240px;
+    aspect-ratio: 16 / 9;
+    background-position: 50% 30%;
   }
 }
 
