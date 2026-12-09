@@ -4,8 +4,7 @@
   "main": "./src/index.js",              // 新增：Worker 入口
   "vars": {                              // 新增：Worker 代码通过 env 读取
     "CONTACT_TO": "pu.shasha1990@gmail.com",   // 必须与下方 send_email.destination_address 一致
-    "CONTACT_FROM": "contact@trustbridgeequipment.com",
-    "CONTACT_BCC": "wangliyu202303@gmail.com"
+    "CONTACT_FROM": "contact@trustbridgeequipment.com"
   },
   "assets": {
     "directory": "./dist",
@@ -19,7 +18,7 @@
       "allowed_destination_addresses": [
 		  "wangliyu202303@gmail.com",
 		  "pu.shasha1990@gmail.com"
-		  ]   
+		]   // 你已验证的收件邮箱
     }
   ]
 }

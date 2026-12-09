@@ -163,19 +163,17 @@ const links = [
   font-size: 22px;
   font-weight: 700;
   color: var(--dark);
-  text-decoration: underline;
-  text-decoration-color: var(--blue);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 5px;
-  border-top: 1px solid var(--line);
+  border-bottom: 3px solid transparent;
 }
 
 .mobile-nav a:hover {
   color: var(--blue);
+  border-bottom-color: #224273;
 }
 
 .mobile-nav a.router-link-exact-active {
   color: var(--blue);
+  border-bottom-color: #224273;
 }
 
 .dropdown-enter-active,
