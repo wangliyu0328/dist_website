@@ -304,7 +304,7 @@ const commitments = [
 /* ===== Services ===== */
 .services {
   position: relative;
-  background: var(--ink);
+  background: var(--black);
   padding: 100px 0;
 }
 
@@ -496,7 +496,7 @@ const commitments = [
 /* ===== Trust ===== */
 .trust {
   position: relative;
-  background: var(--ink);
+  background: var(--black);
   padding: 100px 0;
 }
 
