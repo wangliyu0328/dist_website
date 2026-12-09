@@ -304,18 +304,8 @@ const commitments = [
 /* ===== Services ===== */
 .services {
   position: relative;
-  background: var(--black);
+  background: #292828;
   padding: 100px 0;
-}
-
-.services::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: url('/assets/up-image-section-05.jpg') center / cover no-repeat;
-  opacity: 0.18;
-  mix-blend-mode: color-dodge;
-  pointer-events: none;
 }
 
 .services-layout {
@@ -496,18 +486,8 @@ const commitments = [
 /* ===== Trust ===== */
 .trust {
   position: relative;
-  background: var(--black);
+  background: #292828;
   padding: 100px 0;
-}
-
-.trust::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: url('/assets/up-image-section-05.jpg') center / cover no-repeat;
-  opacity: 0.18;
-  mix-blend-mode: color-dodge;
-  pointer-events: none;
 }
 
 .trust-layout {
