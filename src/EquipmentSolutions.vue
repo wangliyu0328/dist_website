@@ -2,12 +2,12 @@
 import CtaBand from './components/CtaBand.vue'
 
 const networkCards = [
-  { icon: 'code', title: 'Dairy Processing', sub: 'Mix plants, UHT sterilizers' },
-  { icon: 'layers', title: 'Filling & Packaging', sub: 'Glass bottle, PET' },
-  { icon: 'consulting', title: 'Automation & Robotics', sub: 'KUKA robotic palletizing' },
-  { icon: 'team', title: 'Water Treatment & CIP', sub: 'RO systems, CIP stations' },
-  { icon: 'app', title: 'Utilities & Facility', sub: 'Steam boilers, Compressed air' },
-  { icon: 'support', title: 'Turnkey Delivery', sub: 'FAT, Site commissioning' },
+  { icon: 'code', title: 'Dairy & Beverage​Processing', sub: 'batch mixing, dissolving, dosing, blending & CIP' },
+  { icon: 'layers', title: 'Heat Treatment& CIP', sub: 'UHT, pasteurization, CIP stations, RO systems' },
+  { icon: 'consulting', title: 'Filling & Packaging', sub: 'Aseptic & fresh: Tetra Pak, Gable Top, cans, PET/PE & glass' },
+  { icon: 'team', title: 'End-of-Line Auto', sub: 'KUKA palletizing, material handling & conveying' },
+  { icon: 'app', title: 'Sanitary Parts', sub: 'Valves, pumps, SS piping & fittings' },
+  { icon: 'support', title: 'Turnkey & Utilities', sub: 'FAT, commissioning, retrofit & NDA support' },
 ]
 </script>
 
@@ -29,39 +29,6 @@ const networkCards = [
         <h1 v-reveal>Equipment Solutions</h1>
       </div>
     </section>
-    <div class="split-frist">
-      <section class="split">
-      <div class="split-text sky" v-reveal>
-        <h2>We bridge the gap between your project requirements and China's top-tier manufacturing capabilities</h2>
-        <p>
-          TrustBridge provides comprehensive equipment sourcing and integration across the Dairy, Juice, and Beverage industries. 
-          We offer full turnkey solutions, from initial specification drawing and supplier bidding to final equipment selection. 
-          Our team qualifies and audits every bid to ensure complete compliance with your operational requirements and technical standards.
-        </p>
-      </div>
-      <div class="split-media media-112" role="img" aria-label="Stainless steel process tanks in a dairy processing facility"></div>
-    </section>
-    </div>
-    <div class="split-band">
-    <section class="split">
-      <div class="split-media media-11907" role="img" aria-label="Bottled products on a packaging line"></div>
-      <div class="split-text white" v-reveal>
-        <h2>From standalone machinery to complete processing lines</h2>
-        <p>
-          Whether you need specific Dairy Processing Equipment, advanced Juice & Beverage Processing Equipment, or precise Filling & Packaging Equipment, we ensure you get the right machinery for your specific needs.
-        </p>
-        <p>
-          Further, we provide ongoing commercial and technical management to integrate these machines into Complete Production Lines, right through to start-up and product commissioning.
-        </p>
-        <p>
-          Finally, we coordinate performance tests, signing off on the contract, and ensuring all employee training and work instructions are fully delivered. Each of these equipment solutions is available either individually or as a complete turnkey package.
-        </p>
-        <div>
-          <a class="btn" href="https://www.trustbridgeequipment.com/contact-us/">Contact us</a>
-        </div>
-      </div>
-    </section>
-    </div>
     <div class="split-band">
       <section class="split network-split">
         <div class="split-text sky network-panel" v-reveal>
@@ -131,6 +98,40 @@ const networkCards = [
         </div>
         <div class="network-photo" v-reveal role="img" aria-label="KUKA robotic palletizing arm on a packaging line"></div>
       </section>
+    </div>
+
+    <div class="split-frist">
+      <section class="split">
+      <div class="split-text sky" v-reveal>
+        <h2>We bridge the gap between your project requirements and China's top-tier manufacturing capabilities</h2>
+        <p>
+          TrustBridge provides comprehensive equipment sourcing and integration across the Dairy, Juice, and Beverage industries. 
+          We offer full turnkey solutions, from initial specification drawing and supplier bidding to final equipment selection. 
+          Our team qualifies and audits every bid to ensure complete compliance with your operational requirements and technical standards.
+        </p>
+      </div>
+      <div class="split-media media-112" role="img" aria-label="Stainless steel process tanks in a dairy processing facility"></div>
+    </section>
+    </div>
+    <div class="split-band">
+    <section class="split">
+      <div class="split-media media-11907" role="img" aria-label="Bottled products on a packaging line"></div>
+      <div class="split-text white" v-reveal>
+        <h2>From standalone machinery to complete processing lines</h2>
+        <p>
+          Whether you need specific Dairy Processing Equipment, advanced Juice & Beverage Processing Equipment, or precise Filling & Packaging Equipment, we ensure you get the right machinery for your specific needs.
+        </p>
+        <p>
+          Further, we provide ongoing commercial and technical management to integrate these machines into Complete Production Lines, right through to start-up and product commissioning.
+        </p>
+        <p>
+          Finally, we coordinate performance tests, signing off on the contract, and ensuring all employee training and work instructions are fully delivered. Each of these equipment solutions is available either individually or as a complete turnkey package.
+        </p>
+        <div>
+          <a class="btn" href="https://www.trustbridgeequipment.com/contact-us/">Contact us</a>
+        </div>
+      </div>
+    </section>
     </div>
 
     <CtaBand />

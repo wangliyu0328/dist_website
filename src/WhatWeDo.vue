@@ -5,6 +5,38 @@ const reasons=[
   { label: 'Project Management', text: 'Acting as your single point of contact to eliminate miscommunication and manage risks.' },
   { label: 'Technical Optimization', text: 'Working alongside our Senior Technical Consultant to ensure the layout perfectly fits your plant' }
 ]
+const systems = [
+  {
+    num: '01',
+    icon: 'mixing',
+    title: 'Mixing & Preparation Systems',
+    text: 'Continuous/batch mixing, ingredient dissolving, precision dosing, and raw material blending for dairy & beverage processing.'
+  },
+  {
+    num: '02',
+    icon: 'heat',
+    title: 'Heat Treatment Systems',
+    text: 'Complete UHT sterilization and pasteurization skid systems for liquid dairy, juice and functional beverages.'
+  },
+  {
+    num: '03',
+    icon: 'filling',
+    title: 'Filling & Packaging Lines',
+    text: 'Liquid filling, aseptic filling solutions, secondary packaging, and turnkey filling line upgrade & retrofit services.'
+  },
+  {
+    num: '04',
+    icon: 'palletizing',
+    title: 'End-of-Line Automation',
+    text: 'Automated palletizing, product conveying, material handling and post-production logistics integration.'
+  },
+  {
+    num: '05',
+    icon: 'parts',
+    title: 'Sanitary Parts & Accessories',
+    text: 'Sanitary valves, food-grade pumps, agitator assemblies, SS piping & fittings, and complete replacement parts for processing lines.'
+  }
+]
 </script>
 
 <template>
@@ -70,6 +102,77 @@ const reasons=[
       </div>
     </section>
     </div>
+
+    <section class="systems-band" aria-labelledby="systems-title">
+      <div class="container">
+        <div class="systems-head" v-reveal>
+          <span class="systems-eyebrow">Our Turnkey Scope</span>
+          <h2 id="systems-title">From raw ingredients to finished pallets</h2>
+          <p>
+            Five core system groups cover every stage of your dairy &amp; beverage line — plus the sanitary parts that keep it running.
+          </p>
+        </div>
+        <div class="systems-grid">
+          <article
+            v-for="(s, i) in systems"
+            :key="s.title"
+            class="system-card"
+            v-reveal
+            :style="{ animationDelay: `${i * 90}ms` }"
+          >
+            <div class="card-top">
+              <div class="system-icon">
+                <svg v-if="s.icon === 'mixing'" viewBox="0 0 48 48" aria-hidden="true">
+                  <rect x="19" y="3" width="10" height="5" rx="1" />
+                  <path d="M24 8v18" />
+                  <path d="M16 24l8 4 8-4" />
+                  <path d="M10 12h28" />
+                  <path d="M12 12v18c0 5 5 8 12 8s12-3 12-8V12" />
+                  <circle cx="18" cy="33" r="1" />
+                  <circle cx="30" cy="32" r="1" />
+                </svg>
+                <svg v-else-if="s.icon === 'heat'" viewBox="0 0 48 48" aria-hidden="true">
+                  <path d="M20 26V8a4 4 0 0 1 8 0v18a8 8 0 1 1-8 0z" />
+                  <path d="M24 34V20" />
+                  <circle cx="24" cy="34" r="2.6" />
+                  <path d="M28 12h3M28 17h3" />
+                  <path d="M9 12c2 2 2 4 0 6s-2 4 0 6" />
+                  <path d="M14 10c2 2 2 4 0 6s-2 4 0 6" />
+                </svg>
+                <svg v-else-if="s.icon === 'filling'" viewBox="0 0 48 48" aria-hidden="true">
+                  <path d="M19 3h10v5l-3 4h-4l-3-4V3z" />
+                  <path d="M24 14c1.8 2.6 3 4.2 3 5.7a3 3 0 1 1-6 0c0-1.5 1.2-3.1 3-5.7z" />
+                  <path d="M21 25h6" />
+                  <path d="M21 25v4l-4 5v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V34l-4-5v-4" />
+                  <path d="M17 37h14" />
+                </svg>
+                <svg v-else-if="s.icon === 'palletizing'" viewBox="0 0 48 48" aria-hidden="true">
+                  <path d="M24 2v6" />
+                  <path d="M17 8h14" />
+                  <path d="M17 8v5M31 8v5" />
+                  <rect x="17" y="14" width="14" height="12" />
+                  <rect x="9" y="28" width="13" height="12" />
+                  <rect x="26" y="28" width="13" height="12" />
+                  <path d="M6 42h36" />
+                  <path d="M10 42v4M24 42v4M38 42v4" />
+                </svg>
+                <svg v-else viewBox="0 0 48 48" aria-hidden="true">
+                  <path d="M6 27h10M6 33h10M32 27h10M32 33h10" />
+                  <path d="M6 24v12M42 24v12" />
+                  <path d="M16 24v12l8-6-8-6z" />
+                  <path d="M32 24v12l-8-6 8-6z" />
+                  <path d="M24 30V19" />
+                  <ellipse cx="24" cy="16" rx="7" ry="3" />
+                </svg>
+              </div>
+              <span class="system-num" aria-hidden="true">{{ s.num }}</span>
+            </div>
+            <h3>{{ s.title }}</h3>
+            <p>{{ s.text }}</p>
+          </article>
+        </div>
+      </div>
+    </section>
 
     <CtaBand />
   </main>
@@ -218,6 +321,142 @@ h2 {
   fill: var(--blue);
 }
 
+.systems-band {
+  background: var(--white);
+  padding: 70px 0 80px;
+}
+
+.systems-head {
+  text-align: center;
+  max-width: 860px;
+  margin: 0 auto 48px;
+}
+
+.systems-eyebrow {
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--blue-deep);
+  margin-bottom: 12px;
+}
+
+.systems-head h2 {
+  margin-bottom: 14px;
+}
+
+.systems-head p {
+  font-size: 20px;
+  line-height: 1.7;
+  padding: 0;
+  color: var(--text);
+}
+
+.systems-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+}
+
+/* 虚线串联五张卡片，暗示从原料到成品的完整产线流程 */
+.systems-grid::before {
+  content: '';
+  position: absolute;
+  top: 54px;
+  left: 6%;
+  right: 6%;
+  border-top: 2px dashed rgba(41, 152, 219, 0.4);
+}
+
+.system-card {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 26px 20px;
+  background: #f7f9fc;
+  border: 1px solid #eef1f6;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(27, 124, 184, 0.06);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.system-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(27, 124, 184, 0.14);
+}
+
+.card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.system-icon {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--sky);
+  border-radius: 12px;
+}
+
+.system-icon svg {
+  width: 40px;
+  height: 40px;
+  fill: none;
+  stroke: var(--blue-deep);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.3s ease;
+}
+
+.system-card:hover .system-icon svg {
+  stroke: var(--blue);
+}
+
+.system-num {
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1;
+  color: rgba(41, 152, 219, 0.18);
+  transition: color 0.3s ease;
+}
+
+.system-card:hover .system-num {
+  color: rgba(41, 152, 219, 0.38);
+}
+
+.system-card h3 {
+  font-family: var(--font-body);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #1A2B4C;
+}
+
+.system-card p {
+  font-size: 15px;
+  line-height: 1.65;
+  padding: 0;
+  color: #6b7280;
+}
+
+@media (max-width: 1199px) {
+  .systems-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .systems-grid::before {
+    display: none;
+  }
+}
+
 
 @media (max-width: 1024px) {
   .split-text {
@@ -241,6 +480,51 @@ h2 {
   }
   .split-media {
     min-height: 260px;
+  }
+  .systems-band {
+    padding: 48px 0 56px;
+  }
+  .systems-band .container {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .systems-head {
+    margin-bottom: 32px;
+  }
+  .systems-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .system-card {
+    padding: 22px 18px;
+  }
+  .system-icon {
+    width: 48px;
+    height: 48px;
+  }
+  .system-icon svg {
+    width: 34px;
+    height: 34px;
+  }
+  .system-num {
+    font-size: 34px;
+  }
+}
+
+@media (max-width: 560px) {
+  .systems-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .system-card,
+  .system-icon svg,
+  .system-num {
+    transition: none;
+  }
+  .system-card:hover {
+    transform: none;
   }
 }
 </style>

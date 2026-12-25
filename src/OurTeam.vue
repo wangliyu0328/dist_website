@@ -6,9 +6,6 @@ const members = [
   {
     name: 'Shasha Pu',
     photo: '/assets/shashapu.png',
-    fit: 'contain',
-    backdrop:
-      'linear-gradient(180deg, #07213a 0%, #08233e 25%, #0a2745 50%, #0e2d4a 75%, #151925 100%) left center / 50.5% 100% no-repeat, linear-gradient(180deg, #0a243f 0%, #0b2643 25%, #0d2a48 50%, #0f2e4d 75%, #131522 100%) right center / 50.5% 100% no-repeat #0a2036',
     role: 'Founder & Principal Consultant',
     location: 'Middle East & China',
     summary:
@@ -34,35 +31,41 @@ const members = [
     name: 'Lee Pringle',
     photo: '/assets/lee-photo.png',
     role: 'Senior Technical Consultant',
-    location: 'United Kingdom',
+    location: 'middle east',
     summary:
-      'Operations & Manufacturing Director with 25+ years of executive experience at Coca-Cola, AG Barr and Baladna, specializing in greenfield plants and large-scale CAPEX delivery.',
-    tags: ['Dairy & Beverage Processing', 'Turnkey CAPEX Delivery', 'Digital Manufacturing', 'Lean & TPM'],
+      "Lee brings 27 years of hands-on leadership across global FMCG and food & beverage manufacturing, with senior engineering and operations roles at Coca-Cola, AG Barr (UK), and Baladna Food Industries (middle east). ",
+      tags: ['Process & packaging line expertise', 'Equipment & supplier evaluation', 'Project delivery oversight', 'Digital manufacturing & automation','Utilities & reliability judgment','Value engineering','Middle East market perspective'],
     profile: [
-      'A seasoned Operations and Manufacturing Director with over 25 years of executive experience in high-volume FMCG (Fast-Moving Consumer Goods) manufacturing. Lee has held senior engineering and operational leadership roles at global industry giants including Coca-Cola, AG Barr (UK), and Baladna Food Industries (Qatar). He specializes in greenfield plant setups, digital manufacturing systems, and large-scale CAPEX project delivery.',
+      "Lee brings 27 years of hands-on leadership across global FMCG and food & beverage manufacturing, with senior engineering and operations roles at Coca-Cola, AG Barr (UK), and Baladna Food Industries (middle east). Having operated and commissioned plants across the UK, Saudi Arabia, and middle east, he evaluates equipment and suppliers from the side that has to run the line — not from a single OEM's catalogue.",
+      "His core expertise spans greenfield plant setup, digital manufacturing systems, and large-scale CAPEX delivery ($20M–$30M annually), underpinned by deep experience in Lean, TPM, and operational excellence. "
     ],
     expertise: [
-      { title: 'Dairy & Beverage Processing', text: 'Deep expertise in multi-plant dairy, beverage, and packaging operations.' },
-      { title: 'Turnkey Project Delivery', text: 'Proven track record in managing multi-million dollar CAPEX projects ($20M - $30M annually) and leading plant commissioning.' },
-      { title: 'Digital Manufacturing & Automation', text: 'Expert in integrating SAP, MES, and AI-driven OEE monitoring systems to optimize line efficiency.' },
-      { title: 'Operational Excellence', text: 'Extensive experience in Lean Manufacturing, TPM (Total Productive Maintenance), and continuous improvement.' },
+      { title: 'Process & packaging line expertise', text: 'line layouts, format changeovers, bottleneck reviews, and new-line specification for juice, dairy, beverage, and food plants. ' },
+      { title: 'Equipment & supplier evaluation', text: 'independent assessment of technical and commercial proposals, factory trials, and OEM capability, with no tie-in to any single manufacturer.' },
+      { title: 'Project delivery oversight', text: 'machinery selection, IBI, FAT and SAT, through to start-up and handover. ' },
+      { title: 'Digital manufacturing & automation', text: 'integration of SAP, MES, and AI-driven OEE monitoring to optimise line efficiency. ' },
+      { title: 'Utilities & reliability judgment', text: 'power, cooling, water, compressed air, and steam systems, plus maintenance and reliability practice that protects line availability. ' },
+      { title: 'Value engineering', text: ' a clear-eyed review of proposals and scope, so clients get what the plant actually needs without unnecessary cost. ' },
+      { title: 'Middle East market perspective', text: 'operational and project experience in Saudi Arabia and middle east, working with processors across the GCC.' },
     ],
     highlights: [
-      { title: 'Baladna Food Industries (Qatar)', text: 'Led manufacturing operations for a 530-person team. Core member of the strategic international development team for a $300M dairy project.' },
-      { title: 'AG Barr PLC (UK)', text: 'Set up the entire engineering function for a major greenfield facility, achieving World Class AMIS status.' },
-      { title: 'Coca-Cola Enterprises (UK)', text: 'Principal architect of the European maintenance strategy, ensuring full legislative and SOX financial compliance.' },
+      { title: 'Baladna Food Industries (middle east)', text: 'Led manufacturing operations for a 530-person team at Baladna, and served as a core member of the strategic international development team for a $300M dairy project'},
+      { title: 'Delivered 6 Tetra Pak lines', text: 'Delivered 6 Tetra Pak lines(8,000–24,000 cph) across two companies, together with sterilisers, tanks, and CIP installations. ' },
+      { title: 'Installed full Krones PET line', text: 'Installed and ramped up a full 48,000 bph Krones PET line, from preforms to pallets. ' },
+      { title: 'AG Barr greenfield facility', text: 'Set up the entire engineering function for a major AG Barr greenfield facility, achieving World Class AMIS status.' },
+      { title: 'Upgrad juice and dairy process systems', text: 'pasteurisers, CIP, mixing, and fermentation — across five sites. ' },
+      { title: 'Led a dips and sauces project', text: 'Led a dips and sauces project from concept through packaging design, OEM selection after factory trials in Germany and Spain, layout, and FAT.' },
+      { title: "Architected Coca-Cola Enterprises' European maintenance strategy", text: "ensuring full legislative and SOX financial compliance."},
+      { title: "Delivered a 60% reduction in CO₂ waste​ in soft drinks manufacturing", text: "emergency replacement of a 40 t/h condensate recovery system in 36 hours; emergency drive conversion on a high-speed palletiser over a single weekend."},
     ],
     closingTitle: 'Role at TrustBridge',
     closing:
-      'Lee serves as our Senior Technical Consultant, ensuring that every equipment solution we recommend is not only technically sound but also operationally optimized for maximum ROI. He acts as the vital bridge between your plant requirements and the engineering capabilities of our Chinese manufacturers.',
+      'Lee supports international buyers with an independent, plant-side perspective on dairy and beverage processing equipment — from process and packaging line reviews, machinery selection, and factory evaluations, through in-build inspections to FAT and SAT. Having worked with leading European OEM lines as well as Chinese-made equipment, he helps clients compare proposals on real fit, reliability, and whole-life value rather than brand name alone.',
     quote: false,
   },
   {
     name: 'Liyu Wang',
     photo: '/assets/liyuwang.png',
-    fit: 'contain',
-    backdrop:
-      'linear-gradient(180deg, #051222 0%, #08172c 25%, #0c1c33 50%, #08182f 75%, #07182c 100%) left center / 50.5% 100% no-repeat, linear-gradient(180deg, #0d1a2d 0%, #0e1d32 25%, #0d1d36 50%, #0f1d38 75%, #081a32 100%) right center / 50.5% 100% no-repeat #081830',
     role: 'Project IT Lead',
     location: 'China',
     summary:
@@ -114,9 +117,7 @@ const members = [
   {
     name: 'Darmawan Rahardja',
     photo: '/assets/DarmawanRahardja.png',
-    fit: 'contain',
-    backdrop:
-      'linear-gradient(180deg, #032543 0%, #0c2f4c 25%, #0d2f52 50%, #0b3052 75%, #0e1420 100%) left center / 50.5% 100% no-repeat, linear-gradient(180deg, #04243f 0%, #07294b 25%, #092e51 50%, #052847 75%, #050a13 100%) right center / 50.5% 100% no-repeat #0a2b4d',
+    pos: 'center 30%',
     role: 'Indonesia Technical Lead',
     location: 'Indonesia',
     summary:
@@ -139,9 +140,6 @@ const members = [
   {
     name: 'Yueping Fang',
     photo: '/assets/YuepingFang.png',
-    fit: 'contain',
-    backdrop:
-      'linear-gradient(180deg, #081c3a 0%, #081e3d 25%, #0b2242 50%, #0e2849 75%, #0e1e39 100%) left center / 50.5% 100% no-repeat, linear-gradient(180deg, #081e3d 0%, #092041 25%, #0a2143 50%, #0e284b 75%, #0d1425 100%) right center / 50.5% 100% no-repeat #0a2040',
     role: 'Legal & Risk Advisor',
     location: 'China',
     summary:
@@ -262,12 +260,13 @@ onBeforeUnmount(() => {
             @keydown.enter.prevent="openProfile(i)"
             @keydown.space.prevent="openProfile(i)"
           >
-            <div
-              class="member-photo"
-              :class="{ contain: m.fit === 'contain' }"
-              :style="m.backdrop ? { background: m.backdrop } : null"
-            >
-              <img :src="m.photo" :alt="m.name" loading="lazy" />
+            <div class="member-photo">
+              <img
+                :src="m.photo"
+                :alt="m.name"
+                loading="lazy"
+                :style="m.pos ? { objectPosition: m.pos } : null"
+              />
             </div>
             <div class="member-info">
               <div class="member-top">
@@ -346,7 +345,7 @@ onBeforeUnmount(() => {
                 <h4>Core Areas of Expertise</h4>
                 <ul class="detail-list">
                   <li v-for="e in members[active].expertise" :key="e.title">
-                    <strong>{{ e.title }}</strong>
+                    <strong>{{ e.title }} :</strong>
                     <span>{{ e.text }}</span>
                   </li>
                 </ul>
@@ -356,7 +355,7 @@ onBeforeUnmount(() => {
                 <h4>Key Career Highlights</h4>
                 <ul class="detail-list">
                   <li v-for="h in members[active].highlights" :key="h.title">
-                    <strong>{{ h.title }}</strong>
+                    <strong>{{ h.title }}:</strong>
                     <span>{{ h.text }}</span>
                   </li>
                 </ul>
@@ -549,6 +548,7 @@ onBeforeUnmount(() => {
   flex: 0 0 auto;
   width: 100%;
   aspect-ratio: 4 / 5;
+  min-height: 200px;
   min-width: 0;
   overflow: hidden;
   background: var(--dark);
@@ -558,14 +558,9 @@ onBeforeUnmount(() => {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center top;
+  object-position: center 20%;
   transform: scale(1.02);
   transition: transform 0.45s ease;
-}
-
-.member-photo.contain img {
-  object-fit: contain;
-  transform: none;
 }
 
 .member-card:hover .member-photo img,
@@ -919,14 +914,61 @@ blockquote {
     align-items: stretch;
     gap: 36px;
   }
-  .member-info h3 {
-    font-size: 28px;
-  }
-  .member-info {
-    padding: 32px 28px;
-  }
   .team-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+  .member-card {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+  }
+  /* 人像等比缩小：保持 4:5，宽 100px → 高 125px；需清除桌面端 min-height */
+  .member-photo {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    align-self: start;
+    width: 100px;
+    min-height: 0;
+  }
+  /* info 拆为网格项：姓名/职务排在人像右侧，其余内容通栏，避免人像下方留白 */
+  .member-info {
+    display: contents;
+  }
+  .member-top {
+    grid-column: 2;
+    grid-row: 1;
+    padding: 16px 16px 0;
+  }
+  .member-info .role {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: start;
+    padding: 0 16px;
+  }
+  .member-info h3 {
+    font-size: 28px;
+    white-space: normal;
+  }
+  .member-info .loc {
+    white-space: normal;
+  }
+  .rule {
+    grid-column: 1 / -1;
+    margin: 14px 16px;
+  }
+  .summary {
+    grid-column: 1 / -1;
+    padding: 0 16px;
+  }
+  .tags {
+    grid-column: 1 / -1;
+    padding: 0 16px;
+    margin-top: 14px;
+  }
+  .more {
+    grid-column: 1 / -1;
+    justify-self: start;
+    margin-top: 0;
+    padding: 16px;
   }
 }
 
@@ -937,14 +979,8 @@ blockquote {
   .hero-inner p {
     font-size: 22px;
   }
-  .member-card {
-    flex-direction: column;
-  }
   .team-grid {
     grid-template-columns: 1fr;
-  }
-  .member-info {
-    padding: 30px 26px;
   }
   .stats {
     grid-template-columns: 1fr 1fr;

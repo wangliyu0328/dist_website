@@ -38,19 +38,22 @@ const reasons = [
 
 const commitments = [
   {
-    title: 'Rigorous Factory Audits',
+    title: 'Supplier Evaluation & Verification',
     icon: '/assets/project-management_3286685.png',
-    text: 'We verify manufacturing capability, quality systems, and workshop conditions on the ground before you commit.',
+    text: "We assess manufacturers' production capabilities, industry experience, quality management systems, and relevant project references to help identify suitable suppliers.",
+    feature:"Supplier Assessment",
   },
   {
-    title: 'Legal Compliance Checks',
+    title: 'Technical & Commercial Evaluation',
     icon: '/assets/agreement_9167124.png',
-    text: 'We review supplier credentials, certifications, and contract terms so every deal stands on solid legal footing.',
+    text: 'We coordinate technical requirements, compare equipment configurations and quotations, and support commercial negotiations to help you make better purchasing decisions.',
+    feature:"Technical Support",
   },
   {
-    title: 'On-Site Factory Acceptance Tests',
+    title: 'FAT & Project Coordination',
     icon: '/assets/machine_2719036.png',
-    text: 'We witness FAT at the factory floor, confirming equipment performance against your specifications before shipment.',
+    text: 'We coordinate factory acceptance testing, equipment inspections, delivery follow-up, and communication between buyers and manufacturers throughout the project.',
+    feature:"Project Coordination",
   },
 ]
 </script>
@@ -173,12 +176,9 @@ const commitments = [
     <section class="commitment" id="commitment">
       <div class="container">
         <div class="commitment-head" v-reveal>
-          <span class="badge">100% Free</span>
           <h2> Our Value-Added Services</h2>
           <p class="lead">
-            As your independent sourcing partner, 
-            we provide these services 100% free to minimize your investment risk and guarantee project success. 
-            Our commission comes solely from the manufacturer.
+            Beyond Sourcing. Delivering Confidence.We help global buyers make informed sourcing decisions through supplier evaluation, technical coordination, and project support — connecting you with reliable Chinese top manufacturers.
           </p>
         </div>
         <div class="commitment-grid">
@@ -197,7 +197,7 @@ const commitments = [
                   d="M504 256c0 136.967-111.033 248-248 248S8 392.967 8 256 119.033 8 256 8s248 111.033 248 248zM227.314 387.314l184-184c6.248-6.248 6.248-16.379 0-22.627l-22.627-22.627c-6.248-6.249-16.379-6.249-22.628 0L216 308.118l-70.059-70.059c-6.248-6.248-16.379-6.248-22.628 0l-22.627 22.627c-6.248 6.248-6.248 16.379 0 22.627l104 104c6.249 6.249 16.379 6.249 22.628.001z"
                 />
               </svg>
-              Included at no cost
+              {{item.feature}}
             </span>
           </article>
         </div>
@@ -667,25 +667,12 @@ const commitments = [
   gap: 20px;
 }
 
-.badge {
-  display: inline-block;
-  font-family: var(--font-body);
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: var(--white);
-  background: var(--blue);
-  padding: 6px 18px;
-  border-radius: 30px;
-}
-
 .commitment-head h2 {
   font-family: 'Roboto', sans-serif;
   font-size: 39px;
   font-weight: bold;
   /* color: var(--dark); */
-  color: #1A2B4C;
+  color: var(--blue);
 }
 
 .commitment .lead {
