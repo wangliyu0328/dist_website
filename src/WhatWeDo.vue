@@ -7,32 +7,22 @@ const reasons=[
 ]
 const systems = [
   {
-    num: '01',
-    icon: 'mixing',
     title: 'Mixing & Preparation Systems',
     text: 'Continuous/batch mixing, ingredient dissolving, precision dosing, and raw material blending for dairy & beverage processing.'
   },
   {
-    num: '02',
-    icon: 'heat',
     title: 'Heat Treatment Systems',
     text: 'Complete UHT sterilization and pasteurization skid systems for liquid dairy, juice and functional beverages.'
   },
   {
-    num: '03',
-    icon: 'filling',
     title: 'Filling & Packaging Lines',
     text: 'Liquid filling, aseptic filling solutions, secondary packaging, and turnkey filling line upgrade & retrofit services.'
   },
   {
-    num: '04',
-    icon: 'palletizing',
     title: 'End-of-Line Automation',
     text: 'Automated palletizing, product conveying, material handling and post-production logistics integration.'
   },
   {
-    num: '05',
-    icon: 'parts',
     title: 'Sanitary Parts & Accessories',
     text: 'Sanitary valves, food-grade pumps, agitator assemblies, SS piping & fittings, and complete replacement parts for processing lines.'
   }
@@ -92,88 +82,26 @@ const systems = [
         <p>
           Operating under strict NDAs, we work with clients ranging from startups to multinationals.
         </p>
-        <p>
+        <!-- <p>
           From <strong>continuous sugar dissolving systems</strong> and <strong>Processing</strong>, to <strong>UHT & Pasteurization, filling, packaging upgrades, and final palletizing,</strong> we provide<strong> complete turnkey dairy & beverage processing lines.</strong>
           Leveraging our deep local supply chains, we ensure every detail is thoroughly optimized.
-        </p>
+        </p> -->
+        <ul class="reasons">
+          <li v-for="reason in systems" :key="systems.title">
+            <svg class="check" viewBox="0 0 512 512" aria-hidden="true">
+              <path
+                d="M504 256c0 136.967-111.033 248-248 248S8 392.967 8 256 119.033 8 256 8s248 111.033 248 248zM227.314 387.314l184-184c6.248-6.248 6.248-16.379 0-22.627l-22.627-22.627c-6.248-6.249-16.379-6.249-22.628 0L216 308.118l-70.059-70.059c-6.248-6.248-16.379-6.248-22.628 0l-22.627 22.627c-6.248 6.248-6.248 16.379 0 22.627l104 104c6.249 6.249 16.379 6.249 22.628.001z"
+              />
+            </svg>
+            <span><strong>{{ reason.title }}:</strong><br>{{ reason.text }}</span>
+            </li>
+        </ul>
         <div>
           <a class="btn" href="https://www.trustbridgeequipment.com/contact-us/">Contact us</a>
         </div>
       </div>
     </section>
     </div>
-
-    <section class="systems-band" aria-labelledby="systems-title">
-      <div class="container">
-        <div class="systems-head" v-reveal>
-          <span class="systems-eyebrow">Our Turnkey Scope</span>
-          <h2 id="systems-title">From raw ingredients to finished pallets</h2>
-          <p>
-            Five core system groups cover every stage of your dairy &amp; beverage line — plus the sanitary parts that keep it running.
-          </p>
-        </div>
-        <div class="systems-grid">
-          <article
-            v-for="(s, i) in systems"
-            :key="s.title"
-            class="system-card"
-            v-reveal
-            :style="{ animationDelay: `${i * 90}ms` }"
-          >
-            <div class="card-top">
-              <div class="system-icon">
-                <svg v-if="s.icon === 'mixing'" viewBox="0 0 48 48" aria-hidden="true">
-                  <rect x="19" y="3" width="10" height="5" rx="1" />
-                  <path d="M24 8v18" />
-                  <path d="M16 24l8 4 8-4" />
-                  <path d="M10 12h28" />
-                  <path d="M12 12v18c0 5 5 8 12 8s12-3 12-8V12" />
-                  <circle cx="18" cy="33" r="1" />
-                  <circle cx="30" cy="32" r="1" />
-                </svg>
-                <svg v-else-if="s.icon === 'heat'" viewBox="0 0 48 48" aria-hidden="true">
-                  <path d="M20 26V8a4 4 0 0 1 8 0v18a8 8 0 1 1-8 0z" />
-                  <path d="M24 34V20" />
-                  <circle cx="24" cy="34" r="2.6" />
-                  <path d="M28 12h3M28 17h3" />
-                  <path d="M9 12c2 2 2 4 0 6s-2 4 0 6" />
-                  <path d="M14 10c2 2 2 4 0 6s-2 4 0 6" />
-                </svg>
-                <svg v-else-if="s.icon === 'filling'" viewBox="0 0 48 48" aria-hidden="true">
-                  <path d="M19 3h10v5l-3 4h-4l-3-4V3z" />
-                  <path d="M24 14c1.8 2.6 3 4.2 3 5.7a3 3 0 1 1-6 0c0-1.5 1.2-3.1 3-5.7z" />
-                  <path d="M21 25h6" />
-                  <path d="M21 25v4l-4 5v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V34l-4-5v-4" />
-                  <path d="M17 37h14" />
-                </svg>
-                <svg v-else-if="s.icon === 'palletizing'" viewBox="0 0 48 48" aria-hidden="true">
-                  <path d="M24 2v6" />
-                  <path d="M17 8h14" />
-                  <path d="M17 8v5M31 8v5" />
-                  <rect x="17" y="14" width="14" height="12" />
-                  <rect x="9" y="28" width="13" height="12" />
-                  <rect x="26" y="28" width="13" height="12" />
-                  <path d="M6 42h36" />
-                  <path d="M10 42v4M24 42v4M38 42v4" />
-                </svg>
-                <svg v-else viewBox="0 0 48 48" aria-hidden="true">
-                  <path d="M6 27h10M6 33h10M32 27h10M32 33h10" />
-                  <path d="M6 24v12M42 24v12" />
-                  <path d="M16 24v12l8-6-8-6z" />
-                  <path d="M32 24v12l-8-6 8-6z" />
-                  <path d="M24 30V19" />
-                  <ellipse cx="24" cy="16" rx="7" ry="3" />
-                </svg>
-              </div>
-              <span class="system-num" aria-hidden="true">{{ s.num }}</span>
-            </div>
-            <h3>{{ s.title }}</h3>
-            <p>{{ s.text }}</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
     <CtaBand />
   </main>
 </template>

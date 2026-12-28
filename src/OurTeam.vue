@@ -9,11 +9,10 @@ const members = [
     role: 'Founder & Principal Consultant',
     location: 'Middle East & China',
     summary:
-      'A cross-border business leader bridging the Middle East and Chinese markets, who founded TrustBridge to eliminate the risks of overseas equipment sourcing.',
-    tags: ['Cross-Border Business', 'Dairy & Beverage Sourcing', 'Supply Chain Risk', 'Turnkey Coordination'],
+      'Founder of TrustBridge, specializing in international business development and China-based equipment sourcing. Experienced in connecting global buyers with reliable Chinese manufacturers, with a focus on food and beverage processing solutions and cross-border supply chain coordination.',
+    tags: ['International Business Development', 'China Equipment Sourcing', 'Supply Chain Integration', 'Food & Beverage Solutions'],
     profile: [
-      'A dynamic cross-border business leader with over a decade of experience bridging the Middle East and Chinese markets. Having worked with global giants like Qatar Airways, Shasha possesses a deep understanding of Middle Eastern business culture and international standards.',
-      'Combining this with extensive hands-on experience in the dairy and beverage processing industry, she founded TrustBridge to eliminate the risks of overseas equipment sourcing.',
+      'Founder of TrustBridge, specializing in international business development and China-based equipment sourcing. Experienced in connecting global buyers with reliable Chinese manufacturers, with a focus on food and beverage processing solutions and cross-border supply chain coordination.'
     ],
     expertise: [
       { title: 'Middle East & Global Business', text: 'Expert in cross-cultural communication and international project coordination.' },
@@ -31,10 +30,10 @@ const members = [
     name: 'Lee Pringle',
     photo: '/assets/lee-photo.png',
     role: 'Senior Technical Consultant',
-    location: 'middle east',
+    location: 'Middle East',
     summary:
       "Lee brings 27 years of hands-on leadership across global FMCG and food & beverage manufacturing, with senior engineering and operations roles at Coca-Cola, AG Barr (UK), and Baladna Food Industries (middle east). ",
-      tags: ['Process & packaging line expertise', 'Equipment & supplier evaluation', 'Project delivery oversight', 'Digital manufacturing & automation','Utilities & reliability judgment','Value engineering','Middle East market perspective'],
+      tags: ['Process & packaging line expertise', 'Equipment & supplier evaluation', 'Project delivery oversight','Utilities & reliability judgment'],
     profile: [
       "Lee brings 27 years of hands-on leadership across global FMCG and food & beverage manufacturing, with senior engineering and operations roles at Coca-Cola, AG Barr (UK), and Baladna Food Industries (middle east). Having operated and commissioned plants across the UK, Saudi Arabia, and middle east, he evaluates equipment and suppliers from the side that has to run the line — not from a single OEM's catalogue.",
       "His core expertise spans greenfield plant setup, digital manufacturing systems, and large-scale CAPEX delivery ($20M–$30M annually), underpinned by deep experience in Lean, TPM, and operational excellence. "
@@ -162,10 +161,10 @@ const members = [
 ]
 
 const stats = [
-  { value: '25+', label: 'Years of Industry Leadership' },
-  { value: '$300M', label: 'Turnkey Project Delivered' },
-  { value: '100%', label: 'Independent Factory Vetting' },
-  { value: 'Global', label: 'Supply Chain Network (Middle East, Europe & Asia)' },
+  { value: '27+', label: 'Years of Experience' },
+  { value: 'China-Global', label: 'Sourcing Network' },
+  { value: '360°', label: 'Project Support' },
+  { value: '3 Regions', label: 'Market Focus (Middle East • Europe • Asia)' },
 ]
 
 const active = ref(null)
@@ -225,15 +224,13 @@ onBeforeUnmount(() => {
       <div class="container intro-row">
         <div class="intro-text" v-reveal>
           <h2>Meet the TrustBridge Team</h2>
-          <p>One Multinational Force. One Trusted Bridge.</p>
+          <div class="intro-p">Global Expertise. Trusted Connections. Reliable Solutions.</div>
           <p>
-            From rigorous factory audits in China to complex plant commissioning in the Middle East, 
-            the TrustBridge team combines executive manufacturing leadership, 
-            on-site engineering delivery, cross-border commerce, and secure digital infrastructure.
-          </p>
+            From supplier evaluation and technical coordination to factory acceptance testing and project delivery support, we help clients navigate every stage of their equipment procurement journey.          </p>
           <p>
-            We don't just match you with suppliers. We ensure your entire equipment project is technically optimized, 
-            legally protected, and flawlessly delivered on time.
+            <strong  class="highlight">
+              We don't just connect buyers with suppliers. We connect the right expertise, the right manufacturers, and the right solutions.
+            </strong>
           </p>
         </div>
         <ul class="stats">
@@ -391,6 +388,18 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
+.highlight{
+  color: var(--dark);
+  font-weight: 600;
+}
+.intro-p{
+  margin-bottom: 20px;
+  font-size: 22px;
+  line-height: 1.8;
+  color:var(--blue);
+  padding: 5px;
+}
+
 .hero {
   position: relative;
   overflow: hidden;
@@ -486,7 +495,7 @@ onBeforeUnmount(() => {
 
 .stats strong {
   font-family: 'Roboto';
-  font-size: 34px;
+  font-size: 28px;
   font-weight: 600;
   color: var(--blue-deep);
   line-height: 1.1;

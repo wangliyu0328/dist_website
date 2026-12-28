@@ -74,11 +74,11 @@ const commitments = [
       <div class="hero-overlay" aria-hidden="true"></div>
       <div class="container">
         <div class="hero-content" v-reveal>
-          <h2>Your Trusted Bridge to China's Top-Tier Dairy & Beverage Equipment</h2>
+          <h2>Your Trusted Partner for Food & Beverage Equipment Sourcing in China</h2>
+          <p>TrustBridge is an independent sourcing and supply chain solutions partner specializing in food and beverage processing equipment from China.</p>
           <p>
-            TrustBridge is an independent sourcing and project solutions partner specializing in food and beverage processing equipment in China.
-            We connect international buyers with suitable Chinese manufacturers, helping them source reliable machinery, evaluate technical solutions, and coordinate equipment procurement for dairy and beverage processing projects.
-          </p>
+            We connect international buyers with qualified Chinese manufacturers, providing supplier evaluation, technical coordination, equipment sourcing, and project support. 
+            From processing systems and filling lines to packaging solutions, we help clients identify the right equipment, make informed purchasing decisions, and coordinate reliable project delivery.          </p>
           <div>
             <a class="btn" href="https://www.trustbridgeequipment.com/contact-us/">Contact Us</a>
           </div>
