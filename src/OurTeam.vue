@@ -10,7 +10,7 @@ const members = [
     location: 'Middle East & China',
     summary:
       'Founder of TrustBridge, specializing in international business development and China-based equipment sourcing. Experienced in connecting global buyers with reliable Chinese manufacturers, with a focus on food and beverage processing solutions and cross-border supply chain coordination.',
-    tags: ['International Business Development', 'China Equipment Sourcing', 'Supply Chain Integration', 'Food & Beverage Solutions'],
+    tags: ['International Business Development', 'Food & Beverage Solutions','China Equipment Sourcing', 'Supply Chain Integration'],
     profile: [
       'Founder of TrustBridge, specializing in international business development and China-based equipment sourcing. Experienced in connecting global buyers with reliable Chinese manufacturers, with a focus on food and beverage processing solutions and cross-border supply chain coordination.'
     ],
@@ -33,7 +33,7 @@ const members = [
     location: 'Middle East',
     summary:
       "Lee brings 27 years of hands-on leadership across global FMCG and food & beverage manufacturing, with senior engineering and operations roles at Coca-Cola, AG Barr (UK), and Baladna Food Industries (middle east). ",
-      tags: ['Process & packaging line expertise', 'Equipment & supplier evaluation', 'Project delivery oversight','Utilities & reliability judgment'],
+      tags: ['Process & packaging line expertise', 'Equipment & supplier evaluation','Utilities & reliability judgment', 'Project delivery oversight'],
     profile: [
       "Lee brings 27 years of hands-on leadership across global FMCG and food & beverage manufacturing, with senior engineering and operations roles at Coca-Cola, AG Barr (UK), and Baladna Food Industries (middle east). Having operated and commissioned plants across the UK, Saudi Arabia, and middle east, he evaluates equipment and suppliers from the side that has to run the line — not from a single OEM's catalogue.",
       "His core expertise spans greenfield plant setup, digital manufacturing systems, and large-scale CAPEX delivery ($20M–$30M annually), underpinned by deep experience in Lean, TPM, and operational excellence. "
@@ -69,7 +69,7 @@ const members = [
     location: 'China',
     summary:
       'IT and systems specialist focused on digital infrastructure and data security, keeping TrustBridge’s global sourcing operations connected, secure and reliable.',
-    tags: ['Digital Infrastructure', 'MES & Automation Support', 'Data Security', 'Technical Project Support'],
+    tags: [ 'MES & Automation Support', 'Technical Project Support','Digital Infrastructure','Data Security'],
     profile: [
       "A dedicated IT and systems specialist with a strong focus on digital infrastructure and data security. Liyu Wang supports TrustBridge's global sourcing operations by ensuring seamless digital communication, secure data transmission, and robust system integration for complex industrial projects.",
     ],
@@ -92,7 +92,7 @@ const members = [
     location: 'China · Overseas EPC',
     summary:
       'Results-driven project manager with 15+ years in large-scale construction and overseas EPC delivery; certified First-Class Constructor and Cost Engineer in China.',
-    tags: ['Overseas EPC Execution', 'Factory Construction', 'Cost & Budget Control', 'HSE & Quality'],
+    tags: ['Overseas EPC Execution',  'Cost & Budget Control', 'Factory Construction','HSE & Quality'],
     profile: [
       "A results-driven Engineering Project Manager with over 15+ years of experience in large-scale construction, facility renovation, and overseas EPC project management. Yi holds a Bachelor's degree in Civil Engineering and is a certified First-Class Constructor and Cost Engineer in China. He specializes in end-to-end project execution, from budget control and site safety to multi-party coordination.",
     ],
@@ -121,7 +121,7 @@ const members = [
     location: 'Indonesia',
     summary:
       'A veteran food technologist and plant executive with 40+ years of leadership across Indonesia’s dairy and beverage industry, specializing in UHT aseptic filling and greenfield plant operations.',
-    tags: ['UHT & Aseptic Filling', 'Plant Operations', 'Indonesia Market Entry', 'GMP & HACCP'],
+    tags: ['UHT & Aseptic Filling',  'Indonesia Market Entry','Plant Operations', 'GMP & HACCP'],
     profile: [
       'A veteran food technologist and plant executive with over 40 years of leadership across Indonesia’s dairy and beverage industry. Darmawan specializes in UHT aseptic filling, greenfield plant operations, and cross-border equipment sourcing. He ensures every project we deliver is technically sound and operationally proven in the local market.',
     ],
@@ -143,7 +143,7 @@ const members = [
     location: 'China',
     summary:
       'A licensed attorney with 5+ years at Sichuan Sigao Law Firm, specializing in commercial contract law, international trade risk management, and corporate legal compliance.',
-    tags: ['Contract Drafting', 'Trade Risk & Compliance', 'Dispute Resolution', 'Cross-Border Legal'],
+    tags: ['Trade Risk & Compliance',  'Cross-Border Legal','Dispute Resolution','Contract Drafting' ],
     profile: [
       'A licensed attorney with over 5 years of professional experience at Sichuan Sigao Law Firm. Yueping specializes in commercial contract law, international trade risk management, and corporate legal compliance. She ensures every agreement we handle is legally bulletproof.',
     ],
@@ -164,7 +164,7 @@ const stats = [
   { value: '27+', label: 'Years of Experience' },
   { value: 'China-Global', label: 'Sourcing Network' },
   { value: '360°', label: 'Project Support' },
-  { value: '3 Regions', label: 'Market Focus (Middle East • Europe • Asia)' },
+  { value: '3 Regions', label: 'Middle East • Europe • Asia' },
 ]
 
 const active = ref(null)
@@ -926,32 +926,26 @@ blockquote {
   .team-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+  /* 图文环绕：人像左浮动，姓名/职务/摘要绕排其右侧，越过人像底部后恢复通栏 */
   .member-card {
-    display: grid;
-    grid-template-columns: 100px 1fr;
+    display: flow-root;
+    padding: 16px;
   }
-  /* 人像等比缩小：保持 4:5，宽 100px → 高 125px；需清除桌面端 min-height */
   .member-photo {
-    grid-column: 1;
-    grid-row: 1 / span 2;
-    align-self: start;
-    width: 100px;
+    float: left;
+    /* 38% 相对卡片外框；百分比按内容盒解析，需补回左右 padding */
+    width: calc(38% + 12px);
+    aspect-ratio: 4 / 5;
     min-height: 0;
+    margin: 0 14px 6px 0;
   }
-  /* info 拆为网格项：姓名/职务排在人像右侧，其余内容通栏，避免人像下方留白 */
+  /* info 拆盒：子元素直接参与卡片文档流，文本才能绕排浮动人像 */
   .member-info {
     display: contents;
   }
   .member-top {
-    grid-column: 2;
-    grid-row: 1;
-    padding: 16px 16px 0;
-  }
-  .member-info .role {
-    grid-column: 2;
-    grid-row: 2;
-    align-self: start;
-    padding: 0 16px;
+    gap: 4px;
+    text-align: left;
   }
   .member-info h3 {
     font-size: 28px;
@@ -959,25 +953,40 @@ blockquote {
   }
   .member-info .loc {
     white-space: normal;
+    font-size: 14px;
+  }
+  /* 全局 #app p 字号权重更高，需提权才能压缩职务行高，给摘要留出绕排空间 */
+  #app .member-info .role {
+    font-size: 16px;
+    text-align: left;
   }
   .rule {
-    grid-column: 1 / -1;
-    margin: 14px 16px;
+    display: none;
   }
   .summary {
-    grid-column: 1 / -1;
-    padding: 0 16px;
+    padding: 0;
+    margin-top: 8px;
+    color: #333333;
+    line-height: 1.7;
+    text-align: left;
   }
   .tags {
-    grid-column: 1 / -1;
-    padding: 0 16px;
+    padding: 0;
     margin-top: 14px;
   }
+  /* 自适应宽度胶囊：宽度由文本撑开，浅蓝灰底 + 全圆角 */
+  .tags li {
+    background: #e8eef4;
+    border-radius: 999px;
+    padding: 5px 14px;
+    line-height: 1.45;
+  }
   .more {
-    grid-column: 1 / -1;
-    justify-self: start;
+    display: flex;
+    width: fit-content;
+    clear: both;
     margin-top: 0;
-    padding: 16px;
+    padding: 16px 0 0;
   }
 }
 
@@ -1043,6 +1052,38 @@ blockquote {
     font-size: 1.0625rem;
     line-height: 1.7;
     padding: 14px 18px;
+  }
+
+  /* 4:5 人像较矮，头部需更紧凑才能给摘要留出绕排区 */
+  .member-top {
+    gap: 2px;
+  }
+
+  #app .member-info .role {
+    font-size: 15px;
+    line-height: 1.45;
+    margin-top: 2px;
+  }
+
+  .member-info .loc {
+    font-size: 13px;
+    line-height: 1.35;
+    gap: 3px;
+  }
+
+  .member-info .loc svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  /* 标签字号/行高收一档，配合半宽上限形成两列换行胶囊 */
+  #app .tags li {
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  .summary {
+    margin-top: 6px;
   }
 }
 </style>
