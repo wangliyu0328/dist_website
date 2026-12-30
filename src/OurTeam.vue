@@ -32,10 +32,10 @@ const members = [
     role: 'Senior Technical Consultant',
     location: 'Middle East',
     summary:
-      "Lee brings 27 years of hands-on leadership across global FMCG and food & beverage manufacturing, with senior engineering and operations roles at Coca-Cola, AG Barr (UK), and Baladna Food Industries (middle east). ",
+      "Lee brings 27 years of hands-on leadership across global FMCG and food & beverage manufacturing, with senior engineering and operations roles at Coca-Cola, AG Barr (UK), and Almarai Food Industries. ",
       tags: ['Process & packaging line expertise', 'Equipment & supplier evaluation','Utilities & reliability judgment', 'Project delivery oversight'],
     profile: [
-      "Lee brings 27 years of hands-on leadership across global FMCG and food & beverage manufacturing, with senior engineering and operations roles at Coca-Cola, AG Barr (UK), and Baladna Food Industries (middle east). Having operated and commissioned plants across the UK, Saudi Arabia, and middle east, he evaluates equipment and suppliers from the side that has to run the line — not from a single OEM's catalogue.",
+      "Lee brings 27 years of hands-on leadership across global FMCG and food & beverage manufacturing, with senior engineering and operations roles at Coca-Cola, AG Barr (UK), and Almarai Food Industries. Having operated and commissioned plants across the UK, Saudi Arabia, and middle east, he evaluates equipment and suppliers from the side that has to run the line — not from a single OEM's catalogue.",
       "His core expertise spans greenfield plant setup, digital manufacturing systems, and large-scale CAPEX delivery ($20M–$30M annually), underpinned by deep experience in Lean, TPM, and operational excellence. "
     ],
     expertise: [
@@ -638,6 +638,9 @@ onBeforeUnmount(() => {
   flex-wrap: wrap;
   gap: 8px;
   margin-top: 16px;
+  /* 每个标签独占一行 */
+  flex-direction: column;
+  align-items: flex-start;
 }
 
 .tags li {
@@ -974,11 +977,12 @@ blockquote {
     padding: 0;
     margin-top: 14px;
   }
-  /* 自适应宽度胶囊：宽度由文本撑开，浅蓝灰底 + 全圆角 */
+  /* 自适应宽度胶囊：浅蓝灰底 + 全圆角 */
   .tags li {
     background: #e8eef4;
     border-radius: 999px;
     padding: 5px 14px;
+    max-width: 100%;
     line-height: 1.45;
   }
   .more {
@@ -1076,7 +1080,7 @@ blockquote {
     height: 12px;
   }
 
-  /* 标签字号/行高收一档，配合半宽上限形成两列换行胶囊 */
+  /* 标签字号/行高收一档，独占一行的胶囊更紧凑 */
   #app .tags li {
     font-size: 14px;
     line-height: 1.45;
